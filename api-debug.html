@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Debugger</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #f0f0f0; }
+        .success { color: green; font-weight: bold; }
+        .error { color: red; font-weight: bold; }
+        pre { background: #fff; padding: 10px; border: 1px solid #ccc; overflow-x: auto; }
+        .test-row { margin-bottom: 20px; background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <h1>Indian Tribe API Debugger</h1>
+    <div id="results"></div>
+
+    <script>
+        const tests = [
+            "https://indiantribe.brandmindz.com/routes/auth/shop/get_categories.php",
+            "https://indiantribe.brandmindz.com/routes/auth/shop/get_products.php",
+            "../routes/auth/shop/get_categories.php",
+            "routes/auth/shop/get_categories.php"
+        ];
+
+        async function runTests() {
+            const container = document.getElementById('results');
+            
+            for (const url of tests) {
+                const row = document.createElement('div');
+                row.className = 'test-row';
+                row.innerHTML = `<h3>Testing: ${url}</h3><p>Status: <span class="loading">Testing...</span></p>`;
+                container.appendChild(row);
+                
+                const statusEl = row.querySelector('.loading');
+                
+                try {
+                    console.log("Fetching:", url);
+                    const startTime = Date.now();
+                    const res = await fetch(url, { mode: 'cors' });
+                    const endTime = Date.now();
+                    
+                    if (res.ok) {
+                        const data = await res.json();
+                        statusEl.className = 'success';
+                        statusEl.textContent = `SUCCESS (${res.status}) in ${endTime - startTime}ms`;
+                        const pre = document.createElement('pre');
+                        pre.textContent = JSON.stringify(data, null, 2).substring(0, 500) + "...";
+                        row.appendChild(pre);
+                    } else {
+                        statusEl.className = 'error';
+                        statusEl.textContent = `FAILED with Status ${res.status}`;
+                    }
+                } catch (e) {
+                    statusEl.className = 'error';
+                    statusEl.textContent = `ERROR: ${e.message}`;
+                    console.error("Test failed for", url, e);
+                }
+            }
+        }
+
+        runTests();
+    </script>
+</body>
+</html>

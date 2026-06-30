@@ -1,0 +1,2057 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indian Tribe</title>
+    <link rel="shortcut icon" href="assets/images/header/IndianTribeLogo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./assets/css/slick.css" />
+    <link rel="stylesheet" href="./dist/output-scss.css" />
+    <link rel="stylesheet" href="./dist/output-tailwind.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@100;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+
+    <style>
+        /* Mini Boutique Card CSS */
+        .mini-boutique-card {
+            background: #fff;
+            border-radius: 28px;
+            padding: 0;
+            border: 1px solid rgba(107, 142, 122, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+        }
+
+        .mini-boutique-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(107, 142, 122, 0.15);
+            border-color: rgba(107, 142, 122, 0.25);
+        }
+
+        .mini-card-rating-top {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2D3A32;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .mini-card-wishlist-top {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2D3A32;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .mini-card-wishlist-top.active {
+            background: #2E7D32 !important;
+            color: #FFFFFF !important;
+        }
+
+        .mini-card-wishlist-top.active i {
+            color: #FFFFFF !important;
+        }
+
+        .mini-card-wishlist-top:hover {
+            background: #228B22;
+            color: #FFFFFF;
+            transform: scale(1.1);
+        }
+
+        .mini-card-overlay-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 50px 15px 20px;
+            z-index: 10;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 40%, transparent 100%);
+            color: #FFFFFF;
+            transition: all 0.4s ease;
+            overflow: hidden;
+        }
+
+        .mini-card-footer-container {
+            position: relative;
+            width: 100%;
+            height: 50px;
+            overflow: hidden;
+        }
+
+        .mini-card-info-slide,
+        .mini-card-actions-slide {
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.5s cubic-bezier(0.33, 1, 0.68, 1);
+        }
+
+        .mini-card-actions-slide {
+            top: 100%;
+            gap: 10px;
+        }
+
+        .mini-boutique-card:hover .mini-card-info-slide {
+            transform: translateY(-100%);
+        }
+
+        .mini-boutique-card:hover .mini-card-actions-slide {
+            transform: translateY(-100%);
+        }
+
+        /* MOBILE FIX: Show actions by default on touch devices */
+        @media (max-width: 768px) {
+            .mini-card-footer-container {
+                height: auto !important;
+                overflow: visible !important;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .mini-card-info-slide,
+            .mini-card-actions-slide {
+                position: relative !important;
+                top: 0 !important;
+                left: 0 !important;
+                transform: none !important;
+                height: auto !important;
+                width: 100% !important;
+            }
+
+            .mini-card-actions-slide {
+                margin-top: 5px;
+            }
+
+            .mini-card-buy-btn {
+                height: 36px !important;
+                font-size: 0.75rem !important;
+            }
+
+            .mini-card-cart-icon-btn {
+                height: 36px !important;
+            }
+
+            .mini-card-overlay-bottom {
+                padding: 40px 10px 12px !important;
+            }
+
+            .mini-card-name {
+                font-size: 1.35rem !important;
+                /* Significantly increased for better mobile visibility */
+            }
+
+            .mini-card-price {
+                font-size: 0.95rem !important;
+            }
+        }
+
+        .mini-card-buy-btn {
+            width: calc(80% - 5px);
+            height: 42px;
+            background: #FFFFFF;
+            color: #2D3A32;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .mini-card-buy-btn:hover {
+            background: #2D3A32;
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        .mini-card-cart-icon-btn {
+            width: calc(20% - 5px);
+            height: 42px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mini-card-cart-icon-btn i {
+            font-size: 1.25rem;
+        }
+
+        .mini-card-cart-icon-btn:hover {
+            background: #FFFFFF;
+            color: #2D3A32;
+            transform: translateY(-2px);
+        }
+
+        .mini-card-cart-icon-btn.active-success,
+        .mini-card-cart-icon-btn.added {
+            background: #2E7D32 !important;
+            color: #FFFFFF !important;
+            border-color: #2E7D32 !important;
+        }
+
+        .mini-card-cart-icon-btn.active-success i,
+        .mini-card-cart-icon-btn.added i {
+            color: #FFFFFF !important;
+        }
+
+        .mini-card-details-left {
+            text-align: left;
+            flex: 1;
+            padding-right: 10px;
+        }
+
+        .mini-card-details-right {
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .mini-card-price-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+        }
+
+        .mini-card-origin-price {
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: line-through;
+            margin-bottom: -1px;
+            font-weight: 500;
+        }
+
+        .mini-card-price {
+            font-size: 1rem;
+            color: #FFFFFF;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+        }
+
+        .mini-card-img-wrapper {
+            width: 100%;
+            aspect-ratio: 4/5;
+            overflow: hidden;
+            background: #f1f5f2;
+            position: relative;
+        }
+
+        .mini-card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .mini-boutique-card:hover .mini-card-img {
+            transform: scale(1.1);
+        }
+
+        .mini-card-name {
+            font-family: 'Manjari', sans-serif !important;
+            font-size: 1.25rem;
+            /* Increased for better visibility */
+            color: #FFFFFF;
+            margin: 0;
+            font-weight: 700;
+            max-width: 100%;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            line-height: 1.25;
+        }
+
+        .grid-fade-enter {
+            opacity: 0;
+            transform: translateY(20px) scale(0.95);
+        }
+
+        .grid-fade-active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+
+
+        .header-menu.fixed {
+            background-color: #000 !important;
+        }
+
+        .header-menu .menu-main ul li a::before,
+        .header-menu .menu-main ul li .link::before {
+            background-color: #fff !important;
+        }
+
+        /* Fix Kids mega-menu centering - combine translateX and scaleY transforms */
+        .menu-main>ul>li.group:hover .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(1) !important;
+        }
+
+        .menu-main>ul>li.group .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(0) !important;
+            transform-origin: top center;
+        }
+
+        #top-nav {
+            background-color: #333333 !important;
+        }
+
+        /* ✅ SYNCHRONIZED MODAL STYLES */
+        /* ✅ SYNCHRONIZED MODAL STYLES */
+        .modal-cart-block,
+        .modal-wishlist-block {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 10000 !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            pointer-events: none !important;
+        }
+
+        .modal-cart-block.open,
+        .modal-wishlist-block.open {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+
+        .modal-cart-main,
+        .modal-wishlist-main {
+            max-width: 450px !important;
+            width: 100% !important;
+            margin: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            height: calc(100vh - 40px) !important;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            border-radius: 32px !important;
+            border: 1px solid rgba(107, 142, 122, 0.1) !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
+            overflow: hidden !important;
+            background: #fff !important;
+            transform: scale(0.9) translateY(20px) !important;
+        }
+
+        .modal-cart-block.open .modal-cart-main,
+        .modal-wishlist-block.open .modal-wishlist-main {
+            transform: scale(1) translateY(0) !important;
+        }
+
+        .modal-cart-main .heading,
+        .modal-wishlist-main .heading {
+            background: #FDF5ED !important;
+            padding: 24px !important;
+            border-bottom: 1px solid rgba(107, 142, 122, 0.08) !important;
+        }
+
+        .modal-cart-main .close-btn,
+        .modal-wishlist-main .close-btn {
+            top: 20px !important;
+            right: 20px !important;
+            width: 36px !important;
+            height: 36px !important;
+            background: white !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            border: none !important;
+            color: #2D3A32 !important;
+            position: absolute !important;
+        }
+
+        .modal-cart-main .close-btn:hover,
+        .modal-wishlist-main .close-btn:hover {
+            transform: rotate(90deg) scale(1.1) !important;
+            background: #228B22 !important;
+            color: white !important;
+        }
+
+        .modal-cart-main .button-main,
+        .modal-wishlist-main .button-main {
+            background: #228B22 !important;
+            border-radius: 100px !important;
+            height: 52px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px !important;
+            border: none !important;
+            color: white !important;
+            transition: all 0.3s ease !important;
+        }
+
+        .modal-cart-main .button-main:hover,
+        .modal-wishlist-main .button-main:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 20px rgba(34, 139, 34, 0.2) !important;
+        }
+
+        .modal-cart-main table th,
+        .modal-wishlist-main table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .modal-wishlist-main table th {
+            padding: 12px 24px !important;
+        }
+
+        .modal-cart-main table td,
+        .modal-wishlist-main table td {
+            padding: 15px 0;
+        }
+
+        .modal-wishlist-main table td {
+            padding: 15px 24px !important;
+        }
+
+        .modal-cart-main>.footer-modal,
+        .modal-wishlist-main>.footer-modal {
+            z-index: 40 !important;
+            background: #fff !important;
+            flex-shrink: 0 !important;
+        }
+
+        .cart-scroll-container {
+            flex: 1 !important;
+            overflow-y: auto !important;
+            min-height: 0 !important;
+            padding: 20px !important;
+        }
+
+        #wishlist-product-list {
+            flex: 1 !important;
+            overflow-y: auto !important;
+        }
+
+        @media (max-width: 575px) {
+
+            .modal-cart-main,
+            .modal-wishlist-main {
+                max-width: 100% !important;
+                height: 100vh !important;
+                border-radius: 0 !important;
+            }
+        }
+
+        /* =============================================
+           PREMIUM BOTANICAL FOOTER — DARK THEME
+           ============================================= */
+        .footer-botanical {
+            background: #000000;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-botanical::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 2px 2px, rgba(107, 142, 122, 0.07) 1px, transparent 0);
+            background-size: 32px 32px;
+            pointer-events: none;
+        }
+
+        .footer-botanical .footer-top-accent {
+            height: 4px;
+            background: linear-gradient(90deg, #A8C5B4, #6B8E7A, #D4B996, #6B8E7A, #A8C5B4);
+        }
+
+        .footer-botanical .footer-inner {
+            position: relative;
+            z-index: 2;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 60px 24px 40px;
+        }
+
+        /* Logo & Brand */
+        .footer-botanical .footer-brand {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-botanical .footer-logo {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(107, 142, 122, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .footer-botanical .footer-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .footer-botanical .footer-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .footer-botanical .footer-tagline {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: rgba(255, 255, 255, 0.55);
+            max-width: 280px;
+        }
+
+        /* Column Grid */
+        .footer-botanical .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr 1fr 1.3fr;
+            gap: 40px;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-botanical .footer-grid {
+                grid-template-columns: 1fr 1fr 1fr;
+                gap: 36px;
+            }
+
+            .footer-botanical .footer-brand {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .footer-botanical .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 28px;
+            }
+
+            .footer-botanical .footer-contact-col {
+                grid-column: 1 / -1;
+            }
+        }
+
+        /* Column Headings — Consistent */
+        .footer-botanical .footer-col-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .footer-botanical .footer-col-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 28px;
+            height: 2.5px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, #6B8E7A, #A8C5B4);
+        }
+
+        /* Links — Consistent */
+        .footer-botanical .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.55);
+            text-decoration: none;
+            padding: 6px 0;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-botanical .footer-link::before {
+            content: '';
+            width: 0;
+            height: 1.5px;
+            background: #A8C5B4;
+            position: absolute;
+            bottom: 2px;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+
+        .footer-botanical .footer-link:hover {
+            color: #A8C5B4;
+            transform: translateX(4px);
+        }
+
+        .footer-botanical .footer-link:hover::before {
+            width: 100%;
+        }
+
+        .footer-botanical .footer-link i {
+            font-size: 0.7rem;
+            color: rgba(107, 142, 122, 0.6);
+            transition: color 0.3s ease;
+        }
+
+        .footer-botanical .footer-link:hover i {
+            color: #A8C5B4;
+        }
+
+        /* Contact Details */
+        .footer-botanical .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+        }
+
+        .footer-botanical .footer-contact-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: rgba(107, 142, 122, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1rem;
+            color: #A8C5B4;
+            transition: all 0.3s ease;
+        }
+
+        .footer-botanical .footer-contact-item:hover .footer-contact-icon {
+            background: #6B8E7A;
+            color: white;
+            transform: scale(1.08);
+        }
+
+        .footer-botanical .footer-contact-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: rgba(255, 255, 255, 0.35);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .footer-botanical .footer-contact-value {
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500;
+            word-break: break-word;
+        }
+
+        /* Decorative Leaf */
+        .footer-botanical .footer-leaf {
+            position: absolute;
+            opacity: 0.06;
+            pointer-events: none;
+        }
+
+        .footer-botanical .footer-leaf-1 {
+            top: 20px;
+            right: -30px;
+            width: 200px;
+            height: 200px;
+            transform: rotate(15deg);
+        }
+
+        .footer-botanical .footer-leaf-2 {
+            bottom: 60px;
+            left: -40px;
+            width: 160px;
+            height: 160px;
+            transform: rotate(-25deg);
+        }
+
+        /* Bottom Bar */
+        .footer-bottom-bar {
+            background: rgba(255, 255, 255, 0.04);
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 0;
+        }
+
+        .footer-bottom-bar .footer-bottom-inner {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 640px) {
+            .footer-bottom-bar .footer-bottom-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        .footer-bottom-bar .footer-copyright {
+            font-size: 0.82rem;
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        .footer-bottom-bar .footer-copyright span {
+            color: #E8A0BF;
+        }
+
+        .footer-bottom-bar .footer-social {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-bottom-bar .footer-social-label {
+            font-size: 0.75rem;
+            color: rgba(255, 255, 255, 0.35);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-right: 4px;
+        }
+
+        .footer-bottom-bar .footer-social a {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        .footer-botanical .footer-social a:hover {
+            background: #6B8E7A;
+            border-color: #6B8E7A;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(107, 142, 122, 0.3);
+        }
+
+        .clear-btn:hover {
+            background-color: black !important;
+            color: white !important;
+            border-color: black !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[38px] relative z-[100] shadow-sm"
+        style="background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
+        <div class="container mx-auto h-full px-4 md:px-0">
+            <div class="top-nav-main flex justify-between items-center h-full">
+                <div class="left-content flex items-center gap-4 md:gap-6">
+                    <a href="tel:+919003123003"
+                        class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1"
+                        style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;"
+                        onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                        <i class="ph ph-phone text-sm md:text-lg"></i>
+                        <span class="max-sm:hidden">+919003123003</span>
+                    </a>
+                    <div class="w-px h-3.5 md:h-4 rounded-full" style="background: rgba(0,0,0,0.1);"></div>
+                    <a href="mailto:theindiantribe.jri@gmail.com"
+                        onclick="if(window.innerWidth < 1024) { window.open('https://mail.google.com/mail/?view=cm&fs=1&to=theindiantribe.jri@gmail.com', '_blank'); return false; }"
+                        class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1"
+                        style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;"
+                        onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                        <i class="ph ph-envelope-simple text-sm md:text-lg"></i>
+                        <span class="max-sm:hidden">theindiantribe.jri@gmail.com</span>
+                    </a>
+                </div>
+
+                <div class="right-content flex items-center gap-3 md:gap-5">
+                    <span class="font-bold uppercase max-md:hidden drop-shadow-sm"
+                        style="color: #6b7280; font-size: 11px; letter-spacing: 0.15em;">Follow Us:</span>
+                    <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
+                        target="_blank"
+                        class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent"
+                        style="color: #4b5563; border-color: rgba(0,0,0,0.1);"
+                        onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-facebook text-sm"></i>
+                    </a>
+                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank"
+                        class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent"
+                        style="color: #4b5563; border-color: rgba(0,0,0,0.1);"
+                        onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-instagram text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="header" class="relative w-full" style="z-index: 1000;">
+        <div class="header-menu style-one absolute top-0 left-0 right-0 w-full md:h-[74px] h-[56px] bg-black">
+            <div class="container mx-auto h-full">
+                <div class="header-main flex justify-between h-full">
+                    <div class="menu-mobile-icon lg:hidden flex items-center">
+                        <i class="icon-category text-2xl" style="color: #fff;"></i>
+                    </div>
+                    <div class="left flex items-center gap-16">
+                        <a href="index.html"
+                            class="flex items-center max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2">
+                            <img src="assets/images/header/IndianTribeLogo.jpg" alt="Anvogue Logo"
+                                class="h-16 w-auto object-contain" /></a>
+                        <div class="menu-main h-full max-lg:hidden">
+                            <ul class="flex items-center gap-8 h-full">
+                                <li class="h-full relative">
+                                    <a href="index.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center font-bold"
+                                        style="color: #fff;">
+                                        Home </a>
+
+                                </li>
+
+                                <li class="h-full relative group">
+
+                                    <a href="./shop.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center active"
+                                        style="color: #fff;">
+                                        Shop
+                                    </a>
+
+                                    <div class="mega-menu absolute top-[74px] left-1/2 -translate-x-1/2 
+                bg-white rounded-2xl shadow-md py-8 
+                opacity-0 invisible group-hover:opacity-100 group-hover:visible"
+                                        style="min-width: 600px; max-width: 1200px; width: max-content;">
+
+                                        <!-- FIXED: removed container -->
+                                        <div class="w-full px-10">
+
+                                            <!-- FIXED: removed basis & justify-between -->
+                                            <div class="nav-link flex gap-12">
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full group">
+
+                                    <a href="#!"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center font-bold"
+                                        style="color: #fff;">
+                                        Kids
+                                    </a>
+
+                                    <!-- KIDS MEGA MENU -->
+                                    <div class="mega-menu kids-mega-menu absolute top-[74px] left-1/2 bg-white 
+            w-auto max-w-none py-10 opacity-0 invisible 
+            group-hover:opacity-100 group-hover:visible duration-300 shadow-md rounded-2xl">
+
+
+                                        <div class="flex justify-center gap-6 px-10 flex-nowrap">
+
+                                            <a href="shop.html?kids_age=0-6" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+                flex-none text-center flex flex-col items-center justify-center gap-1
+                cursor-pointer transition duration-200 hover:shadow-md" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Infants</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">0 to 6 months</p>
+                                                    <img src="assets/images/header/baby1.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+
+                                            <a href="shop.html?kids_age=6-9" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Crawlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">6 to 9 months</p>
+                                                    <img src="assets/images/header/baby2.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=9-36" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Toddlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">9 months to 3 years
+                                                    </p>
+                                                    <img src="assets/images/header/baby3.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=36-144" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Kids</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">3 to 12 years</p>
+                                                    <img src="assets/images/header/baby4.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full">
+                                    <a href="B2B.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center gap-1 font-bold"
+                                        style="color: #fff;">
+                                        B2B </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="about.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center font-bold"
+                                        style="color: #fff;">
+                                        About us
+                                    </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="contact.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center font-bold"
+                                        style="color: #fff;">
+                                        Contact us </a>
+
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="right flex gap-12 z-[1]">
+                        <div class="list-action flex items-center gap-4">
+                            <div class="user-icon flex items-center justify-center cursor-pointer">
+                                <i class="ph-bold ph-user text-2xl" style="color: #fff;"></i>
+                                <div
+                                    class="login-popup absolute top-[74px] w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
+                                    <a href="login.html" class="button-main w-full text-center">Login</a>
+                                    <div class="text-secondary text-center mt-3 pb-4">
+                                        Don’t have an account?
+                                        <a href="register.html" class="text-black pl-1 hover:underline">Register </a>
+                                    </div>
+                                    <a href="my-account.html"
+                                        class="button-main bg-white text-black border border-black w-full text-center">Dashboard</a>
+
+                                </div>
+                            </div>
+                            <div class="wishlist-icon relative cursor-pointer">
+                                <i class="ph-bold ph-heart text-2xl" style="color: #fff;"></i>
+                                <span
+                                    class="quantity wishlist-quantity absolute -right-1.5 -top-1.5 text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                                <!-- Default value -->
+                            </div>
+
+                            <div class="cart-icon relative cursor-pointer">
+                                <i class="ph-bold ph-handbag text-2xl" style="color: #fff;"></i>
+                                <span class="quantity cart-quantity absolute -right-1.5 -top-1.5 
+        text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="menu-mobile" class="">
+            <div class="menu-container bg-white h-full">
+                <div class="container h-full">
+                    <div class="menu-main h-full overflow-hidden">
+                        <div class="heading py-2 relative flex items-center justify-center">
+                            <div
+                                class="close-menu-mobile-btn absolute left-0 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface flex items-center justify-center">
+                                <i class="ph ph-x text-sm"></i>
+                            </div>
+                            <a href="index.html" class="logo text-3xl font-semibold text-center">Indian Tribe</a>
+                        </div>
+
+                        <div class="list-nav mt-6">
+                            <ul>
+                                <li>
+                                    <a href="index.html"
+                                        class="text-xl font-semibold flex items-center justify-between">Home
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+                                <li>
+                                    <div class="text-xl font-semibold flex items-center justify-between mt-5">
+                                        <a href="shop.html" class="flex-1">Shop</a>
+                                        <span class="text-right mobile-shop-dropdown-toggle cursor-pointer px-3">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </div>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <div class="nav-link grid grid-cols-2 gap-5 gap-y-6 justify-between">
+                                                <!-- Dynamic categories will be loaded here by mega-menu.js -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="#!"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Kids
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <ul class="w-full">
+                                                <li>
+                                                    <a href="shop.html?kids_age=0-6"
+                                                        class="link text-secondary duration-300"> Infants </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=6-9"
+                                                        class="link text-secondary duration-300"> Crawlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=9-36"
+                                                        class="link text-secondary duration-300"> Toddlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=36-144"
+                                                        class="link text-secondary duration-300"> Kids </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="./b2b.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">B2B
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+
+                                <li>
+                                    <a href="contact.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Contact us
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+
+
+    <div class="breadcrumb-block style-img">
+        <div class="breadcrumb-main bg-linear overflow-hidden">
+            <div class="container lg:pt-[134px] pt-24 pb-10 relative">
+                <div class="main-content w-full h-full flex flex-col items-center justify-center relative z-[1]">
+                    <div class="text-content">
+                        <div class="heading2 text-center">Shop</div>
+                        <div class="link flex items-center justify-center gap-1 caption1 mt-3">
+                            <a href="index.html">Homepage</a>
+                            <i class="ph ph-caret-right text-sm text-secondary2"></i>
+                            <div class="text-secondary2 capitalize">Shop</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="shop-product breadcrumb1 lg:py-20 md:py-14 py-10">
+        <div class="container">
+            <div class="flex max-md:flex-wrap max-md:flex-col gap-y-8">
+                <div class="sidebar lg:w-1/4 md:w-1/3 w-full md:pr-12 flex-shrink-0" style="min-width: 280px;">
+                    <div class="filter-type-block pb-8 border-b border-line">
+                        <div class="heading6">Products Type</div>
+                        <div id="categoryList" class="list-type filter-type menu-tab mt-4">
+                            <!-- Categories will be loaded dynamically from API -->
+                            <div class="item tab-item flex items-center justify-between cursor-pointer active"
+                                data-category-id="all">
+                                <div class="type-name text-secondary has-line-before hover:text-black capitalize">
+                                    All Products</div>
+                                <div class="text-secondary2 number">0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="filter-price pb-8 border-b border-line mt-8">
+                        <div class="heading6">Price Range</div>
+                        <div class="tow-bar-block mt-5">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="range-input">
+                            <input class="range-min" type="range" min="0" max="2000" value="0" />
+                            <input class="range-max" type="range" min="0" max="2000" value="2000" />
+                        </div>
+                        <div class="price-block flex items-center justify-between flex-wrap mt-4">
+                            <div class="min flex items-center gap-1">
+                                <div>Min price:</div>
+                                <div class="min-price">₹0</div>
+                            </div>
+                            <div class="min flex items-center gap-1">
+                                <div>Max price:</div>
+                                <div class="max-price">₹2000</div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+                <div class="right-content-wrapper flex-1">
+                    <div id="activeFiltersSection" class="mb-12" style="display: none; margin-bottom: 50px !important;">
+                        <h6 class="heading6 mb-4">Active Filter:</h6>
+                        <div class="list-filtered flex items-center gap-4 flex-wrap mb-4"></div>
+                    </div>
+                    <div id="productList"
+                        class="list-product grid xl:grid-cols-4 lg:grid-cols-3 md:grid-cols-3 sm:grid-cols-2 grid-cols-1 md:gap-[50px] gap-6">
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+    <div id="footer" class="footer">
+        <div class="footer-botanical">
+            <!-- Top Accent Line -->
+            <div class="footer-top-accent"></div>
+
+            <!-- Decorative Leaves -->
+            <svg class="footer-leaf footer-leaf-1" viewBox="0 0 200 200" fill="currentColor" color="#6B8E7A">
+                <ellipse cx="100" cy="80" rx="60" ry="80" transform="rotate(30 100 80)" />
+                <line x1="100" y1="0" x2="100" y2="180" stroke="currentColor" stroke-width="2" opacity="0.3" />
+            </svg>
+            <svg class="footer-leaf footer-leaf-2" viewBox="0 0 160 160" fill="currentColor" color="#6B8E7A">
+                <ellipse cx="80" cy="60" rx="45" ry="60" transform="rotate(-20 80 60)" />
+                <line x1="80" y1="0" x2="80" y2="140" stroke="currentColor" stroke-width="2" opacity="0.3" />
+            </svg>
+
+            <div class="footer-inner">
+                <div class="footer-grid">
+                    <!-- Brand Column -->
+                    <div class="footer-brand">
+                        <a href="index.html" class="footer-logo">
+                            <img src="assets/images/header/IndianTribeLogo.jpg" alt="Indian Tribe Logo" />
+                        </a>
+                        <p class="footer-tagline">The Indian Tribe is a heartfelt brand founded by a mother-in-law and
+                            daughter-in-law duo who believe in safe, natural wellness for the whole family — from
+                            newborns to adults.</p>
+                    </div>
+
+                    <!-- Information Column -->
+                    <div>
+                        <div class="footer-col-title">Information</div>
+                        <a href="./about.html" class="footer-link"><i class="ph ph-caret-right"></i> About Us</a>
+                        <a href="./blog-default.html" class="footer-link"><i class="ph ph-caret-right"></i> Blog</a>
+                        <a href="./contact.html" class="footer-link"><i class="ph ph-caret-right"></i> Contact Us</a>
+                    </div>
+
+                    <!-- Quick Shop Column -->
+                    <div>
+                        <div class="footer-col-title">Quick Shop</div>
+                        <a href="shop.html?category=Porridge Mix" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Porridge Mix</a>
+                        <a href="shop.html?category=Hair & Skin" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Hair & Skin Care</a>
+                        <a href="shop.html?category=Health Care" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Health Care</a>
+                    </div>
+
+                    <!-- Customer Services Column -->
+                    <div>
+                        <div class="footer-col-title">Support</div>
+                        <a href="privacy.html" class="footer-link"><i class="ph ph-caret-right"></i> Privacy Policy</a>
+                        <a href="refund.html" class="footer-link"><i class="ph ph-caret-right"></i> Return & Refund</a>
+                        <a href="terms.html" class="footer-link"><i class="ph ph-caret-right"></i> Terms &
+                            Conditions</a>
+                    </div>
+
+                    <!-- Contact Column -->
+                    <div class="footer-contact-col">
+                        <div class="footer-col-title">Get In Touch</div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-envelope-simple"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Email</div>
+                                <div class="footer-contact-value">theindiantribe.jri@gmail.com</div>
+                            </div>
+                        </div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-phone"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Phone</div>
+                                <div class="footer-contact-value">9003123003</div>
+                            </div>
+                        </div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Address</div>
+                                <div class="footer-contact-value">Bismi Complex, Tenkarai, Periyakulam, Theni District,
+                                    Tamil nadu, India-625601.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div class="footer-bottom-inner">
+                    <div class="footer-copyright">
+                        © 2026 The Indian Tribe. All Rights Reserved. Made with <span>❤</span> by Brand Mindz
+                    </div>
+                    <div class="footer-social">
+                        <span class="footer-social-label">Follow</span>
+                        <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
+                            target="_blank" aria-label="Facebook" class="flex-shrink-0">
+                            <i class="icon-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#"
+                            target="_blank" aria-label="Instagram" class="flex-shrink-0">
+                            <i class="icon-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top-btn" href="#top-nav"><i class="ph-bold ph-caret-up"></i></a>
+
+    <div class="modal-search-block">
+        <div class="modal-search-main md:p-10 p-6 rounded-[32px]">
+            <div class="form-search relative w-full">
+                <i class="ph ph-magnifying-glass absolute heading5 right-6 top-1/2 -translate-y-1/2 cursor-pointer"></i>
+                <input type="text" placeholder="Searching..."
+                    class="text-button-lg h-14 rounded-2xl border border-line w-full pl-6 pr-12" />
+            </div>
+            <div class="keyword mt-8">
+                <div class="heading5">Feature keywords Today</div>
+                <div class="list-keyword flex items-center flex-wrap gap-3 mt-4">
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Dress</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">T-shirt</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Underwear</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Top</button>
+                </div>
+            </div>
+            <div class="list-recent mt-8">
+                <div class="heading6">Recently viewed products</div>
+                <div
+                    class="list-product pb-5 hide-product-sold grid xl:grid-cols-4 sm:grid-cols-3 grid-cols-1 md:gap-[30px] gap-4 mt-4">
+                    <div class="product-item grid-type" data-item="14">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Faux-leather trousers</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-black w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Black</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Green</div>
+                                    </div>
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="13">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Faux-leather trousers</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-black w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Black</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Green</div>
+                                    </div>
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="12">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Off-the-Shoulder Blouse</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                    <div class="color-item bg-yellow w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            yellow</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            green</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="11">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Off-the-Shoulder Blouse</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                    <div class="color-item bg-yellow w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            yellow</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            green</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    </div>
+
+    <script>
+        const products = {
+            hair: [
+                {
+                    tag: "NEW",
+                    tagColor: "bg-[#D4F7B8]",
+                    image: "assets/images/home/hair.PNG",
+                    name: "Baby Massage Oil",
+                    price: 250,
+                    oldPrice: 49,
+                    discount: "-38%"
+                },
+                {
+                    tag: "SALE",
+                    tagColor: "bg-[#FF6A6A]",
+                    image: "assets/images/home/skin.PNG",
+                    name: "Nalangu Maavu",
+                    price: 300,
+                    oldPrice: 59,
+                    discount: "-32%"
+                }
+            ],
+
+            health: [
+                {
+                    tag: "SALE",
+                    tagColor: "bg-[#FF6A6A]",
+                    image: "assets/images/home/health1.png",
+                    name: "Curry Leaf Organic Powder Pouch",
+                    price: 250,
+                    oldPrice: 49,
+                    discount: "-38%"
+                },
+                {
+                    tag: "NEW",
+                    tagColor: "bg-[#D4F7B8]",
+                    image: "assets/images/home/health2.png",
+                    name: "Moringa Soup",
+                    price: 700,
+                    oldPrice: 59,
+                    discount: "-32%"
+                },
+                {
+                    tag: "NEW",
+                    tagColor: "bg-[#D4F7B8]",
+                    image: "assets/images/home/health3.png",
+                    name: "Urai Marunthu",
+                    price: 650,
+                    oldPrice: 59,
+                    discount: "-59%"
+                }
+            ],
+
+            mix: [
+                {
+                    tag: "NEW",
+                    tagColor: "bg-[#D4F7B8]",
+                    image: "assets/images/home/mix1.png",
+                    name: "Baby Rice Ceralac",
+                    price: 200,
+                    oldPrice: 30,
+                    discount: "-33%"
+                },
+                {
+                    tag: "NEW",
+                    tagColor: "bg-[#D4F7B8]",
+                    image: "assets/images/home/mix2.png",
+                    name: "Millet Mix Front",
+                    price: 750,
+                    oldPrice: 30,
+                    discount: "-33%"
+                },
+                {
+                    tag: "NEW",
+                    tagColor: "bg-[#D4F7B8]",
+                    image: "assets/images/home/mix3.png",
+                    name: "Nuts Malt Drink Front",
+                    price: 800,
+                    oldPrice: 30,
+                    discount: "-33%"
+                },
+                {
+                    tag: "NEW",
+                    tagColor: "bg-[#D4F7B8]",
+                    image: "assets/images/home/mix4.png",
+                    name: "Nuts Malt",
+                    price: 450,
+                    oldPrice: 30,
+                    discount: "-33%"
+                }
+            ],
+
+
+        };
+
+
+    </script>
+    <script>
+        function renderProductCard(product) {
+            let image = (Array.isArray(product.images) && product.images.length > 0)
+                ? product.images[0]
+                : "assets/images/placeholder.png";
+
+            // If it's not an absolute URL, prepend the base path
+            if (image && !image.startsWith('http') && image !== "assets/images/placeholder.png") {
+                image = `https://indiantribe.brandmindz.com/routes/uploads/products/${image}`;
+            }
+
+            const price = product.price;
+
+            // Calculate discount safely
+            const oldPrice = Number(product.oldPrice || 0);
+            const discount = (oldPrice && oldPrice > price)
+                ? `-${Math.round(((oldPrice - price) / oldPrice) * 100)}%`
+                : "";
+
+            const rate = parseFloat(product.rate || 0).toFixed(1);
+
+            const variation = (Array.isArray(product.variations) && product.variations[0]) || {};
+            const buyNowPrice = variation.amount || price || 0;
+            const buyNowWeight = variation.quantity || "";
+
+            return `
+                <div class="mini-boutique-card grid-fade-active" data-product-id="${product.id}">
+                    <!-- Top Corners -->
+                    <div class="mini-card-rating-top">
+                        <i class="ph-fill ph-star" style="color: #FFD700;"></i>
+                        <span>${rate}</span>
+                    </div>
+                    <div class="mini-card-wishlist-top add-wishlist-btn-dynamic" data-product-id="${product.id}">
+                        <i class="ph ph-heart"></i>
+                    </div>
+
+                    <div class="mini-card-img-wrapper" onclick="window.location.href='updated_shop.html?id=${product.id}'">
+                        <img src="${image}" alt="${product.name}" class="mini-card-img">
+                        <div class="mini-card-overlay-bottom">
+                            <div class="mini-card-footer-container">
+                                <!-- Layer 1: Info (Name/Price) -->
+                                <div class="mini-card-info-slide">
+                                    <div class="mini-card-details-left">
+                                        <h4 class="mini-card-name">${product.name}</h4>
+                                    </div>
+                                    <div class="mini-card-details-right">
+                                        <div class="mini-card-price-block">
+                                            ${oldPrice && oldPrice > price ? `<span class="mini-card-origin-price">₹${oldPrice}</span>` : ""}
+                                            <span class="mini-card-price">₹${price}</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Layer 2: Actions (Buy/Cart) -->
+                                <div class="mini-card-actions-slide" onclick="event.stopPropagation();">
+                                    <button class="mini-card-cart-icon-btn add-cart-btn-dynamic boutique-cart-btn" data-product-id="${product.id}" title="Add to Cart">
+                                        <i class="ph ph-shopping-cart-simple"></i>
+                                    </button>
+                                    <button class="mini-card-buy-btn" onclick="window.location.href='checkout.html?id=${product.id}&weight=${encodeURIComponent(buyNowWeight)}&price=${encodeURIComponent(buyNowPrice)}'">
+                                        Buy Now
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+    </script>
+
+    <!-- MODALS -->
+    <div class="modal-wishlist-block">
+        <div class="modal-wishlist-main py-6">
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Wishlist</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center duration-300 cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- Wishlist Table -->
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="border-b border-line text-left">
+                        <th class="py-3 px-6 w-[90px]">Image</th>
+                        <th class="py-3 px-6">Product Name</th>
+                        <th class="py-3 px-6 text-right">Price</th>
+                        <th class="py-3 px-6 text-right">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="wishlist-product-list">
+                    <!-- Dynamic rows go here -->
+                </tbody>
+            </table>
+
+
+            <div class="footer-modal p-6 border-t bg-white border-line absolute bottom-0 left-0 w-full text-center">
+                <a href="wishlist.html" class="button-main w-full text-center uppercase">View All Wish List</a>
+                <div
+                    class="text-button-uppercase continue mt-4 text-center has-line-before cursor-pointer inline-block">
+                    Or continue shopping
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-cart-block">
+        <div class="modal-cart-main py-6">
+
+            <!-- HEADER -->
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Shopping Cart</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- CART TABLE (Scrollable Flex) -->
+            <div class="cart-scroll-container px-6">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="border-b border-line text-left">
+                            <th class="py-3 w-[80px]">Image</th>
+                            <th class="py-3 px-2">Product</th>
+                            <th class="py-3 text-center">Qty</th>
+                            <th class="py-3 text-right">Price</th>
+                            <th class="py-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mini-cart-product-list">
+                        <!-- dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer-modal p-6 border-t bg-white border-line w-full">
+                <div class="flex justify-between items-center mb-5">
+                    <span class="text-title font-semibold text-black" style="font-size: 16px;">Subtotal</span>
+                    <span id="mini-cart-subtotal" class="font-bold text-black" style="font-size: 18px;">₹0.00</span>
+                </div>
+
+                <a href="cart.html"
+                    class="w-full text-center uppercase text-white font-bold block transition-transform duration-300 hover:-translate-y-1"
+                    style="background-color: #228B22; letter-spacing: 0.5px; border-radius: 8px; padding: 14px 0;">
+                    VIEW CART
+                </a>
+
+                <div class="continue mt-4 text-center cursor-pointer w-full"
+                    onclick="document.querySelector('.modal-cart-block').classList.remove('open')">
+                    <span
+                        class="uppercase font-bold text-black border-none hover:text-[#228B22] transition-colors duration-300 pointer-events-auto"
+                        style="font-size: 13px; letter-spacing: 0.5px;">OR CONTINUE SHOPPING</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="js/state-manager.js"></script>
+    <script src="js/ui-sync.js"></script>
+    <script src="js/add-to-cart-shared.js"></script>
+    <script src="js/wishlist-qv.js"></script>
+    <script src="js/quick-view-shared.js"></script>
+    <script src="js/mega-menu.js"></script>
+    <script src="./assets/js/phosphor-icons.js"></script>
+    <script src="./assets/js/jquery-3.7.0.js"></script>
+    <script src="./assets/js/swiper-bundle.min.js"></script>
+    <script src="./assets/js/main.js"></script>
+    <script src="./js/productlist.js"></script>
+
+    <script>
+        function formatDate(date) {
+            const options = { day: 'numeric', month: 'long' };
+            return date.toLocaleDateString('en-IN', options);
+        }
+
+        function setEstimatedDelivery() {
+            const today = new Date();
+            const startDate = new Date(today);
+            startDate.setDate(today.getDate() + 7);
+            const endDate = new Date(today);
+            endDate.setDate(today.getDate() + 10);
+            const deliveryText = `${formatDate(startDate)} - ${formatDate(endDate)}`;
+            const deliveryEl = document.getElementById('estimated-delivery');
+            if (deliveryEl) deliveryEl.textContent = deliveryText;
+        }
+        setEstimatedDelivery();
+    </script>
+
+    <script>
+        function renderMenu(categoryKey, menuId) {
+            const ul = document.getElementById(menuId);
+            if (!ul || !CATEGORY_MAP[categoryKey]) return;
+            const categoryId = CATEGORY_MAP[categoryKey];
+            const products = ALL_PRODUCTS.filter(p => String(p.category_id) === String(categoryId));
+            if (products.length === 0) return;
+            ul.innerHTML = "";
+            products.forEach(product => {
+                ul.innerHTML += `
+                    <li>
+                        <a href="updated_shop.html?id=${product.id}" class="link text-secondary">
+                           ${product.name}
+                        </a>
+                    </li>
+                `;
+            });
+        }
+    </script>
+
+    <script>
+        // Shop dropdown toggle functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const dropdownToggle = document.querySelector('.shop-dropdown-toggle');
+            const dropdownMenu = document.querySelector('.shop-mega-menu');
+            const dropdownContainer = document.querySelector('.shop-dropdown-container');
+
+            if (dropdownToggle && dropdownMenu) {
+                // Toggle dropdown on icon click
+                dropdownToggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const isVisible = dropdownMenu.classList.contains('opacity-100');
+
+                    if (isVisible) {
+                        dropdownMenu.classList.remove('opacity-100', 'visible');
+                        dropdownMenu.classList.add('opacity-0', 'invisible');
+                    } else {
+                        dropdownMenu.classList.remove('opacity-0', 'invisible');
+                        dropdownMenu.classList.add('opacity-100', 'visible');
+                    }
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function (e) {
+                    if (!dropdownContainer.contains(e.target)) {
+                        dropdownMenu.classList.remove('opacity-100', 'visible');
+                        dropdownMenu.classList.add('opacity-0', 'invisible');
+                    }
+                });
+            }
+
+            // Mobile shop dropdown toggle
+            const mobileShopToggle = document.querySelector('.mobile-shop-dropdown-toggle');
+            if (mobileShopToggle) {
+                mobileShopToggle.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const parentLi = this.closest('li');
+                    if (parentLi) {
+                        parentLi.classList.toggle('open');
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="js/payment-status-modal.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,815 @@
+    <!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Terms & Conditions | Indian Tribe</title>
+    <link rel="shortcut icon" href="assets/images/header/IndianTribeLogo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./dist/output-scss.css" />
+    <link rel="stylesheet" href="./dist/output-tailwind.css" />
+    <style>
+        .header-menu.fixed {
+            background-color: #000 !important;
+        }
+
+        .header-menu .menu-main ul li a::before,
+        .header-menu .menu-main ul li .link::before {
+            background-color: #fff !important;
+        }
+
+        /* Fix Kids mega-menu centering - combine translateX and scaleY transforms */
+        .menu-main>ul>li.group:hover .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(1) !important;
+        }
+
+        .menu-main>ul>li.group .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(0) !important;
+            transform-origin: top center;
+        }
+
+        #top-nav {
+            background-color: #333333 !important;
+        }
+
+        /* ✅ SYNCHRONIZED MODAL STYLES */
+        .modal-cart-block,
+        .modal-wishlist-block {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 10000 !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            pointer-events: none !important;
+        }
+
+        .modal-cart-block.open,
+        .modal-wishlist-block.open {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+
+        .modal-cart-main,
+        .modal-wishlist-main {
+            max-width: 450px !important;
+            width: 100% !important;
+            margin: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            height: calc(100vh - 40px) !important;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            border-radius: 32px !important;
+            border: 1px solid rgba(107, 142, 122, 0.1) !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
+            overflow: hidden !important;
+            background: #fff !important;
+            transform: scale(0.9) translateY(20px) !important;
+        }
+
+        .modal-cart-block.open .modal-cart-main,
+        .modal-wishlist-block.open .modal-wishlist-main {
+            transform: scale(1) translateY(0) !important;
+        }
+
+        .modal-cart-main .heading,
+        .modal-wishlist-main .heading {
+            background: #FDF5ED !important;
+            padding: 24px !important;
+            border-bottom: 1px solid rgba(107, 142, 122, 0.08) !important;
+        }
+
+        .modal-cart-main .close-btn,
+        .modal-wishlist-main .close-btn {
+            top: 20px !important;
+            right: 20px !important;
+            width: 36px !important;
+            height: 36px !important;
+            background: white !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            border: none !important;
+            color: #2D3A32 !important;
+            position: absolute !important;
+        }
+
+        .modal-cart-main .close-btn:hover,
+        .modal-wishlist-main .close-btn:hover {
+            transform: rotate(90deg) scale(1.1) !important;
+            background: #228B22 !important;
+            color: white !important;
+        }
+
+        .modal-wishlist-main {
+            background-color: #fff !important;
+            z-index: 50 !important;
+        }
+
+        .cart-scroll-container {
+            flex: 1 !important;
+            overflow-y: auto !important;
+            min-height: 0 !important;
+            padding: 20px !important;
+        }
+        #wishlist-product-list {
+            flex: 1 !important;
+            overflow-y: auto !important;
+        }
+
+        .modal-cart-main>.footer-modal,
+        .modal-wishlist-main>.footer-modal {
+            z-index: 40 !important;
+            background: #fff !important;
+            padding: 24px !important;
+            border-top: 1px solid rgba(107, 142, 122, 0.08) !important;
+            flex-shrink: 0 !important;
+            margin-top: auto !important;
+        }
+
+        .modal-cart-block .button-main,
+        .modal-wishlist-block .button-main {
+            background: #228B22 !important;
+            border-radius: 100px !important;
+            height: 52px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px !important;
+            transition: all 0.3s ease !important;
+            border: none !important;
+            color: white !important;
+        }
+
+        .modal-cart-block .button-main:hover,
+        .modal-wishlist-block .button-main:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 20px rgba(34, 139, 34, 0.2) !important;
+        }
+
+        .modal-cart-main table th,
+        .modal-wishlist-main table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .modal-wishlist-main table th {
+            padding: 12px 24px !important;
+        }
+
+        .modal-cart-main table td,
+        .modal-wishlist-main table td {
+            padding: 15px 0;
+        }
+        .modal-wishlist-main table td {
+            padding: 15px 24px !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[38px] relative z-[100] shadow-sm" style="background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
+        <div class="container mx-auto h-full px-4 md:px-0">
+            <div class="top-nav-main flex justify-between items-center h-full">
+                <div class="left-content flex items-center gap-4 md:gap-6">
+                    <a href="tel:+919003123003" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                        <i class="ph ph-phone text-sm md:text-lg"></i>
+                        <span class="max-sm:hidden">+919003123003</span>
+                    </a>
+                    <div class="w-px h-3.5 md:h-4 rounded-full" style="background: rgba(0,0,0,0.1);"></div>
+                    <a href="mailto:theindiantribe.jri@gmail.com" onclick="if(window.innerWidth < 1024) { window.open('https://mail.google.com/mail/?view=cm&fs=1&to=theindiantribe.jri@gmail.com', '_blank'); return false; }" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                        <i class="ph ph-envelope-simple text-sm md:text-lg"></i>
+                        <span class="max-sm:hidden">theindiantribe.jri@gmail.com</span>
+                    </a>
+                </div>
+                
+                <div class="right-content flex items-center gap-3 md:gap-5">
+                    <span class="font-bold uppercase max-md:hidden drop-shadow-sm" style="color: #6b7280; font-size: 11px; letter-spacing: 0.15em;">Follow Us:</span>
+                    <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
+                        target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-facebook text-sm"></i>
+                    </a>
+                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-instagram text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="header" class="relative w-full">
+        <div class="header-menu style-one absolute top-0 left-0 right-0 w-full md:h-[74px] h-[56px] bg-black">
+            <div class="container mx-auto h-full">
+                <div class="header-main flex justify-between h-full">
+                    <div class="menu-mobile-icon lg:hidden flex items-center">
+                        <i class="icon-category text-2xl" style="color: #fff;"></i>
+                    </div>
+                    <div class="left flex items-center gap-16">
+                        <a href="index.html"
+                            class="flex items-center max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2">
+                            <img src="assets/images/header/IndianTribeLogo.jpg" alt="Anvogue Logo"
+                                class="h-16 w-auto object-contain" /></a>
+                        <div class="menu-main h-full max-lg:hidden">
+                            <ul class="flex items-center gap-8 h-full">
+                                <li class="h-full relative">
+                                    <a href="index.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center gap-1"
+                                        style="color: #fff;">
+                                        Home </a>
+
+                                </li>
+
+                                <li class="h-full relative group">
+
+                                    <a href="./shop.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Shop
+                                    </a>
+
+                                    <div class="mega-menu absolute top-[74px] left-1/2 -translate-x-1/2 
+                bg-white rounded-2xl shadow-md py-8 
+                opacity-0 invisible group-hover:opacity-100 group-hover:visible"
+                                        style="min-width: 600px; max-width: 1200px; width: max-content;">
+
+                                        <div class="w-full px-10">
+                                            <div class="nav-link flex gap-12">
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full group">
+
+                                    <a href="#!"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Kids
+                                    </a>
+
+                                    <div class="mega-menu kids-mega-menu absolute top-[74px] left-1/2 bg-white 
+            w-auto max-w-none py-10 opacity-0 invisible 
+            group-hover:opacity-100 group-hover:visible duration-300 shadow-md rounded-2xl">
+
+
+                                        <div class="flex justify-center gap-6 px-10 flex-nowrap">
+
+                                            <a href="shop.html?kids_age=0-6" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+                flex-none text-center flex flex-col items-center justify-center gap-1
+                cursor-pointer transition duration-200 hover:shadow-md" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Infants</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">0 to 6 months</p>
+                                                    <img src="assets/images/header/baby1.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+
+                                            <a href="shop.html?kids_age=6-9" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Crawlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">6 to 9 months</p>
+                                                    <img src="assets/images/header/baby2.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=9-36" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Toddlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">9 months to 3 years
+                                                    </p>
+                                                    <img src="assets/images/header/baby3.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=36-144" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Kids</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">3 to 12 years</p>
+                                                    <img src="assets/images/header/baby4.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full">
+                                    <a href="B2B.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        B2B </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="about.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        About us
+                                    </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="contact.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Contact us </a>
+
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="right flex gap-12 z-[1]">
+                        <div class="list-action flex items-center gap-4">
+                            <div class="user-icon flex items-center justify-center cursor-pointer">
+                                <i class="ph-bold ph-user text-2xl" style="color: #fff;"></i>
+                                <div
+                                    class="login-popup absolute top-[74px] w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
+                                    <a href="login.html" class="button-main w-full text-center">Login</a>
+                                    <div class="text-secondary text-center mt-3 pb-4">
+                                        Don’t have an account?
+                                        <a href="register.html" class="text-black pl-1 hover:underline">Register </a>
+                                    </div>
+                                    <a href="my-account.html"
+                                        class="button-main bg-white text-black border border-black w-full text-center">Dashboard</a>
+                                    <div class="bottom mt-4 pt-4 border-t border-line"></div>
+                                    <a href="#!" class="body1 hover:underline">Support</a>
+                                </div>
+                            </div>
+                            <div class="wishlist-icon relative cursor-pointer">
+                                <i class="ph-bold ph-heart text-2xl" style="color: #fff;"></i>
+                                <span class="quantity wishlist-quantity absolute -right-1.5 -top-1.5 
+        text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                            </div>
+
+                            <div class="cart-icon relative cursor-pointer">
+                                <i class="ph-bold ph-handbag text-2xl" style="color: #fff;"></i>
+                                <span class="quantity cart-quantity absolute -right-1.5 -top-1.5 
+        text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="menu-mobile" class="">
+            <div class="menu-container bg-white h-full">
+                <div class="container h-full">
+                    <div class="menu-main h-full overflow-hidden">
+                        <div class="heading py-2 relative flex items-center justify-center">
+                            <div
+                                class="close-menu-mobile-btn absolute left-0 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface flex items-center justify-center">
+                                <i class="ph ph-x text-sm"></i>
+                            </div>
+                            <a href="index.html" class="logo text-3xl font-semibold text-center">Indian Tribe</a>
+                        </div>
+                        <div class="form-search relative mt-2">
+                            <i
+                                class="ph ph-magnifying-glass text-xl absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer"></i>
+                            <input type="text" placeholder="What are you looking for?"
+                                class="h-12 rounded-lg border border-line text-sm w-full pl-10 pr-4" />
+                        </div>
+                        <div class="list-nav mt-6">
+                            <ul>
+                                <li>
+                                    <a href="index.html"
+                                        class="text-xl font-semibold flex items-center justify-between">Home
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+                                <li>
+                                    <a href="#!"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Shop
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <div class="nav-link grid grid-cols-2 gap-5 gap-y-6 justify-between">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="#!"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Kids
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <ul class="w-full">
+                                                <li>
+                                                    <a href="shop.html?kids_age=0-6"
+                                                        class="link text-secondary duration-300"> Infants </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=6-9"
+                                                        class="link text-secondary duration-300"> Crawlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=9-36"
+                                                        class="link text-secondary duration-300"> Toddlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=36-144"
+                                                        class="link text-secondary duration-300"> Kids </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="./b2b.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">B2B
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+
+                                <li>
+                                    <a href="contact.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Contact us
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu_bar fixed bg-white bottom-0 left-0 w-full h-[70px] sm:hidden z-[101]">
+            <div class="menu_bar-inner grid grid-cols-4 items-center h-full">
+                <a href="index.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <span class="ph-bold ph-house text-2xl block"></span>
+                    <span class="menu_bar-title caption2 font-semibold">Home</span>
+                </a>
+                <a href="shop-filter-canvas.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <span class="ph-bold ph-list text-2xl block"></span>
+                    <span class="menu_bar-title caption2 font-semibold">Category</span>
+                </a>
+                <a href="search-result.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <span class="ph-bold ph-magnifying-glass text-2xl block"></span>
+                    <span class="menu_bar-title caption2 font-semibold">Search</span>
+                </a>
+                <a href="cart.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <div class="cart-icon relative">
+                        <span class="ph-bold ph-handbag text-2xl block"></span>
+                        <span
+                            class="quantity cart-quantity absolute -right-1.5 -top-1.5 text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                    </div>
+                    <span class="menu_bar-title caption2 font-semibold">Cart</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="breadcrumb-block md:py-5 py-5 bg-surface md:mt-[74px] mt-[56px]">
+        <div class="container">
+            <ul class="flex items-center gap-1">
+                <li><a href="index.html"><i class="ph ph-house-line"></i></a></li>
+                <li><i class="ph ph-caret-right text-xs text-secondary"></i></li>
+                <li class="caption1 capitalize">Terms & Conditions</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Terms of Service</h1>
+
+        <p>
+            Welcome to <strong>The Indian Tribe</strong>. By accessing our website and purchasing our products,
+            you agree to comply with and be bound by the following Terms of Service.
+            Please read these terms carefully before using our website.
+        </p>
+
+        <h2>1. Use of Website</h2>
+        <p>
+            You must use this website for lawful purposes only. Any unauthorized use of this website
+            may give rise to a claim for damages and/or be considered a criminal offense under applicable laws.
+        </p>
+
+        <h2>2. Products and Pricing</h2>
+        <p>
+            All products and prices displayed on our website are subject to change without prior notice.
+            While we strive to provide accurate product descriptions, images, and pricing information,
+            we do not guarantee that all content is error-free.
+        </p>
+
+        <h2>3. Orders and Payments</h2>
+        <p>
+            All orders placed through the website are subject to acceptance and product availability.
+            Full payment must be made at the time of placing an order. We reserve the right to cancel
+            or refuse any order at our discretion.
+        </p>
+
+        <h2>4. Intellectual Property</h2>
+        <p>
+            All content available on this website, including text, images, logos, graphics, and design,
+            is the property of <strong>The Indian Tribe</strong> and is protected by applicable copyright
+            and intellectual property laws. Unauthorized use, reproduction, or distribution of any material
+            is strictly prohibited.
+        </p>
+
+        <h2>5. Limitation of Liability</h2>
+        <p>
+            <strong>The Indian Tribe</strong> shall not be liable for any indirect, incidental, special,
+            or consequential damages arising out of the use of, or inability to use, our website or products.
+        </p>
+
+        <h2>6. Governing Law</h2>
+        <p>
+            These Terms of Service shall be governed by and interpreted in accordance with the laws of India.
+            Any disputes arising from the use of this website or our services shall be subject to the
+            jurisdiction of Indian courts.
+        </p>
+
+        <h2>7. Changes to Terms</h2>
+        <p>
+            We reserve the right to update or modify these Terms of Service at any time without prior notice.
+            Continued use of the website after changes are posted constitutes your acceptance of the updated terms.
+        </p>
+
+        <h2>Contact Information</h2>
+        <p>
+            If you have any questions regarding these Terms of Service, please contact us at:
+        </p>
+        <p>
+            <strong>Email:</strong> theindiantribe.jri@gmail.com<br>
+            <strong>Phone:</strong> +91 90031 23003
+        </p>
+
+        <p>
+            This website is managed and operated by <strong>Jarina S</strong>.
+        </p>
+    </div>
+
+    <div id="footer" class="footer">
+        <div class="footer-botanical">
+            <!-- Top Accent Line -->
+            <div class="footer-top-accent"></div>
+
+            <!-- Decorative Leaves -->
+            <svg class="footer-leaf footer-leaf-1" viewBox="0 0 200 200" fill="currentColor" color="#6B8E7A">
+                <ellipse cx="100" cy="80" rx="60" ry="80" transform="rotate(30 100 80)" />
+                <line x1="100" y1="0" x2="100" y2="180" stroke="currentColor" stroke-width="2" opacity="0.3" />
+            </svg>
+            <svg class="footer-leaf footer-leaf-2" viewBox="0 0 160 160" fill="currentColor" color="#6B8E7A">
+                <ellipse cx="80" cy="60" rx="45" ry="60" transform="rotate(-20 80 60)" />
+                <line x1="80" y1="0" x2="80" y2="140" stroke="currentColor" stroke-width="2" opacity="0.3" />
+            </svg>
+
+            <div class="footer-inner">
+                <div class="footer-grid">
+                    <!-- Brand Column -->
+                    <div class="footer-brand">
+                        <a href="index.html" class="footer-logo">
+                            <img src="assets/images/header/IndianTribeLogo.jpg" alt="Indian Tribe Logo" />
+                        </a>
+                        <p class="footer-tagline">The Indian Tribe is a heartfelt brand founded by a mother-in-law and daughter-in-law duo who believe in safe, natural wellness for the whole family — from newborns to adults.</p>
+                    </div>
+
+                    <!-- Information Column -->
+                    <div>
+                        <div class="footer-col-title">Information</div>
+                        <a href="./about.html" class="footer-link"><i class="ph ph-caret-right"></i> About Us</a>
+                        <a href="./blog-default.html" class="footer-link"><i class="ph ph-caret-right"></i> Blog</a>
+                        <a href="./contact.html" class="footer-link"><i class="ph ph-caret-right"></i> Contact Us</a>
+                    </div>
+
+                    <!-- Quick Shop Column -->
+                    <div>
+                        <div class="footer-col-title">Quick Shop</div>
+                        <a href="shop.html?category=Porridge Mix" class="footer-link"><i class="ph ph-caret-right"></i> Porridge Mix</a>
+                        <a href="shop.html?category=Hair & Skin" class="footer-link"><i class="ph ph-caret-right"></i> Hair & Skin Care</a>
+                        <a href="shop.html?category=Health Care" class="footer-link"><i class="ph ph-caret-right"></i> Health Care</a>
+                    </div>
+
+                    <!-- Customer Services Column -->
+                    <div>
+                        <div class="footer-col-title">Support</div>
+                        <a href="privacy.html" class="footer-link"><i class="ph ph-caret-right"></i> Privacy Policy</a>
+                        <a href="refund.html" class="footer-link"><i class="ph ph-caret-right"></i> Return & Refund</a>
+                        <a href="terms.html" class="footer-link"><i class="ph ph-caret-right"></i> Terms & Conditions</a>
+                    </div>
+
+                    <!-- Contact Column -->
+                    <div class="footer-contact-col">
+                        <div class="footer-col-title">Get In Touch</div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-envelope-simple"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Email</div>
+                                <div class="footer-contact-value">theindiantribe.jri@gmail.com</div>
+                            </div>
+                        </div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-phone"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Phone</div>
+                                <div class="footer-contact-value">9003123003</div>
+                            </div>
+                        </div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Address</div>
+                                    <div class="footer-contact-value">Bismi Complex, Tenkarai, Periyakulam, Theni District, Tamil nadu, India-625601.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div class="footer-bottom-inner">
+                    <div class="footer-copyright">
+                        © 2026 The Indian Tribe. All Rights Reserved. Made with <span>❤</span> by Brand Mindz
+                    </div>
+                    <div class="footer-social">
+                        <span class="footer-social-label">Follow</span>
+                        <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr" target="_blank" aria-label="Facebook" class="flex-shrink-0">
+                            <i class="icon-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" aria-label="Instagram" class="flex-shrink-0">
+                            <i class="icon-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <a class="scroll-to-top-btn" href="#top-nav"><i class="ph-bold ph-caret-up"></i></a>
+
+    <!-- Wishlist Modal -->
+    <div class="modal-wishlist-block">
+        <div class="modal-wishlist-main py-6">
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Wishlist</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center duration-300 cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- Wishlist Table -->
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="border-b border-line text-left">
+                        <th class="py-3 px-6 w-[90px]">Image</th>
+                        <th class="py-3 px-6">Product Name</th>
+                        <th class="py-3 px-6 text-right">Price</th>
+                        <th class="py-3 px-6 text-right">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="wishlist-product-list">
+                    <!-- Dynamic rows go here -->
+                </tbody>
+            </table>
+
+
+            <div class="footer-modal p-6 border-t bg-white border-line absolute bottom-0 left-0 w-full text-center">
+                <a href="wishlist.html" class="button-main w-full text-center uppercase">View All Wish List</a>
+                <div
+                    class="text-button-uppercase continue mt-4 text-center has-line-before cursor-pointer inline-block">
+                    Or continue shopping
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal-cart-block">
+        <div class="modal-cart-main py-6">
+
+            <!-- HEADER -->
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Shopping Cart</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- CART TABLE (Scrollable Flex) -->
+            <div class="cart-scroll-container px-6">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="border-b border-line text-left">
+                            <th class="py-3 w-[80px]">Image</th>
+                            <th class="py-3 px-2">Product</th>
+                            <th class="py-3 text-center">Qty</th>
+                            <th class="py-3 text-right">Price</th>
+                            <th class="py-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mini-cart-product-list">
+                        <!-- dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer-modal p-6 border-t bg-white border-line w-full">
+                <div class="flex justify-between items-center mb-5">
+                    <span class="text-title font-semibold text-black" style="font-size: 16px;">Subtotal</span>
+                    <span id="mini-cart-subtotal" class="font-bold text-black" style="font-size: 18px;">₹0.00</span>
+                </div>
+
+                <a href="cart.html" class="w-full text-center uppercase text-white font-bold block transition-transform duration-300 hover:-translate-y-1" style="background-color: #228B22; letter-spacing: 0.5px; border-radius: 8px; padding: 14px 0;">
+                    VIEW CART
+                </a>
+
+                <div class="continue mt-4 text-center cursor-pointer w-full" onclick="document.querySelector('.modal-cart-block').classList.remove('open')">
+                    <span class="uppercase font-bold text-black border-none hover:text-[#228B22] transition-colors duration-300 pointer-events-auto" style="font-size: 13px; letter-spacing: 0.5px;">OR CONTINUE SHOPPING</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+        <script src="js/state-manager.js"></script>
+    <script src="js/ui-sync.js"></script>
+    <script src="js/add-to-cart-shared.js"></script>
+    <script src="js/wishlist-qv.js"></script>
+    <script src="./assets/js/jquery-3.7.0.js"></script>
+    <script src="./assets/js/jquery-browser.js"></script>
+    <script src="./assets/js/swiper-bundle.min.js"></script>
+    <script src="./assets/js/phosphor-icons.js"></script>
+    <script src="./assets/js/scrollreveal.js"></script>
+    <script src="./assets/js/main.js"></script>
+    <script src="js/mega-menu.js"></script>
+
+    <script>
+        // Footer My Account Link Redirection
+        const footerAccountLink = document.getElementById("footerAccountLink");
+        if (footerAccountLink) {
+            footerAccountLink.addEventListener("click", function (e) {
+                if (!localStorage.getItem("user_id")) {
+                    e.preventDefault();
+                    window.location.href = "login.html";
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,2497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indian Tribe</title>
+    <link rel="shortcut icon" href="assets/images/header/IndianTribeLogo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./assets/css/slick.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./dist/output-scss.css" />
+    <link rel="stylesheet" href="./dist/output-tailwind.css" />
+    <style>
+        .header-menu.fixed {
+            background-color: #000 !important;
+        }
+
+        .header-menu .menu-main ul li a::before,
+        .header-menu .menu-main ul li .link::before {
+            background-color: #fff !important;
+        }
+
+        /* Fix Kids mega-menu centering - combine translateX and scaleY transforms */
+        .menu-main>ul>li.group:hover .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(1) !important;
+        }
+
+        .menu-main>ul>li.group .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(0) !important;
+            transform-origin: top center;
+        }
+
+        .modal-cart-main,
+        .modal-wishlist-main {
+            max-width: 450px !important;
+            width: 100% !important;
+            margin: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            height: calc(100vh - 40px) !important;
+            transition: all 0.4s ease-in-out !important;
+        }
+
+        .modal-wishlist-main {
+            background-color: #fff !important;
+            z-index: 50 !important;
+        }
+
+        .cart-scroll-container,
+        #wishlist-product-list {
+            flex: 1 !important;
+            overflow-y: auto !important;
+            padding-bottom: 20px !important;
+        }
+
+        .modal-cart-main .close-btn,
+        .modal-wishlist-main .close-btn {
+            top: 16px !important;
+            right: 16px !important;
+            cursor: pointer !important;
+        }
+
+        .modal-cart-main>.footer-modal,
+        .modal-wishlist-main>.footer-modal {
+            z-index: 40 !important;
+            background: #fff !important;
+        }
+
+        @media (max-width: 575px) {
+
+            .modal-cart-main,
+            .modal-wishlist-main {
+                max-width: 100% !important;
+                height: 100vh !important;
+                border-radius: 0 !important;
+            }
+
+            .modal-cart-block .modal-cart-main,
+            .modal-wishlist-block .modal-wishlist-main {
+                top: 0 !important;
+                right: -100% !important;
+            }
+
+            .modal-cart-block:has(.modal-cart-main.open) .modal-cart-main,
+            .modal-wishlist-block:has(.modal-wishlist-main.open) .modal-wishlist-main {
+                right: 0 !important;
+            }
+        }
+
+        /* Modern Newsletter Modal Styling */
+        .modal-newsletter-main {
+            background: #fff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            max-width: 800px;
+            width: 95%;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-newsletter .main-content {
+            display: flex;
+            min-height: 550px;
+        }
+
+        .modal-newsletter .left {
+            position: relative;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .modal-newsletter .left::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.2), transparent);
+        }
+
+        .modal-newsletter .right {
+            flex: 1;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #fff;
+        }
+
+        .modal-newsletter .close-newsletter-btn {
+            background: #f8f9fa;
+            border: none;
+            transition: all 0.3s ease;
+            z-index: 50;
+        }
+
+        .modal-newsletter .close-newsletter-btn:hover {
+            background: #000;
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .modal-newsletter input {
+            height: 52px;
+            border: 1.5px solid #eee;
+            border-radius: 12px;
+            padding: 0 1.25rem;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .modal-newsletter input:focus {
+            border-color: #000;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .modal-newsletter .button-login {
+            height: 52px;
+            border-radius: 12px;
+            background: #000;
+            color: #fff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+        }
+
+        .modal-newsletter .button-login:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .modal-newsletter .main-content {
+                flex-direction: column;
+                min-height: auto;
+            }
+
+            .modal-newsletter .right {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .modal-newsletter .right h2 {
+                font-size: 1.875rem !important;
+                /* text-3xl equivalent */
+                margin-top: 1rem;
+            }
+
+            .modal-newsletter .right .mb-10 {
+                margin-bottom: 1.5rem !important;
+            }
+
+            .modal-newsletter .right .space-y-6>*+* {
+                margin-top: 1rem !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .modal-newsletter .right h2 {
+                font-size: 1.5rem !important;
+                /* text-2xl equivalent */
+            }
+
+            .modal-newsletter .right {
+                padding: 2rem 1.25rem;
+            }
+        }
+
+        #top-nav {
+            background-color: #333333 !important;
+        }
+
+        /* Animated Gradient Icon Styles */
+        .animated-gradient-icon {
+            background: linear-gradient(45deg, #4d601d, #96c11f, #c0e060, #96c11f, #4d601d) !important;
+            background-size: 300% 300% !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            animation: gradientMove 3s ease infinite, iconPulse 3s ease-in-out infinite !important;
+            display: inline-block;
+            transition: transform 0.5s ease-in-out !important;
+        }
+
+        .benefit-item:hover .animated-gradient-icon {
+            transform: scale(1.2) rotate(15deg);
+            animation: gradientMove 1s ease infinite;
+        }
+
+        @keyframes gradientMove {
+            0% {
+                background-position: 0% 50%;
+            }
+
+            50% {
+                background-position: 100% 50%;
+            }
+
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes iconPulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
+        }
+
+        /* Elegant Title Animations */
+        .heading1,
+        .heading2,
+        .heading3,
+        .heading4,
+        .heading5,
+        .heading6,
+        .text-display,
+        .text-sub-display {
+            background: linear-gradient(90deg, #4d601d, #96c11f, #c0e060, #96c11f, #4d601d) !important;
+            background-size: 200% auto !important;
+            -webkit-background-clip: text !important;
+            background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            animation: elegantShine 4s linear infinite !important;
+            transition: all 0.4s ease-in-out !important;
+            cursor: default !important;
+        }
+
+        @keyframes elegantShine {
+            0% {
+                background-position: -200% center;
+            }
+
+            100% {
+                background-position: 200% center;
+            }
+        }
+
+        .heading1:hover,
+        .heading2:hover,
+        .heading3:hover,
+        .heading4:hover,
+        .heading5:hover,
+        .heading6:hover,
+        .text-display:hover,
+        .text-sub-display:hover {
+            filter: brightness(1.2) !important;
+            transform: translateY(-2px) !important;
+        }
+
+        /* Highlights Section Enhancement */
+        .highlight-premium-bg {
+            position: relative;
+            background: linear-gradient(135deg, #f4f8ec 0%, #e9f2d1 100%) !important;
+            overflow: hidden;
+            border-radius: 40px;
+            margin: 40px 0;
+            padding: 80px 0;
+            box-shadow: inset 0 0 100px rgba(119, 155, 29, 0.03);
+        }
+
+        .highlight-premium-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%310b981' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .bg-decoration {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.25;
+        }
+
+        .decoration-1 {
+            width: 400px;
+            height: 400px;
+            background: #96c11f;
+            top: -150px;
+            right: -100px;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+
+        .decoration-2 {
+            width: 500px;
+            height: 500px;
+            background: #10b981;
+            bottom: -200px;
+            left: -150px;
+            animation: floatShape 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes floatShape {
+
+            0%,
+            100% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            33% {
+                transform: translate(40px, -60px) rotate(10deg);
+            }
+
+            66% {
+                transform: translate(-30px, 30px) rotate(-10deg);
+            }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Product Grid Buttons */
+        .premium-btn-qv {
+            background: rgba(255, 252, 242, 0.9) !important;
+            border: 1.5px solid #d4af37 !important;
+            color: #d4af37 !important;
+            border-radius: 99px !important;
+            backdrop-filter: blur(4px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.1) !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        }
+
+        .premium-btn-qv:hover {
+            background: #d4af37 !important;
+            color: #fff !important;
+            transform: translateY(-3px) scale(1.02) !important;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3) !important;
+        }
+
+        .premium-btn-cart {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+            color: #fff !important;
+            border-radius: 99px !important;
+            border: none !important;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.2) !important;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+        }
+
+        .premium-btn-cart:hover {
+            background: linear-gradient(135deg, #34d399 0%, #10b981 100%) !important;
+            transform: translateY(-3px) scale(1.02) !important;
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4) !important;
+        }
+
+        /* Micro-animations for icons */
+        .premium-btn-qv:hover i,
+        .premium-btn-cart:hover i {
+            animation: iconWiggle 0.5s ease-in-out;
+        }
+
+        @keyframes iconWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25% { transform: rotate(-15deg); }
+            75% { transform: rotate(15deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[30px]">
+        <div class="container mx-auto h-full">
+            <div class="top-nav-main flex justify-between max-md:justify-center h-full">
+                <div class="left-content flex items-center gap-5 max-md:hidden">
+
+
+                </div>
+                <div class="text-center text-button-uppercase text-white flex items-center">New customers save 10% with
+                    the code GET10</div>
+                <div class="right-content flex items-center gap-5 max-md:hidden">
+                    <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
+                        target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-facebook text-sm"></i>
+                    </a>
+                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-instagram text-sm"></i>
+                    </a>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="header" class="relative w-full">
+        <div class="header-menu style-one absolute top-0 left-0 right-0 w-full md:h-[74px] h-[56px] bg-black">
+            <div class="container mx-auto h-full">
+                <div class="header-main flex justify-between h-full">
+                    <div class="menu-mobile-icon lg:hidden flex items-center">
+                        <i class="icon-category text-2xl" style="color: #fff;"></i>
+                    </div>
+                    <div class="left flex items-center gap-16">
+                        <a href="index.html"
+                            class="flex items-center max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2">
+                            <img src="assets/images/header/IndianTribeLogo.jpg" alt="indiantribe Logo"
+                                class="h-16 w-auto object-contain" /></a>
+                        <div class="menu-main h-full max-lg:hidden">
+                            <ul class="flex items-center gap-8 h-full">
+                                <li class="h-full relative">
+                                    <a href="index.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center gap-1 active"
+                                        style="color: #fff;">
+                                        Home </a>
+
+                                </li>
+
+                                <li class="h-full relative group">
+
+                                    <a href="./shop.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center gap-1 "
+                                        style="color: #fff;">
+                                        Shop
+                                    </a>
+
+                                    <div class="mega-menu absolute top-[74px] left-1/2 -translate-x-1/2 
+                bg-white rounded-2xl shadow-md py-8 
+                opacity-0 invisible group-hover:opacity-100 group-hover:visible"
+                                        style="min-width: 600px; max-width: 1200px; width: max-content;">
+
+                                        <!-- FIXED: removed container -->
+                                        <div class="w-full px-10">
+
+                                            <!-- FIXED: removed basis & justify-between -->
+                                            <div class="nav-link flex gap-12">
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full group">
+
+                                    <a href="#!"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Kids
+                                    </a>
+
+                                    <!-- KIDS MEGA MENU -->
+                                    <div class="mega-menu kids-mega-menu absolute top-[74px] left-1/2 bg-white 
+            w-auto max-w-none py-10 opacity-0 invisible 
+            group-hover:opacity-100 group-hover:visible duration-300 shadow-md rounded-2xl">
+
+
+                                        <div class="flex justify-center gap-6 px-10 flex-nowrap">
+
+                                            <a href="shop.html?kids_age=0-6" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+                flex-none text-center flex flex-col items-center justify-center gap-1
+                cursor-pointer transition duration-200 hover:shadow-md" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Infants</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">0 to 6 months</p>
+                                                    <img src="assets/images/header/baby1.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+
+                                            <a href="shop.html?kids_age=6-9" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Crawlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">6 to 9 months</p>
+                                                    <img src="assets/images/header/baby2.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=9-36" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Toddlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">9 months to 3 years
+                                                    </p>
+                                                    <img src="assets/images/header/baby3.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=36-144" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Kids</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">3 to 12 years</p>
+                                                    <img src="assets/images/header/baby4.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full">
+                                    <a href="B2B.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        B2B </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="about.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        About us
+                                    </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="contact.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Contact us </a>
+
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="right flex gap-12 z-[1]">
+                        <div class="list-action flex items-center gap-4">
+                            <div class="user-icon flex items-center justify-center cursor-pointer">
+                                <i class="ph-bold ph-user text-2xl" style="color: #fff;"></i>
+                                <div
+                                    class="login-popup absolute top-[74px] w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
+
+                                    <!-- Login -->
+                                    <a href="login.html" id="loginBtn" class="button-main w-full text-center">
+                                        Login
+                                    </a>
+
+                                    <div id="registerText" class="text-secondary text-center mt-3 pb-4">
+                                        Don’t have an account?
+                                        <a href="register.html" class="text-black pl-1 hover:underline">Register</a>
+                                    </div>
+
+                                    <!-- Dashboard -->
+                                    <a href="my-account.html" id="dashboardBtn"
+                                        class="button-main bg-white text-black border border-black w-full text-center hidden">
+                                        Dashboard
+                                    </a>
+
+                                    <!-- Logout -->
+                                    <button id="logoutBtn"
+                                        class="button-main bg-black text-white w-full text-center mt-3 hidden">
+                                        Logout
+                                    </button>
+
+                                    <div class="bottom mt-4 pt-4 border-t border-line"></div>
+                                </div>
+
+                            </div>
+                            <div class="wishlist-icon relative cursor-pointer">
+                                <i class="ph-bold ph-heart text-2xl" style="color: #fff;"></i>
+                                <span
+                                    class="quantity wishlist-quantity absolute -right-1.5 -top-1.5 text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                                <!-- Default value -->
+                            </div>
+
+                            <div class="cart-icon relative cursor-pointer">
+                                <i class="ph-bold ph-handbag text-2xl" style="color: #fff;"></i>
+                                <span class="quantity cart-quantity absolute -right-1.5 -top-1.5 
+        text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Menu Mobile -->
+        <div id="menu-mobile" class="">
+            <div class="menu-container bg-white h-full">
+                <div class="container h-full">
+                    <div class="menu-main h-full overflow-hidden">
+                        <div class="heading py-2 relative flex items-center justify-center">
+                            <div
+                                class="close-menu-mobile-btn absolute left-0 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface flex items-center justify-center">
+                                <i class="ph ph-x text-sm"></i>
+                            </div>
+                            <a href="index.html" class="logo text-3xl font-semibold text-center">Indian Tribe</a>
+                        </div>
+                        <!-- <div class="form-search relative mt-2">
+                            <i
+                                class="ph ph-magnifying-glass text-xl absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer"></i>
+                            <input type="text" placeholder="What are you looking for?"
+                                class="h-12 rounded-lg border border-line text-sm w-full pl-10 pr-4" />
+                        </div> -->
+                        <div class="list-nav mt-6">
+                            <ul>
+                                <li>
+                                    <a href="index.html"
+                                        class="text-xl font-semibold flex items-center justify-between">Home
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+                                <li>
+                                    <a href="#!"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Shop
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <div class="nav-link grid grid-cols-2 gap-5 gap-y-6 justify-between">
+                                                <!-- Dynamic categories will be loaded here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="#!"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Kids
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <ul class="w-full">
+                                                <li>
+                                                    <a href="shop.html?kids_age=0-6"
+                                                        class="link text-secondary duration-300"> Infants </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=6-9"
+                                                        class="link text-secondary duration-300"> Crawlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=9-36"
+                                                        class="link text-secondary duration-300"> Toddlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=36-144"
+                                                        class="link text-secondary duration-300"> Kids </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="./b2b.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">B2B
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+
+                                <li>
+                                    <a href="index.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Contact us
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+    <!-- Slider -->
+    <div
+        class="slider-block style-one bg-linear xl:h-[700px] lg:h-[600px] md:h-[450px] sm:h-[350px] h-[300px] max-[420px]:h-[250px] w-full">
+        <div class="slider-main h-full w-full">
+            <div class="swiper swiper-slider-home h-full relative">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="slider-item h-full w-full relative">
+                            <div class="container w-full h-full flex items-center relative">
+                                <div class="text-content basis-1/2">
+                                    <div class="text-sub-display">Goodness in Every Spoon</div>
+                                    <div class="text-display md:mt-5 mt-2">Wholesome Porridge for Kids</div>
+                                    <a href="shop.html" class="button-main md:mt-8 mt-3">Shop Now</a>
+                                </div>
+                                <div class="sub-img absolute sm:w-1/2 w-3/5 2xl:-right-[60px] -right-[16px] top-0">
+                                    <img src="assets/images/home/home-banner1.webp" alt="bg1-1" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slider-item h-full w-full relative">
+                            <div class="container w-full h-full flex items-center relative">
+                                <div class="text-content basis-1/2">
+                                    <div class="text-sub-display">Soft Care, Pure Love</div>
+                                    <div class="text-display md:mt-5 mt-2">Natural Baby Care Essentials</div>
+                                    <a href="shop.html" class="button-main md:mt-8 mt-3">Shop Now </a>
+                                </div>
+                                <div
+                                    class="sub-img absolute w-1/2 2xl:-right-[60px] -right-[0] sm:-bottom-[60px] bottom-0">
+                                    <img src="assets/images/home/home-banner3.webp" alt="bg1-2" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="slider-item h-full w-full relative">
+                            <div class="container w-full h-full flex items-center relative">
+                                <div class="text-content basis-1/2">
+                                    <div class="text-sub-display">Strength from Within Daily</div>
+                                    <div class="text-display md:mt-5 mt-2">Wellness Backed by Nature</div>
+                                    <a href="shop.html" class="button-main md:mt-8 mt-3">Shop Now </a>
+                                </div>
+                                <div
+                                    class="sub-img absolute sm:w-1/2 w-2/3 2xl:-right-[60px] -right-[36px] sm:bottom-0 -bottom-[30px]">
+                                    <img src="assets/images/home/home-banner2.webp" alt="bg1-3" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination swiper-pagination-home"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="benefit-block md:py-20 py-10">
+            <div class="heading text-center">
+                <div class="heading3">Why Parents Trust Us</div>
+                <div class="hading6 normal-case text-secondary text-center mt-3">Crafted by Moms, backed by Experts,
+                    trusted by Families nationwide.</div>
+            </div>
+            <div class="list-benefit grid items-start lg:grid-cols-4 grid-cols-2 gap-[30px] md:mt-10 mt-6">
+                <div class="benefit-item flex flex-col items-center justify-center">
+                    <i class="icon-leaves lg:text-7xl text-5xl animated-gradient-icon"></i>
+                    <div class="heading6 text-center mt-5">Clean Ingredients</div>
+                    <div class="caption1 text-secondary text-center mt-3">Only natural, chemical-free ingredients made
+                        safe for children.</div>
+                </div>
+                <div class="benefit-item flex flex-col items-center justify-center">
+                    <i class="icon-guarantee lg:text-7xl text-5xl animated-gradient-icon"></i>
+                    <div class="heading6 text-center mt-5">Mother-Made Care</div>
+                    <div class="caption1 text-secondary text-center mt-3">Handmade in small batches by two moms with
+                        love and care.</div>
+                </div>
+                <div class="benefit-item flex flex-col items-center justify-center">
+                    <i class="icon-user-shield lg:text-7xl text-5xl animated-gradient-icon"></i>
+                    <div class="heading6 text-center mt-5">Pediatrician Approved</div>
+                    <div class="caption1 text-secondary text-center mt-3">Every product tested and recommended by health
+                        care experts.</div>
+                </div>
+                <div class="benefit-item flex flex-col items-center justify-center">
+                    <i class="icon-double-leaves lg:text-7xl text-5xl animated-gradient-icon"></i>
+                    <div class="heading6 text-center mt-5">Rooted in Tradition</div>
+                    <div class="caption1 text-secondary text-center mt-3">Locally crafted using time-tested Indian
+                        recipes and gentle methods.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="highlight-premium-bg md:py-20 py-10 reveal-on-scroll">
+        <!-- Background Decorations -->
+        <div class="bg-decoration decoration-1"></div>
+        <div class="bg-decoration decoration-2"></div>
+
+        <div class="container relative z-10">
+            <div class="heading flex items-center justify-between gap-5 flex-wrap w-full max-md:justify-center">
+                <div class="heading3 max-md:text-center" style="font-size: 1.9rem; font-weight: 600;">This week’s
+                    highlights</div>
+                <div class="menu-tab flex items-center bg-surface rounded-2xl">
+                    <div id="highlights-tab-container" class="menu flex items-center gap-2 p-1">
+                        <div class="indicator absolute top-1 bottom-1 bg-white rounded-full shadow-md duration-300">
+                        </div>
+                        <!-- Dynamic categories will be injected here -->
+                    </div>
+                </div>
+            </div>
+            <div
+                class="list-product hide-product-sold relative section-swiper-navigation style-outline style-small-border md:mt-10 mt-6">
+                <div class="swiper-button-prev2 highlights-prev-btn sm:left-10 left-6 z-10">
+                    <i class="ph-bold ph-caret-left text-xl"></i>
+                </div>
+                <div class="swiper-highlights-section swiper h-full relative">
+                    <div id="productList" class="swiper-wrapper">
+                        <!-- Dynamic products will be injected here as swiper-slides -->
+                    </div>
+                </div>
+                <div class="swiper-button-next2 highlights-next-btn sm:right-10 right-6 z-10">
+                    <i class="ph-bold ph-caret-right text-xl"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <div class="featured-product toys-kid md:pt-20 pt-10">
+        <div class="container relative">
+            <div
+                class="content list-testimonial flex items-center justify-between max-md:flex-col gap-8 bg-surface md:p-[60px] p-6 rounded-[28px]">
+                <div class="left list-avatar bg-product md:w-1/2 w-full flex justify-center" id="featuredLeft">
+                    <!-- images injected dynamically -->
+                </div>
+                <div
+                    class="right md:w-1/2 w-full xl:pl-[120px] xl:pr-[80px] md:pl-[60px] sm:pl-[40px] px-2 max-md:text-center">
+                    <div class="hide-product-sold section-swiper-navigation style-outline style-small-border relative">
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper swiper-testimonial-four h-full">
+                            <div class="swiper-wrapper" id="featuredRight">
+                                <!-- slides injected dynamically -->
+                            </div>
+                        </div>
+                        <div class="swiper-button-next"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="banner-block style-toys-kids mt-10 md:mt-20">
+        <div class="container">
+            <div class="content md:rounded-[28px] rounded-2xl overflow-hidden relative z-0">
+                <img src="assets/images/home/homebanner4.jpeg" alt="bg"
+                    class="absolute inset-0 w-full h-full object-cover" />
+                <!-- Strengthened Overlay for better text readability -->
+                <div class="absolute inset-0 bg-black/45 z-[1]"></div>
+                <div
+                    class="text-content w-full md:w-3/4 lg:w-2/3 md:ml-12 ml-6 my-12 px-10 md:py-16 py-12 bg-black/10 backdrop-blur-sm rounded-3xl relative z-10 flex flex-col items-start justify-center text-left">
+                    <div class="text-sub-display text-white drop-shadow-md">
+                        Experience the best for your kid’s health and well-being
+                    </div>
+                    <div class="heading2 md:mt-4 mt-2 text-white drop-shadow-lg font-bold">Goodness & Care in Every
+                        Choice
+                    </div>
+                    <a href="./shop.html" class="button-main md:mt-7 mt-4">Shop Now</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="tab-features-block filter-product-block md:pt-20 pt-10 highlight-premium-bg">
+        <!-- Background Decorations -->
+        <div class="bg-decoration decoration-1"></div>
+        <div class="bg-decoration decoration-2"></div>
+
+        <div class="container relative z-10">
+            <div class="heading flex flex-col items-center text-center">
+                <div class="menu-tab bg-surface rounded-2xl">
+                    <div id="bestsellers-tab-container" class="menu flex items-center gap-2 p-1">
+                        <div class="indicator absolute top-1 bottom-1 bg-white rounded-full shadow-md duration-300">
+                        </div>
+                        <div class="tab-item relative text-secondary heading5 py-2 px-5 cursor-pointer duration-500 hover:text-black active"
+                            data-item="bestsellers" style="font-size: 18px; font-weight: 600;">best sellers</div>
+                        <div class="tab-item relative text-secondary heading5 py-2 px-5 cursor-pointer duration-500 hover:text-black"
+                            data-item="onsale" style="font-size: 18px; font-weight: 600;">on sale</div>
+                        <div class="tab-item relative text-secondary heading5 py-2 px-5 cursor-pointer duration-500 hover:text-black"
+                            data-item="newarrivals" style="font-size: 18px; font-weight: 600;">new arrivals</div>
+                    </div>
+                </div>
+                <div class="list-product six-product hide-product-sold relative md:mt-10 mt-6">
+                    <div id="bestproductList" class="grid xl:grid-cols-5 lg:grid-cols-5 md:grid-cols-3 sm:grid-cols-2 grid-cols-2 
+                                md:gap-6 gap-4 mt-10 items-stretch">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="testimonial-block md:mt-20 mt-10">
+            <div class="container">
+                <div class="flex flex-col md:grid md:grid-cols-2 gap-6 xl:gap-8 items-stretch">
+                    <!-- Left Column - Image Section -->
+                    <div
+                        class="image-section relative rounded-3xl overflow-hidden group cursor-pointer h-full flex min-h-[300px] md:min-h-full aspect-[4/3] md:aspect-auto">
+                        <img src="assets/images/home/homebanner1.png" alt="Featured Content"
+                            class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                        <!-- Gradient Shadow from Bottom to Top -->
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent z-10">
+                        </div>
+                        <!-- Content Overlay - Bottom Aligned -->
+                        <div class="absolute bottom-0 left-0 right-0 p-6 md:p-8 text-white z-20">
+                            <h3 class="heading3 text-white mb-3">Premium Quality Products</h3>
+                            <p class="text-base md:text-lg leading-relaxed opacity-90">
+                                Discover our handcrafted collection of organic and natural products,
+                                carefully selected for your family's wellness.
+                            </p>
+                            <a href="shop.html" class="inline-block mt-5 px-6 py-3 bg-white text-black rounded-lg font-semibold 
+                            hover:bg-gray-100 transition-colors duration-300">
+                                Shop Now
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Right Column - Happy Clients Section -->
+                    <div class="content bg-surface rounded-3xl md:py-[60px] py-8 h-full flex flex-col">
+                        <div class="heading3 text-center">Happy Clients</div>
+                        <div
+                            class="list-testi relative w-full section-swiper-navigation style-outline style-center style-border mt-5 flex-1">
+                            <div class="swiper-button-prev"></div>
+                            <div class="swiper swiper-testimonial-happy h-full relative">
+                                <div class="swiper-wrapper">
+                                    <div class="swiper-slide">
+                                        <div
+                                            class="testi-item flex flex-col items-center justify-center xl:px-[120px] md:px-[60px] px-8">
+                                            <div class="desc text-xl md:text-2xl font-normal text-center 
+            leading-relaxed text-secondary max-w-4xl mx-auto italic">
+                                                I absolutely love this shop! The products are high-quality and the
+                                                customer
+                                                service is excellent. I always leave with exactly what I need and a
+                                                smile on my
+                                                face.</div>
+                                            <div class="infor flex flex-col items-center justify-center mt-10">
+                                                <div class="avatar w-20 h-20 rounded-full overflow-hidden">
+                                                    <img src="assets/images/home/client1.jpg" alt="avatar"
+                                                        class="w-full h-full object-cover" />
+                                                </div>
+                                                <div
+                                                    class="name text-sm font-semibold tracking-widest uppercase mt-4 text-black">
+                                                    Georgina S.
+                                                </div>
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div
+                                            class="testi-item flex flex-col items-center justify-center xl:px-[120px] md:px-[60px] px-8">
+                                            <div class="desc text-xl md:text-2xl font-normal text-center 
+            leading-relaxed text-secondary max-w-4xl mx-auto italic">I absolutely love this shop! The products are
+                                                high-quality and the customer service is excellent. I always leave with
+                                                exactly
+                                                what I need and a smile on my face.</div>
+                                            <div class="infor flex flex-col items-center justify-center mt-10">
+                                                <div class="avatar w-20 h-20 rounded-full overflow-hidden">
+                                                    <img src="assets/images/home/client2.jpg" alt="avatar"
+                                                        class="w-full h-full object-cover" />
+                                                </div>
+                                                <div
+                                                    class="name text-sm font-semibold tracking-widest uppercase mt-4 text-black">
+                                                    Georgina S.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="swiper-slide">
+                                        <div
+                                            class="testi-item flex flex-col items-center justify-center xl:px-[120px] md:px-[60px] px-8">
+                                            <div class="desc text-xl md:text-2xl font-normal text-center 
+            leading-relaxed text-secondary max-w-4xl mx-auto italic">I absolutely love this shop! The products are
+                                                high-quality and the customer service is excellent. I always leave with
+                                                exactly
+                                                what I need and a smile on my face.</div>
+                                            <div class="infor flex flex-col items-center justify-center mt-10">
+                                                <div class="avatar w-20 h-20 rounded-full overflow-hidden">
+                                                    <img src="assets/images/home/client3.jpg" alt="avatar"
+                                                        class="w-full h-full object-cover" />
+                                                </div>
+                                                <div
+                                                    class="name text-sm font-semibold tracking-widest uppercase mt-4 text-black">
+                                                    Georgina S.
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="swiper-button-next"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                new Swiper(".swiper-testimonial-happy", {
+                    slidesPerView: 1,
+                    spaceBetween: 0,
+                    navigation: {
+                        nextEl: ".testimonial-block .swiper-button-next",
+                        prevEl: ".testimonial-block .swiper-button-prev",
+                    },
+                    loop: true,
+                    autoplay: {
+                        delay: 5000,
+                        disableOnInteraction: false,
+                    },
+                });
+            });
+        </script>
+
+        <div class="news-block md:py-20 py-10">
+            <div class="container">
+                <div class="heading3 text-center">Blogs</div>
+                <div class="list-blog grid lg:grid-cols-3 sm:grid-cols-2 md:gap-[30px] gap-4 md:mt-10 mt-6"
+                    id="blogList">
+                </div>
+            </div>
+        </div>
+
+        <div id="footer" class="footer">
+            <div class="footer-main bg-surface">
+                <div class="container">
+                    <div class="content-footer md:py-[60px] py-10 flex justify-between flex-wrap gap-y-8">
+                        <div class="company-infor basis-1/4 max-lg:basis-full pr-7">
+                            <a href="index.html"
+                                class="logo bg-black w-[60px] h-[60px] flex items-center justify-center rounded-sm">
+                                <img src="assets/images/header/IndianTribeLogo.jpg" alt="Indian Tribe Logo"
+                                    class="w-full h-full object-contain" />
+                            </a>
+                            <div class="flex gap-3 mt-3">
+                                <div class="caption1 mt-3">The Indian Tribe is a heartfelt brand founded by a
+                                    mother-in-law
+                                    and daughter-in-law duo who believe in safe, natural wellness for the whole family —
+                                    from newborns to adults.</div>
+                            </div>
+                        </div>
+                        <div class="right-content flex flex-wrap gap-y-8 basis-3/4 max-lg:basis-full">
+                            <div class="list-nav flex justify-between basis-2/3 max-md:basis-full gap-4">
+                                <div class="item flex flex-col basis-1/3">
+                                    <div class="text-button-uppercase pb-3">Infomation</div>
+                                    <a class="caption1 has-line-before duration-300 w-fit pt-2"
+                                        href="./about.html">About
+                                        us</a>
+                                    <a class="caption1 has-line-before duration-300 w-fit pt-2"
+                                        href="./blog-default.html">Blog</a>
+                                    <a class="caption1 has-line-before duration-300 w-fit" href="./contact.html">Contact
+                                        us
+                                    </a>
+                                </div>
+                                <div class="item flex flex-col basis-1/3">
+                                    <div class="text-button-uppercase pb-3">Quick Shop</div>
+                                    <a class="caption1 has-line-before duration-300 w-fit"
+                                        href="shop.html?category=Porridge Mix">Porridge Mix</a>
+                                    <a class="caption1 has-line-before duration-300 w-fit pt-2"
+                                        href="shop.html?category=Hair & Skin">Hair & Skin Care </a>
+                                    <a class="caption1 has-line-before duration-300 w-fit pt-2"
+                                        href="shop.html?category=Health Care">Health Care</a>
+                                </div>
+                                <div class="item flex flex-col basis-1/3">
+                                    <div class="text-button-uppercase pb-3">Customer Services</div>
+                                    <a class="caption1 has-line-before duration-300 w-fit" href="privacy.html">Privacy
+                                        Policy</a>
+                                    <a class="caption1 has-line-before duration-300 w-fit pt-2"
+                                        href="refund.html">Return & Refund</a>
+                                    <a class="caption1 has-line-before duration-300 w-fit pt-2" href="terms.html">Terms
+                                        & Conditions</a>
+                                </div>
+
+                            </div>
+                            <div class="newsletter basis-1/3 pl-7 max-md:basis-full max-md:pl-0">
+                                <div class="text-button-uppercase pb-3 font-bold">CONTACT DETAILS</div>
+                                <div class="flex flex-col gap-y-3 mt-0 text-[14px]">
+                                    <div class="flex gap-1">
+                                        <span class="font-bold">Mail:</span>
+                                        <span>theindiantribe.jri@gmail.com</span>
+                                    </div>
+                                    <div class="flex gap-1">
+                                        <span class="font-bold">Phone:</span>
+                                        <span>9003123003</span>
+                                    </div>
+                                    <div class="flex gap-1">
+                                        <span class="font-bold flex-shrink-0">Address:</span>
+                                        <span>Nestegene Solutions private limited</span>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                <!-- FULL WIDTH FOOTER BOTTOM -->
+                <div class="w-full bg-black">
+                    <div class="footer-bottom max-w-[1440px] mx-auto py-3 px-6
+               flex items-center justify-between gap-5
+               max-lg:justify-center max-lg:flex-col">
+
+                        <div class="left flex items-center gap-8">
+                            <div class="copyright caption1 text-secondary">
+                                Made with ❤ by Brand mindz
+                            </div>
+                        </div>
+
+                        <div class="right flex items-center gap-2">
+                            <div class="caption1 text-secondary">Social Media Links</div>
+                            <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr" target="_blank" aria-label="Facebook" class="flex-shrink-0">
+                                <i class="icon-facebook"></i>
+                            </a>
+                            <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" aria-label="Instagram" class="flex-shrink-0">
+                                <i class="icon-instagram"></i>
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top-btn" href="#top-nav"><i class="ph-bold ph-caret-up"></i></a>
+    <!-- Modal -->
+    <div class="modal-newsletter">
+        <div class="container h-full flex items-center justify-center w-full">
+            <div class="modal-newsletter-main">
+                <div class="main-content flex rounded-[20px] overflow-hidden w-full">
+
+                    <!-- LEFT SIDE IMAGE -->
+                    <div class="left lg:w-1/2 sm:w-2/5 max-sm:hidden bg-white flex items-center justify-center">
+                        <img src="assets/images/banner/popupBanner.png" alt="Login Banner"
+                            class="w-full h-full object-cover">
+                    </div>
+
+                    <!-- RIGHT SIDE LOGIN / REGISTER -->
+                    <div class="right relative">
+
+                        <!-- Close Button -->
+                        <div class="close-newsletter-btn w-10 h-10 flex items-center justify-center 
+                            rounded-full absolute right-5 top-5 cursor-pointer">
+                            <i class="ph-bold ph-x text-xl"></i>
+                        </div>
+
+                        <div class="w-full max-w-md mx-auto">
+                            <!-- Heading -->
+                            <div class="mb-10 text-center sm:text-left">
+                                <h2 class="md:text-4xl text-3xl font-bold text-gray-900 mb-6 tracking-tight">
+                                    Welcome Back 👋
+                                </h2>
+
+                            </div>
+
+                            <!-- Form -->
+                            <form id="modal-login-form" class="space-y-6 mt-7">
+
+                                <!-- Email -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-semibold text-gray-700 ml-1">
+                                        Email Address
+                                    </label>
+                                    <input type="email" id="modal-username" placeholder="name@company.com"
+                                        class="w-full outline-none mt-2 mb-2" required />
+                                </div>
+
+                                <!-- Password -->
+                                <div class="space-y-2">
+                                    <label class="block text-sm font-semibold text-gray-700 ml-1">
+                                        Password
+                                    </label>
+
+                                    <div class="relative">
+                                        <input type="password" id="modal-password" placeholder="••••••••"
+                                            class="w-full outline-none pr-12 mt-2" required />
+
+                                        <i class="ph ph-eye absolute right-4 top-1/2 -translate-y-1/2 cursor-pointer text-secondary hover:text-black transition-colors toggle-password"
+                                            data-target="modal-password">
+                                        </i>
+                                    </div>
+                                </div>
+
+
+                                <!-- Options -->
+                                <div class="flex items-center justify-end text-sm px-1 py-3">
+
+                                    <a href="forgot-password.html"
+                                        class="font-semibold text-black hover:text-gray-600 transition underline-offset-4 hover:underline">
+                                        Forgot password?
+                                    </a>
+                                </div>
+
+                                <!-- Button -->
+                                <button type="submit" class="button-login w-full flex items-center justify-center">
+                                    Sign In
+                                </button>
+
+                            </form>
+
+                            <!-- Footer -->
+                            <div class="mt-10 pt-8 border-t border-gray-100 text-center">
+                                <p class="text-gray-500">
+                                    Don’t have an account?
+                                    <a href="register.html"
+                                        class="text-black font-bold hover:underline underline-offset-4 ml-1">
+                                        Create an account
+                                    </a>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+    <div class="modal-search-block">
+        <div class="modal-search-main md:p-10 p-6 rounded-[32px]">
+            <div class="form-search relative w-full">
+                <i class="ph ph-magnifying-glass absolute heading5 right-6 top-1/2 -translate-y-1/2 cursor-pointer"></i>
+                <input type="text" placeholder="Searching..."
+                    class="text-button-lg h-14 rounded-2xl border border-line w-full pl-6 pr-12" />
+            </div>
+            <div class="keyword mt-8">
+                <div class="heading5">Feature keywords Today</div>
+                <div class="list-keyword flex items-center flex-wrap gap-3 mt-4">
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Dress</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">T-shirt</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Underwear</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Top</button>
+                </div>
+            </div>
+            <div class="list-recent mt-8">
+                <div class="heading6">Recently viewed products</div>
+                <div
+                    class="list-product pb-5 hide-product-sold grid xl:grid-cols-4 sm:grid-cols-3 grid-cols-2 md:gap-[30px] gap-4 mt-4">
+                    <div class="product-item grid-type" data-item="14">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Faux-leather trousers</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-black w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Black</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Green</div>
+                                    </div>
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="13">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Faux-leather trousers</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-black w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Black</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Green</div>
+                                    </div>
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="12">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Off-the-Shoulder Blouse</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                    <div class="color-item bg-yellow w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            yellow</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            green</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="11">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Off-the-Shoulder Blouse</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                    <div class="color-item bg-yellow w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            yellow</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            green</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-wishlist-block">
+        <div class="modal-wishlist-main py-6">
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Wishlist</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center duration-300 cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- Wishlist Table -->
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="border-b border-line text-left">
+                        <th class="py-3 px-6 w-[90px]">Image</th>
+                        <th class="py-3 px-6">Product Name</th>
+                        <th class="py-3 px-6 text-right">Price</th>
+                    </tr>
+                </thead>
+
+                <tbody id="wishlist-product-list">
+                    <!-- Dynamic rows go here -->
+                </tbody>
+            </table>
+
+
+            <div class="footer-modal p-6 border-t bg-white border-line absolute bottom-0 left-0 w-full text-center">
+                <a href="wishlist.html" class="button-main w-full text-center uppercase">View All Wish List</a>
+                <div
+                    class="text-button-uppercase continue mt-4 text-center has-line-before cursor-pointer inline-block">
+                    Or continue shopping
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal-cart-block">
+        <div class="modal-cart-main py-6">
+
+            <!-- HEADER -->
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Shopping Cart</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- CART TABLE (Scrollable Flex) -->
+            <div class="cart-scroll-container px-6">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="border-b border-line text-left">
+                            <th class="py-3 w-[80px]">Image</th>
+                            <th class="py-3 px-2">Product</th>
+                            <th class="py-3 text-center">Qty</th>
+                            <th class="py-3 text-right">Price</th>
+                            <th class="py-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mini-cart-product-list">
+                        <!-- dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer-modal p-6 border-t bg-white border-line w-full text-center">
+                <div class="flex justify-between mb-4 font-semibold">
+                    <span>Subtotal</span>
+                    <span id="mini-cart-subtotal">₹0.00</span>
+                </div>
+
+                <a href="cart.html" class="button-main w-full text-center uppercase">
+                    View Cart
+                </a>
+
+                <div class="text-button-uppercase continue mt-4 has-line-before cursor-pointer inline-block">
+                    Or continue shopping
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function fetchMiniCart(userId) {
+            const apiUrl = `https://indiantribe.brandmindz.com/routes/auth/shop/get_cart.php?user_id=${userId}`;
+            const tbody = document.getElementById("mini-cart-product-list");
+            const subtotalEl = document.getElementById("mini-cart-subtotal");
+
+            if (!tbody || !subtotalEl) return;
+
+            fetch(apiUrl)
+                .then(res => res.json())
+                .then(data => {
+                    if (!data.success) return;
+
+                    tbody.innerHTML = "";
+                    let subtotal = 0;
+
+                    /* Limit to 3 latest items */
+                    const cartItems = (data.cart || []).slice(-3).reverse();
+
+                    cartItems.forEach(item => {
+                        const price = parseFloat(item.price) || 0;
+                        const qty = parseInt(item.quantity) || 0;
+                        const lineTotal = price * qty;
+                        subtotal += lineTotal;
+
+                        let image = item.image || "assets/images/no-image.jpg";
+
+                        tbody.insertAdjacentHTML("beforeend", `
+                    <tr class="border-b border-line align-middle text-sm">
+                        <td class="py-4 px-6">
+                            <img src="${image}" class="w-12 h-12 object-cover rounded" />
+                        </td>
+                        <td class="py-4 px-6 font-medium text-black">
+                            ${item.name}
+                        </td>
+                        <td class="py-4 px-6 text-center">
+                            ${qty}
+                        </td>
+                        <td class="py-4 px-6 text-right font-bold">
+                            ₹${lineTotal.toFixed(2)}
+                        </td>
+                    </tr>
+                `);
+                    });
+
+                    subtotalEl.textContent = `₹${subtotal.toFixed(2)}`;
+
+                    // Update Cart Badge Count
+                    const totalQty = (data.cart || []).reduce((acc, item) => acc + (parseInt(item.quantity) || 1), 0);
+                    document.querySelectorAll(".cart-quantity").forEach(el => el.textContent = totalQty);
+                })
+                .catch(err => console.error("Mini cart fetch error:", err));
+        }
+
+        const userIdCart = localStorage.getItem("user_id");
+        if (userIdCart) fetchMiniCart(userIdCart);
+    </script>
+    <div class="modal-sizeguide-block">
+        <div class="modal-sizeguide-main md:p-10 p-6 rounded-[32px]">
+            <div
+                class="close-btn absolute right-5 top-5 w-6 h-6 rounded-full bg-surface flex items-center justify-center duration-300 cursor-pointer hover:bg-black hover:text-white">
+                <i class="ph ph-x text-sm"></i>
+            </div>
+            <div class="heading3">Size guide</div>
+            <div class="md:mt-8 mt-6 progress">
+                <div class="flex md:items-center gap-10 justify-between max-md:flex-col gap-y-5 max-md:pr-3">
+                    <div class="flex items-center flex-shrink-0 gap-8">
+                        <span class="flex-shrink-0 md:w-14">Height</span>
+                        <div
+                            class="flex items-center justify-center w-20 gap-1 py-2 border border-line rounded-lg flex-shrink-0">
+                            <span class="height">200</span>
+                            <span class="caption1 text-secondary">Cm</span>
+                        </div>
+                    </div>
+                    <div class="filter-price filter-height w-full">
+                        <div class="tow-bar-block">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="range-input">
+                            <input class="range-max" type="range" min="0" max="200" value="200" />
+                        </div>
+                    </div>
+                </div>
+                <div class="flex md:items-center gap-10 justify-between max-md:flex-col gap-y-5 max-md:pr-3 mt-5">
+                    <div class="flex items-center gap-8 flex-shrink-0">
+                        <span class="flex-shrink-0 md:w-14">Weight</span>
+                        <div
+                            class="flex items-center justify-center w-20 gap-1 py-2 border border-line rounded-lg flex-shrink-0">
+                            <span class="weight">90</span>
+                            <span class="caption1 text-secondary">Kg</span>
+                        </div>
+                    </div>
+                    <div class="filter-price filter-weight w-full">
+                        <div class="tow-bar-block">
+                            <div class="progress"></div>
+                        </div>
+                        <div class="range-input">
+                            <input class="range-max" type="range" min="0" max="90" value="90" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="heading6 mt-8">suggests for you:</div>
+            <div class="list-size-block flex items-center gap-2 flex-wrap mt-3">
+                <div
+                    class="size-item w-12 h-12 flex items-center justify-center text-button rounded-full bg-white border border-line">
+                    XS</div>
+                <div
+                    class="size-item w-12 h-12 flex items-center justify-center text-button rounded-full bg-white border border-line">
+                    S</div>
+                <div
+                    class="size-item w-12 h-12 flex items-center justify-center text-button rounded-full bg-white border border-line">
+                    M</div>
+                <div
+                    class="size-item w-12 h-12 flex items-center justify-center text-button rounded-full bg-white border border-line">
+                    L</div>
+                <div
+                    class="size-item w-12 h-12 flex items-center justify-center text-button rounded-full bg-white border border-line">
+                    XL</div>
+                <div
+                    class="size-item w-12 h-12 flex items-center justify-center text-button rounded-full bg-white border border-line">
+                    2XL</div>
+            </div>
+            <table>
+                <tr>
+                    <th>Size</th>
+                    <th>Bust</th>
+                    <th>Waist</th>
+                    <th>Low Hip</th>
+                </tr>
+                <tr>
+                    <td>XS</td>
+                    <td>32</td>
+                    <td>24-25</td>
+                    <td>33-34</td>
+                </tr>
+                <tr>
+                    <td>S</td>
+                    <td>34-35</td>
+                    <td>26-27</td>
+                    <td>35-36</td>
+                </tr>
+                <tr>
+                    <td>M</td>
+                    <td>36-37</td>
+                    <td>28-29</td>
+                    <td>38-40</td>
+                </tr>
+                <tr>
+                    <td>L</td>
+                    <td>38-39</td>
+                    <td>30-31</td>
+                    <td>42-44</td>
+                </tr>
+                <tr>
+                    <td>XL</td>
+                    <td>40-41</td>
+                    <td>32-33</td>
+                    <td>45-47</td>
+                </tr>
+                <tr>
+                    <td>2XL</td>
+                    <td>42-43</td>
+                    <td>34-35</td>
+                    <td>48-50</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal-compare-block">
+        <div class="modal-compare-main py-6">
+            <div
+                class="close-btn absolute 2xl:right-6 right-4 2xl:top-6 md:-top-4 top-3 lg:w-10 w-6 lg:h-10 h-6 rounded-full bg-surface flex items-center justify-center duration-300 cursor-pointer hover:bg-black hover:text-white">
+                <i class="ph ph-x body1"></i>
+            </div>
+            <div class="container h-full flex items-center w-full">
+                <div class="content-main flex items-center justify-between xl:gap-10 gap-6 w-full max-md:flex-wrap">
+                    <div class="heading5 flex-shrink-0 max-md:w-full">Compare <br class="max-md:hidden" />Products
+                    </div>
+                    <div class="list-product flex items-center w-full gap-4"></div>
+                    <div class="block-button flex flex-col gap-4 flex-shrink-0">
+                        <a href="compare.html" class="button-main whitespace-nowrap"> Compare Products</a>
+                        <div class="button-main clear whitespace-nowrap border border-black bg-white text-black">
+                            Clear
+                            All Products</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-quickview-block">
+        <div class="modal-quickview-main py-6">
+            <div class="flex h-full max-md:flex-col-reverse gap-y-6">
+                <div class="left lg:w-[388px] md:w-[300px] flex-shrink-0 px-6">
+                    <div class="list-img max-md:flex items-center gap-4">
+                        <div
+                            class="bg-img w-full aspect-[3/4] max-md:w-[150px] max-md:flex-shrink-0 rounded-[20px] overflow-hidden md:mt-6">
+                            <img src="./assets/images/product/1000x1000.png" alt="item"
+                                class="w-full h-full object-cover" />
+                        </div>
+                        <div
+                            class="bg-img w-full aspect-[3/4] max-md:w-[150px] max-md:flex-shrink-0 rounded-[20px] overflow-hidden md:mt-6">
+                            <img src="./assets/images/product/1000x1000.png" alt="item"
+                                class="w-full h-full object-cover" />
+                        </div>
+                        <div
+                            class="bg-img w-full aspect-[3/4] max-md:w-[150px] max-md:flex-shrink-0 rounded-[20px] overflow-hidden md:mt-6">
+                            <img src="./assets/images/product/1000x1000.png" alt="item"
+                                class="w-full h-full object-cover" />
+                        </div>
+                        <div
+                            class="bg-img w-full aspect-[3/4] max-md:w-[150px] max-md:flex-shrink-0 rounded-[20px] overflow-hidden md:mt-6">
+                            <img src="./assets/images/product/1000x1000.png" alt="item"
+                                class="w-full h-full object-cover" />
+                        </div>
+                    </div>
+                </div>
+                <div class="right w-full px-6">
+                    <div class="heading pb-6 flex items-center justify-between relative">
+                        <div class="heading5">Quick View</div>
+                        <div
+                            class="close-btn absolute right-0 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center duration-300 cursor-pointer hover:bg-black hover:text-white">
+                            <i class="ph ph-x text-sm"></i>
+                        </div>
+                    </div>
+                    <div class="product-infor">
+                        <div class="flex justify-between">
+                            <div>
+                                <div class="category caption2 text-secondary font-semibold uppercase">
+                                </div>
+                                <div class="name heading4 mt-1">Off-the-Shoulder Blouse</div>
+                            </div>
+                            <div
+                                class="quick-view-wishlist-btn w-10 h-10 flex items-center justify-center border border-line cursor-pointer rounded-lg duration-300 hover:bg-black hover:text-white">
+                                <i class="ph ph-heart text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-1 mt-3">
+                            <div class="rate flex">
+                                <i class="ph-fill ph-star text-sm text-yellow"></i>
+                                <i class="ph-fill ph-star text-sm text-yellow"></i>
+                                <i class="ph-fill ph-star text-sm text-yellow"></i>
+                                <i class="ph-fill ph-star text-sm text-yellow"></i><i
+                                    class="ph-fill ph-star text-sm text-yellow"></i>
+                            </div>
+                            <span class="caption1 text-secondary">(1.234 reviews)</span>
+                        </div>
+                        <div class="flex items-center gap-1 gap-y-3 flex-wrap mt-3">
+                            <div
+                                class="product-best-seller text-xs font-semibold bg-black text-white uppercase py-1 px-3 rounded-full">
+                                best
+                                seller</div>
+                        </div>
+                        <div class="flex items-center gap-3 flex-wrap mt-5 pb-6 border-b border-line">
+                            <div class="product-price heading5">200</div>
+                            <div class="w-px h-4 bg-line"></div>
+                            <div class="product-origin-price font-normal text-secondary2">
+                                <del>300</del>
+                            </div>
+                            <div
+                                class="product-sale caption2 font-semibold bg-green px-3 py-0.5 inline-block rounded-full">
+                                -19%</div>
+                            <div class="desc text-secondary mt-3">Keep your clothes organized, yet elegant with
+                                storage
+                                cabinets by Onita Patio Furniture. Traditionally designed, they are perfect to
+                                be
+                                used
+                                in the any place where you need to store.</div>
+                        </div>
+                        <div class="list-action mt-6" data-product-id="">
+                            <!-- Placeholder for dataset if needed -->
+
+                            <div class="text-title mt-5">Quantity:</div>
+                            <div class="choose-quantity flex items-center flex-wrap lg:justify-between gap-5 mt-3">
+                                <div
+                                    class="quantity-block md:p-3 max-md:py-1.5 max-md:px-3 flex items-center justify-between rounded-lg border border-line sm:w-[180px] w-[120px] flex-shrink-0">
+                                    <i class="ph-bold ph-minus cursor-pointer body1"></i>
+                                    <div class="quantity body1 font-semibold">1</div>
+                                    <i class="ph-bold ph-plus cursor-pointer body1"></i>
+                                </div>
+                                <div
+                                    class="add-cart-btn button-main w-full text-center bg-white text-black border border-black">
+                                    Add To Cart</div>
+                            </div>
+                            <div class="button-block mt-5">
+                                <a href="checkout.html" class="button-main w-full text-center">Buy It Now</a>
+                            </div>
+                        </div>
+                        <div class="flex items-center flex-wrap lg:gap-20 gap-8 gap-y-4 mt-5">
+
+
+                        </div>
+                        <div class="more-infor mt-6">
+                            <div class="flex items-center gap-4 flex-wrap">
+
+                            </div>
+                            <div class="flex items-center flex-wrap gap-1 mt-3">
+                                <i class="ph ph-timer cursor-pointer body1"></i>
+                                <span class="text-title">Estimated Delivery:</span>
+                                <span class="text-secondary delivery-date">14 January - 18 January</span>
+                            </div>
+
+
+                            <div class="flex items-center gap-1 mt-3">
+                                <div class="text-title">Categories:</div>
+                                <div class="list-category text-secondary">Porridge Mix</div>
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script src="./assets/js/phosphor-icons.js"></script>
+        <script src="./assets/js/swiper-bundle.min.js"></script>
+        <script src="./assets/js/jquery.min.js"></script>
+        <script src="./assets/js/slick.min.js"></script>
+
+        <script>
+            document.getElementById("kidsMenuBtn").addEventListener("click", function (e) {
+                e.preventDefault();
+                const menu = document.getElementById("kidsMegaMenu");
+                menu.classList.toggle("hidden");
+            });
+        </script>
+
+        <!--Home category-->
+        <script>
+            const SHOP_API_BASE = "https://indiantribe.brandmindz.com/routes/auth/shop";
+            window.CATEGORY_MAP = {};
+            let allHighlightsProducts = [];
+
+            async function loadCategoryMap() {
+                try {
+                    const res = await fetch(`${SHOP_API_BASE}/get_categories.php`);
+                    const data = await res.json();
+
+                    if (!data.success || !Array.isArray(data.categories)) {
+                        console.error("Invalid category response", data);
+                        return;
+                    }
+
+                    data.categories.forEach(cat => {
+                        const key = cat.name
+                            .toLowerCase()
+                            .replace(/&/g, '')
+                            .replace(/\s+/g, '');
+
+                        CATEGORY_MAP[key] = cat.id;
+                    });
+
+                    console.log("✅ CATEGORY_MAP READY:", CATEGORY_MAP);
+
+                    // Load all products once for Highlights
+                    await fetchAllHighlightsProducts();
+
+                } catch (e) {
+                    console.error("Category load failed", e);
+                }
+            }
+
+            async function fetchAllHighlightsProducts() {
+                try {
+                    const res = await fetch(`${SHOP_API_BASE}/get_products.php`);
+                    const data = await res.json();
+
+                    if (!data.success || !Array.isArray(data.products)) {
+                        console.error("Failed to load products for highlights", data);
+                        return;
+                    }
+
+                    allHighlightsProducts = data.products;
+                    console.log("✅ HIGHLIGHTS PRODUCTS LOADED:", allHighlightsProducts.length);
+
+                    // Load default tab
+                    loadHighlightsByCategory("healthcare");
+
+                } catch (e) {
+                    console.error("Product fetch failed", e);
+                }
+            }
+        </script>
+        <script>
+            function renderProductCard(product) {
+                let image = (Array.isArray(product.images) && product.images.length > 0)
+                    ? product.images[0]
+                    : "assets/images/placeholder.png";
+
+                // If it's not an absolute URL, prepend the base path
+                if (image && !image.startsWith('http') && image !== "assets/images/placeholder.png") {
+                    image = `https://indiantribe.brandmindz.com/routes/uploads/products/${image}`;
+                }
+
+                const price = product.price;
+
+                // Add star rating logic
+                const rating = parseFloat(product.average_rating) || 0;
+                const totalReviews = product.total_reviews || 0;
+
+                let starsHtml = '';
+                for (let i = 1; i <= 5; i++) {
+                    if (i <= rating) {
+                        starsHtml += '<i class="ph-fill ph-star text-sm text-yellow"></i>';
+                    } else if (i - 0.5 <= rating) {
+                        starsHtml += '<i class="ph-fill ph-star-half text-sm text-yellow"></i>';
+                    } else {
+                        starsHtml += '<i class="ph-bold ph-star text-sm text-yellow"></i>';
+                    }
+                }
+
+                return `
+                        <div class="relative group bg-white rounded-[30px] shadow-md overflow-hidden transition-all duration-300 flex flex-col h-full" data-product-id="${product.id}">
+
+                            <!-- Wishlist Button -->
+                            <div class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition duration-300 z-30">
+                                <button class="add-wishlist-btn-dynamic w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-md text-red-500" data-product-id="${product.id}">
+                                    <i class="ph-bold ph-heart"></i>
+                                </button>
+                            </div>
+
+                            <!-- IMAGE -->
+                            <div class="relative aspect-[3/4] w-full rounded-2xl overflow-hidden bg-white flex items-center justify-center">
+                                <a href="updated_shop.html?id=${product.id}" class="block w-full h-full">
+                                    <img src="${image}"
+                                        class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
+                                </a>
+
+                                <div class="absolute bottom-4 inset-x-4 flex justify-between gap-2 md:gap-3
+                                            opacity-0 group-hover:opacity-100 transition-all duration-300 z-20">
+
+            <button
+                type="button"
+                data-product-id="${product.id}"
+                class="premium-btn-qv text-sm font-semibold px-5 py-2 whitespace-nowrap quick-view-btn flex items-center justify-center max-sm:px-2.5 flex-1">
+                <span class="max-sm:hidden">Quick View</span>
+                <i class="ph-bold ph-eye sm:hidden text-lg"></i>
+            </button>
+
+            <button 
+                data-product-id="${product.id}"
+                class="premium-btn-cart text-sm font-semibold px-5 py-2 whitespace-nowrap add-cart-btn-dynamic flex items-center justify-center max-sm:px-2.5 flex-1">
+                <span class="max-sm:hidden">Add to Cart</span>
+                <i class="ph-bold ph-shopping-cart sm:hidden text-lg"></i>
+            </button>
+        </div>
+    </div>
+
+                            <!-- PRODUCT INFO -->
+                            <div class="flex flex-col justify-between flex-grow mt-4 pb-4 max-sm:text-center">
+                                <!-- PRODUCT NAME -->
+                                <div class="px-4 font-semibold text-[15px] text-black leading-snug min-h-[44px] flex items-center mb-2 max-sm:justify-center">
+                                    ${product.name}
+                                </div>
+
+                                <!-- PRICE & RATING -->
+                                <div class="flex flex-col gap-2 px-4  max-sm:text-center">
+                                    <div class="text-[18px] font-bold text-black flex items-center mb-2 max-sm:justify-center">
+                                        Rs.${price}
+                                    </div>
+                                    
+                                    <div class="flex items-center  mb-2 max-sm:justify-center gap-1">
+                                        <div class="rate flex">
+                                            ${starsHtml}
+                                        </div>
+                                        <span class="text-xs text-secondary">(${totalReviews})</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>`;
+            }
+        </script>
+        <!-- Dynamic Home Categories Script -->
+        <script src="js/quick-view-shared.js"></script>
+        <script src="js/home-categories.js"></script>
+
+        <script>
+            let allBestSectionProducts = [];
+        </script>
+        <script>
+            async function fetchAllBestSectionProducts() {
+                try {
+                    const res = await fetch(`${SHOP_API_BASE}/get_products.php`);
+                    const data = await res.json();
+
+                    if (!data.success || !Array.isArray(data.products)) {
+                        console.error("Failed to load products", data);
+                        return;
+                    }
+
+                    allBestSectionProducts = data.products;
+                    console.log("✅ BEST SECTION PRODUCTS LOADED:", allBestSectionProducts.length);
+
+                    // Default tab
+                    loadProductsByFlag("bestsellers");
+
+                } catch (e) {
+                    console.error("Product fetch failed", e);
+                }
+            }
+        </script>
+        <script>
+            function filterProductsByFlag(type) {
+                switch (type) {
+                    case "bestsellers":
+                        return allBestSectionProducts.filter(
+                            p => Number(p.is_best_seller) === 1
+                        );
+
+                    case "onsale":
+                        return allBestSectionProducts.filter(
+                            p => Number(p.on_sale) === 1
+                        );
+
+                    case "newarrivals":
+                        return allBestSectionProducts.filter(
+                            p => Number(p.is_new_arrival) === 1
+                        );
+
+                    default:
+                        return [];
+                }
+            }
+        </script>
+        <script>
+            function loadProductsByFlag(type) {
+                const container = document.getElementById("bestproductList");
+                if (!container) return;
+
+                container.innerHTML = "<p>Loading...</p>";
+
+                const filteredProducts = filterProductsByFlag(type);
+
+                // Limit to only last 5 products
+                const lastFiveProducts = filteredProducts.slice(-5).reverse();
+
+                if (lastFiveProducts.length === 0) {
+                    container.innerHTML =
+                        "<p class='col-span-full text-center py-10'>No products available</p>";
+                    return;
+                }
+
+                container.innerHTML = "";
+                lastFiveProducts.forEach(product => {
+                    container.innerHTML += renderProductCard(product);
+                });
+
+                // Sync UI state
+                if (window.syncAllUI) {
+                    window.syncAllUI();
+                }
+            }
+        </script>
+        <script>
+            document.querySelectorAll("#bestsellers-tab-container .tab-item").forEach(tab => {
+                tab.addEventListener("click", () => {
+                    document.querySelectorAll("#bestsellers-tab-container .tab-item")
+                        .forEach(t => t.classList.remove("active"));
+
+                    tab.classList.add("active");
+
+                    // Indicator movement
+                    const container = document.getElementById("bestsellers-tab-container");
+                    const indicator = container.querySelector(".indicator");
+                    if (indicator) {
+                        indicator.style.width = tab.offsetWidth + "px";
+                        indicator.style.left = tab.offsetLeft + "px";
+                    }
+
+                    loadProductsByFlag(tab.dataset.item);
+                });
+            });
+        </script>
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                fetchAllBestSectionProducts();
+            });
+        </script>
+
+
+
+
+
+        <script src="./assets/js/jquery-3.7.0.min.js"></script>
+        <script src="./assets/js/swiper-bundle.min.js"></script>
+        <script src="./assets/js/slick.min.js"></script>
+
+        <script src="./assets/js/main.js"></script>
+        <script src="js/notifications.js"></script>
+        <script src="js/featured-section.js"></script>
+        <script src="js/state-manager.js"></script>
+        <script src="js/ui-sync.js"></script>
+        <script src="./js/add-to-cart-shared.js"></script>
+        <script src="./js/wishlist-qv.js"></script>
+        <script src="./js/login.js"></script>
+        <script src="js/quick-view-shared.js"></script>
+        <script src="./js/mega-menu.js"></script>
+
+        <script>
+            const BLOG_API = "https://indiantribe.brandmindz.com/routes/auth/shop/get_blogs.php";
+
+            function formatDate(dateStr) {
+                const date = new Date(dateStr);
+                return date.toLocaleDateString("en-US", {
+                    year: "numeric",
+                    month: "short",
+                    day: "2-digit"
+                });
+            }
+
+            async function loadBlogs() {
+                const container = document.getElementById("blogList");
+                if (!container) return;
+
+                container.innerHTML = "";
+
+                try {
+                    const res = await fetch(BLOG_API);
+                    const data = await res.json();
+
+                    if (!data.success || !Array.isArray(data.blogs)) {
+                        container.innerHTML = "<p>No blogs found</p>";
+                        return;
+                    }
+
+                    data.blogs.slice(0, 3).forEach(blog => {
+                        let image = blog.image || "assets/images/blog/placeholder.png";
+                        if (image !== "assets/images/blog/placeholder.png" && !image.startsWith("http")) {
+                            image = `https://indiantribe.brandmindz.com/uploads/blogs/${image}`;
+                        }
+
+                        container.insertAdjacentHTML("beforeend", `
+        <a href="blog-detail.html?slug=${blog.slug}"
+           class="blog-item style-one h-full cursor-pointer">
+            <div class="blog-main h-full block">
+                <div class="blog-thumb rounded-[20px] overflow-hidden">
+                    <img src="${image}"
+                         alt="${blog.title}"
+                         class="w-full duration-500" />
+                </div>
+                <div class="blog-infor mt-7">
+                    <div class="heading6 blog-title mt-3 duration-300">
+                        ${blog.title}
+                    </div>
+                    <div class="flex items-center gap-2 mt-2">
+                        <div class="blog-author caption1 text-secondary">
+                            by Admin
+                        </div>
+                        <span class="w-[20px] h-[1px] bg-black"></span>
+                        <div class="blog-date caption1 text-secondary">
+                            ${formatDate(blog.created_at)}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    `);
+                    });
+
+
+                } catch (err) {
+                    console.error("Blog load failed", err);
+                    container.innerHTML = "<p>Failed to load blogs</p>";
+                }
+            }
+
+            document.addEventListener("DOMContentLoaded", loadBlogs);
+        </script>
+
+        <!-- Home Hero Slider Initialization -->
+        <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                if (document.querySelector(".swiper-slider-home")) {
+                    var swiperHomeSlider = new Swiper(".swiper-slider-home", {
+                        spaceBetween: 0,
+                        slidesPerView: 1,
+                        pagination: {
+                            el: ".swiper-pagination-home",
+                            clickable: true,
+                        },
+                        loop: true,
+                        autoplay: {
+                            delay: 4000,
+                            disableOnInteraction: false,
+                        },
+                    });
+                }
+            });
+        </script>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const userId = localStorage.getItem("user_id");
+
+                const loginBtn = document.getElementById("loginBtn");
+                const registerText = document.getElementById("registerText");
+                const dashboardBtn = document.getElementById("dashboardBtn");
+                const logoutBtn = document.getElementById("logoutBtn");
+
+                if (userId) {
+                    // User logged in
+                    loginBtn.style.display = "none";
+                    registerText.style.display = "none";
+                    dashboardBtn.classList.remove("hidden");
+                    logoutBtn.classList.remove("hidden");
+                } else {
+                    // User not logged in
+                    loginBtn.style.display = "block";
+                    registerText.style.display = "block";
+                    dashboardBtn.classList.add("hidden");
+                    logoutBtn.classList.add("hidden");
+                }
+
+                // Logout action
+                logoutBtn.addEventListener("click", function () {
+                    localStorage.removeItem("user_id");
+                    localStorage.removeItem("user_name");
+                    localStorage.removeItem("user_email");
+                    localStorage.removeItem("user_role");
+                    localStorage.removeItem("user");
+                    localStorage.removeItem("admin");
+                    localStorage.removeItem("shop_id");
+                    window.location.href = "index.html";
+                });
+
+                // Footer My Account Link Redirection
+                const footerAccountLink = document.getElementById("footerAccountLink");
+                if (footerAccountLink) {
+                    footerAccountLink.addEventListener("click", function (e) {
+                        if (!localStorage.getItem("user_id")) {
+                            e.preventDefault();
+                            window.location.href = "login.html";
+                        }
+                    });
+                }
+
+            });
+        </script>
+
+        <script>
+            // Intersection Observer for scroll animations
+            document.addEventListener("DOMContentLoaded", () => {
+                const observerOptions = {
+                    threshold: 0.1
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                    observer.observe(el);
+                });
+            });
+        </script>
+    </body>
+
+</html>

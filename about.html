@@ -1,0 +1,2952 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indian Tribe</title>
+    <link rel="shortcut icon" href="assets/images/header/IndianTribeLogo.jpg" type="image/x-icon" />
+    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./dist/output-scss.css" />
+    <link rel="stylesheet" href="./dist/output-tailwind.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@100;400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet">
+    <style>
+        .tab-question {
+            display: none;
+            /* hide by default */
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .question-item .ph {
+            transition: 0.3s;
+        }
+
+        .question-item .content {
+            max-height: unset !important;
+            height: auto !important;
+            overflow: visible !important;
+            display: none;
+            padding-top: 12px;
+        }
+
+        .question-item .content.open {
+            display: block !important;
+        }
+    </style>
+    <!-- Header code -->
+    <style>
+        .header-menu.fixed {
+            background-color: #000 !important;
+        }
+
+        .header-menu .menu-main ul li a::before,
+        .header-menu .menu-main ul li .link::before {
+            background-color: #fff !important;
+        }
+
+        /* ✅ SYNCHRONIZED MODAL STYLES */
+        .modal-cart-block,
+        .modal-wishlist-block {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            background: rgba(0, 0, 0, 0.5) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            z-index: 10000 !important;
+            opacity: 0 !important;
+            visibility: hidden !important;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            pointer-events: none !important;
+        }
+
+        .modal-cart-block.open,
+        .modal-wishlist-block.open {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+
+        .modal-cart-main,
+        .modal-wishlist-main {
+            max-width: 450px !important;
+            width: 100% !important;
+            margin: auto !important;
+            display: flex !important;
+            flex-direction: column !important;
+            height: calc(100vh - 40px) !important;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1) !important;
+            border-radius: 32px !important;
+            border: 1px solid rgba(107, 142, 122, 0.1) !important;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15) !important;
+            overflow: hidden !important;
+            background: #fff !important;
+            transform: scale(0.9) translateY(20px) !important;
+        }
+
+        .modal-cart-block.open .modal-cart-main,
+        .modal-wishlist-block.open .modal-wishlist-main {
+            transform: scale(1) translateY(0) !important;
+        }
+
+        .modal-cart-main .heading,
+        .modal-wishlist-main .heading {
+            background: #FDF5ED !important;
+            padding: 24px !important;
+            border-bottom: 1px solid rgba(107, 142, 122, 0.08) !important;
+        }
+
+        .modal-cart-main .close-btn,
+        .modal-wishlist-main .close-btn {
+            top: 20px !important;
+            right: 20px !important;
+            width: 36px !important;
+            height: 36px !important;
+            background: white !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+            border-radius: 50% !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            cursor: pointer !important;
+            transition: all 0.3s ease !important;
+            border: none !important;
+            color: #2D3A32 !important;
+            position: absolute !important;
+        }
+
+        .modal-cart-main .close-btn:hover,
+        .modal-wishlist-main .close-btn:hover {
+            transform: rotate(90deg) scale(1.1) !important;
+            background: #228B22 !important;
+            color: white !important;
+        }
+
+        .modal-wishlist-main {
+            background-color: #fff !important;
+            z-index: 50 !important;
+        }
+
+        .cart-scroll-container {
+            flex: 1 !important;
+            overflow-y: auto !important;
+            min-height: 0 !important;
+            padding: 20px !important;
+        }
+        #wishlist-product-list {
+            flex: 1 !important;
+            overflow-y: auto !important;
+        }
+
+        .modal-cart-main>.footer-modal,
+        .modal-wishlist-main>.footer-modal {
+            z-index: 40 !important;
+            background: #fff !important;
+            padding: 24px !important;
+            border-top: 1px solid rgba(107, 142, 122, 0.08) !important;
+            flex-shrink: 0 !important;
+            margin-top: auto !important;
+        }
+
+        .modal-cart-block .button-main,
+        .modal-wishlist-block .button-main {
+            background: #228B22 !important;
+            border-radius: 100px !important;
+            height: 52px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px !important;
+            transition: all 0.3s ease !important;
+            border: none !important;
+            color: white !important;
+        }
+
+        .modal-cart-block .button-main:hover,
+        .modal-wishlist-block .button-main:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 10px 20px rgba(34, 139, 34, 0.2) !important;
+        }
+
+        .modal-cart-main table th,
+        .modal-wishlist-main table th {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #888;
+            letter-spacing: 1px;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+        .modal-wishlist-main table th {
+            padding: 12px 24px !important;
+        }
+
+        .modal-cart-main table td,
+        .modal-wishlist-main table td {
+            padding: 15px 0;
+        }
+        .modal-wishlist-main table td {
+            padding: 15px 24px !important;
+        }
+
+
+        /* Kids mega-menu centering fix */
+        .menu-main>ul>li.group:hover .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(1) !important;
+        }
+
+        .menu-main>ul>li.group .mega-menu.kids-mega-menu {
+            transform: translateX(-50%) scaleY(0) !important;
+            transform-origin: top center;
+        }
+    </style>
+
+    <!-- Mobile Responsive Styles -->
+    <style>
+        /* Mobile Responsive Styles for Small Screens */
+        @media (max-width: 768px) {
+
+            /* ===== FOUNDERS SECTION ===== */
+            /* Reduce arrow size and improve positioning */
+            .founder-prev i,
+            .founder-next i {
+                font-size: 1.5rem !important;
+                padding: 0.5rem !important;
+            }
+
+            .founder-prev,
+            .founder-next {
+                width: 40px !important;
+                height: 40px !important;
+            }
+
+            /* Adjust founder card grid for mobile */
+            section .founderSwiper .swiper-slide>div {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+                padding: 1.5rem !important;
+            }
+
+            /* Center founder images on mobile */
+            section .founderSwiper img {
+                max-width: 250px !important;
+                margin: 0 auto !important;
+            }
+
+            /* ===== WHY CHOOSE US SECTION ===== */
+            /* Ensure single column layout */
+            section div[class*="grid-cols-2"] {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Fix padding and spacing */
+            section .bg-\[#F3F8F4\] {
+                padding: 1.5rem !important;
+            }
+
+            /* Better spacing for icon-text items */
+            section .flex.items-start.gap-4 {
+                gap: 0.75rem !important;
+            }
+
+            /* Adjust title sizing */
+            section h2.text-3xl {
+                font-size: 1.5rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+
+            section h3.text-xl {
+                font-size: 1.125rem !important;
+            }
+
+            /* Reorder image to appear after text on mobile if needed */
+            section .bg-\[#F3F8F4\]>div {
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            section .bg-\[#F3F8F4\]>div>div:last-child {
+                order: 2 !important;
+            }
+
+            section .bg-\[#F3F8F4\]>div>div:first-child {
+                order: 1 !important;
+            }
+
+            /* ===== FAQ SECTION ===== */
+            /* Reduce padding in FAQ items */
+            .faqs-block .question-item {
+                padding: 1rem !important;
+            }
+
+            /* Stack FAQ layout vertically */
+            .faqs-block .flex.max-md\:flex-wrap {
+                flex-direction: column !important;
+            }
+
+            .faqs-block .left,
+            .faqs-block .right {
+                width: 100% !important;
+            }
+
+            /* Better spacing for tab items */
+            .faqs-block .menu-tab {
+                display: flex !important;
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+                gap: 0.75rem !important;
+                margin-bottom: 1.5rem !important;
+            }
+
+            .faqs-block .tab-item {
+                font-size: 0.875rem !important;
+                padding: 0.5rem 1rem !important;
+                background: #f3f4f6 !important;
+                border-radius: 9999px !important;
+            }
+
+            /* Reduce question heading size */
+            .faqs-block .question-item .heading6 {
+                font-size: 0.9rem !important;
+                line-height: 1.3 !important;
+            }
+        }
+
+        /* Testimonial Section - Phase 3: Celestial Nurturing */
+        .testimonial-block {
+            background-color: #F4F9F2 !important;
+            padding: 50px 0 60px !important;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            font-family: 'Manjari', sans-serif !important;
+            color: #000000 !important;
+        }
+
+        .testi-header {
+            max-width: 800px;
+            margin: 0 auto 15px;
+        }
+
+        .testi-celestial-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testi-card-celestial {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 60px 60px 16px 60px;
+            padding: 40px 40px 70px;
+            box-shadow: 
+                0 30px 80px -20px rgba(107, 142, 122, 0.12),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 2;
+            margin: 15px auto;
+            border: 1px solid rgba(107, 142, 122, 0.05);
+        }
+
+        /* Bubble Author UI */
+        .testi-author-bubble {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: white;
+            padding: 12px 30px 12px 15px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            z-index: 5;
+            min-width: 280px;
+        }
+
+        .testi-avatar-inner {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #F4F9F2;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FDF5ED;
+        }
+
+        .testi-author-info {
+            text-align: left;
+        }
+
+        .testi-author-info .name {
+            font-weight: 700;
+            color: #000000;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Gold Wax Seal Effect */
+        .verified-seal {
+            width: 32px;
+            height: 32px;
+            background: #D4B996;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 8px rgba(212, 185, 150, 0.4);
+            position: relative;
+        }
+
+        .verified-seal::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border: 2px dashed rgba(255,255,255,0.4);
+            border-radius: 50%;
+            animation: rotateScale 10s linear infinite;
+        }
+
+        @keyframes rotateScale {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Soft Cloud Decorations */
+        .testi-cloud {
+            position: absolute;
+            z-index: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        .cloud-1 { top: -10%; left: -10%; width: 400px; height: 300px; }
+        .cloud-2 { bottom: -10%; right: -10%; width: 450px; height: 350px; }
+
+        .testi-quote-icon-celestial {
+            color: #D4B996;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            opacity: 0.2;
+            display: block;
+        }
+
+        .testi-stars-celestial {
+            display: flex;
+            justify-content: center;
+            gap: 5px;
+            color: #D4B996;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+
+        .testi-card-celestial .desc {
+            font-family: 'Manjari', sans-serif !important;
+            font-style: italic;
+            font-size: 1.3rem !important;
+            color: #000000 !important;
+            line-height: 1.8 !important;
+            max-width: 750px;
+            margin: 0 auto;
+            font-weight: 500;
+        }
+
+        /* Summary Badge - Centered */
+        .trust-summary-celestial {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: white;
+            padding: 10px 25px;
+            border-radius: 40px;
+            box-shadow: 0 10px 25px rgba(107, 142, 122, 0.08);
+            margin-top: 15px;
+            border: 1px solid rgba(107, 142, 122, 0.1);
+            color: #000000 !important;
+        }
+
+        .trust-summary-celestial i { color: #D4B996; }
+
+        /* Navigation Arrows - Floating */
+        .nav-leaf-centered {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 54px;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #000000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            z-index: 10;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(0,0,0,0.05);
+            -webkit-appearance: none !important;
+            appearance: none !important;
+        }
+
+        .nav-prev-leaf { left: -80px; }
+        .nav-next-leaf { right: -80px; }
+
+        .nav-leaf-centered:hover {
+            background: #228B22 !important;
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .nav-leaf-centered::after {
+            display: none !important;
+        }
+
+        @media (max-width: 1200px) {
+            .nav-prev-leaf { left: 10px; }
+            .nav-next-leaf { right: 10px; }
+            .nav-leaf-centered { background: rgba(255,255,255,0.9); }
+        }
+
+        @media (max-width: 768px) {
+            .testi-card-celestial {
+                padding: 30px 20px 60px;
+                border-radius: 40px 40px 16px 40px;
+            }
+            .testi-card-celestial .desc {
+                font-size: 1.1rem !important;
+                line-height: 1.6 !important;
+            }
+            .testi-author-bubble {
+                min-width: 260px;
+                padding: 10px 20px 10px 10px;
+                bottom: -35px;
+            }
+            .testi-avatar-inner {
+                width: 60px;
+                height: 60px;
+            }
+            .nav-leaf-centered {
+                width: 44px;
+                height: 44px;
+                display: none !important; /* Hide arrows on touch devices to avoid clutter */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .testimonial-block {
+                padding: 40px 0 50px !important;
+            }
+            .testi-header h2 {
+                font-size: 1.8rem !important;
+            }
+            .testi-header p {
+                font-size: 1rem !important;
+            }
+            .testi-card-celestial {
+                padding: 25px 15px 55px;
+                border-radius: 30px 30px 12px 30px;
+            }
+            .testi-card-celestial .desc {
+                font-size: 0.95rem !important;
+            }
+            .testi-author-bubble {
+                min-width: 220px;
+                gap: 10px;
+                bottom: -30px;
+            }
+            .testi-avatar-inner {
+                width: 50px;
+                height: 50px;
+            }
+            .testi-author-info .name {
+                font-size: 0.9rem;
+            }
+            .verified-seal {
+                width: 24px;
+                height: 24px;
+                font-size: 0.7rem;
+            }
+            .trust-summary-celestial {
+                padding: 8px 15px;
+                font-size: 0.85rem;
+            }
+            .trust-summary-celestial span {
+                font-size: 0.9rem !important;
+            }
+        }
+
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive Overrides */
+        @media (max-width: 768px) {
+            /* ===== FOOTER SECTION ===== */
+            /* Stack all footer columns vertically */
+            .footer-main .content-footer {
+                flex-direction: column !important;
+            }
+
+            .footer-main .company-infor,
+            .footer-main .right-content,
+            .footer-main .list-nav,
+            .footer-main .newsletter {
+                width: 100% !important;
+                flex-basis: 100% !important;
+                padding: 0 !important;
+                margin-bottom: 2rem !important;
+            }
+
+            /* Stack footer nav items vertically */
+            .footer-main .list-nav {
+                flex-direction: column !important;
+                gap: 2rem !important;
+            }
+
+            .footer-main .list-nav .item {
+                width: 100% !important;
+                flex-basis: 100% !important;
+            }
+
+            /* Fix contact info layout - stack vertically */
+            .footer-main .flex.flex-wrap.items-start {
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 0.5rem !important;
+            }
+
+            .footer-main .flex.gap-1 {
+                width: 100% !important;
+                flex-wrap: wrap !important;
+            }
+
+            /* Ensure email and phone are readable */
+            .footer-main .flex.gap-1 span:last-child {
+                word-break: break-word !important;
+            }
+
+            /* Footer bottom social links */
+            .footer-bottom {
+                flex-direction: column !important;
+                text-align: center !important;
+                gap: 1rem !important;
+            }
+
+            .footer-bottom .left,
+            .footer-bottom .right {
+                width: 100% !important;
+                justify-content: center !important;
+            }
+
+            /* ===== GENERAL MOBILE IMPROVEMENTS ===== */
+            /* Ensure touch targets are large enough */
+            a,
+            button,
+            .cursor-pointer {
+                min-height: 44px !important;
+                display: inline-flex !important;
+                align-items: center !important;
+            }
+
+            /* Fix oval icons in top-nav on mobile */
+            /* Separate Founders and enlarge FAQ title */
+            .founders-list {
+                gap: 0 !important;
+            }
+            .founder-row {
+                margin-bottom: 5rem !important; 
+                padding-bottom: 3rem !important;
+                border-bottom: 1px dashed rgba(34, 139, 34, 0.1);
+            }
+            .founder-row:last-child {
+                margin-bottom: 0 !important;
+                border-bottom: none !important;
+            }
+
+            .cute-headline {
+                font-size: 2.25rem !important;
+                line-height: 1.2 !important;
+            }
+
+            /* Better container padding on mobile */
+            .container {
+                padding-left: 1rem !important;
+                padding-right: 1rem !important;
+            }
+
+            /* Prevent horizontal scroll */
+            body {
+                overflow-x: hidden !important;
+            }
+
+            /* Adjust section spacing */
+            section {
+                padding-top: 2rem !important;
+                padding-bottom: 2rem !important;
+            }
+        }
+
+        /* Extra small screens (below 480px) */
+        @media (max-width: 480px) {
+
+            /* Further reduce founder card padding */
+            section .founderSwiper .swiper-slide>div {
+                padding: 1rem !important;
+            }
+
+            /* Smaller heading sizes */
+            h2,
+            .heading3 {
+                font-size: 1.25rem !important;
+            }
+
+            /* Reduce FAQ padding even more */
+            .faqs-block .question-item {
+                padding: 0.75rem !important;
+            }
+
+            /* Smaller navigation arrows */
+            .founder-prev i,
+            .founder-next i {
+                font-size: 1.25rem !important;
+                padding: 0.375rem !important;
+            }
+        }
+    </style>
+
+    <!-- PREMIUM BABY BRAND CSS VARIABLES & STYLES -->
+    <style>
+        :root {
+            --pastel-beige: #FAF8F5;
+            --warm-cream: #FFFDF9;
+            --baby-pink: #FDE4E4;
+            --sage-green: #E8F5E9;
+            --sage-dark: #A5D6A7;
+            --muted-peach: #FFE0B2;
+            --text-charcoal: #2D3748;
+            --text-sage: #2E4A35;
+            /* Cute Design System Variables */
+            --cute-green: #228B22;
+            --cute-cream: #FFFDF9;
+            --cute-soft-green: #E8F5E9;
+            --cute-soft-peach: #FFF5F5;
+        }
+
+        /* Global Typography Override for About Page */
+        .about-page-wrapper {
+            font-family: 'Nunito', 'Inter', sans-serif;
+            color: var(--text-charcoal);
+        }
+
+        .about-page-wrapper h1,
+        .about-page-wrapper h2,
+        .about-page-wrapper h3,
+        .about-page-wrapper .serif-heading {
+            font-family: 'Playfair Display', 'Lora', serif;
+            color: var(--text-sage);
+        }
+
+        /* ===== HERO SECTION REDESIGN ===== */
+        .hero-premium-baby {
+            position: relative;
+            background: linear-gradient(135deg, var(--warm-cream) 0%, var(--pastel-beige) 50%, #F5F1E7 100%);
+            padding: 120px 0 100px;
+            overflow: hidden;
+            border-radius: 0 0 60px 60px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            margin-bottom: 60px;
+        }
+
+        /* Abstract Organic Blobs Background */
+        .hero-premium-baby::before,
+        .hero-premium-baby::after {
+            content: '';
+            position: absolute;
+            z-index: 1;
+            filter: blur(40px);
+            opacity: 0.6;
+        }
+        .hero-premium-baby::before {
+            top: -10%; left: -5%;
+            width: 400px; height: 400px;
+            background: var(--baby-pink);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation: morphBlob 15s ease-in-out infinite alternate;
+        }
+        .hero-premium-baby::after {
+            bottom: -10%; right: 5%;
+            width: 500px; height: 500px;
+            background: var(--sage-green);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            animation: morphBlob2 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes morphBlob {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg); }
+            100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; transform: rotate(45deg); }
+        }
+        @keyframes morphBlob2 {
+            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg); }
+            100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: rotate(-30deg); }
+        }
+
+        /* Hero Container */
+        .hero-container {
+            position: relative;
+            z-index: 5;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-text-content {
+            padding-right: 40px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 8px 20px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-sage);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .hero-badge i { color: #E8A0BF; font-size: 1.1rem; }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 4vw, 3.8rem);
+            line-height: 1.15;
+            margin-bottom: 24px;
+            font-weight: 600;
+        }
+
+        .hero-title span {
+            color: #A5D6A7;
+            font-style: italic;
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #5A6A60;
+            margin-bottom: 35px;
+            max-width: 540px;
+        }
+
+        /* Visual Graphic Column */
+        .hero-graphic {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-blob-bg {
+            position: absolute;
+            width: 450px;
+            height: 450px;
+            background: linear-gradient(135deg, var(--muted-peach) 0%, white 100%);
+            border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+            z-index: -1;
+            box-shadow: inset 0 0 50px rgba(255,255,255,0.8), 0 20px 50px rgba(0,0,0,0.06);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .hero-baby-canvas {
+            width: 100%;
+            max-width: 480px;
+            height: auto;
+            transform-origin: bottom center;
+            animation: floatBaby 8s ease-in-out infinite;
+            /* Shadow will be applied dynamically if background removal succeeds */
+        }
+
+        /* Decorative Elements */
+        .deco-icon {
+            position: absolute;
+            color: #E8A0BF;
+            animation: float 4s ease-in-out infinite;
+        }
+        .deco-icon.star { top: 10%; right: 20%; font-size: 2rem; color: #FFE0B2; animation-delay: 1s;}
+        .deco-icon.heart { bottom: 20%; left: 0%; font-size: 2.5rem; animation-delay: 2s;}
+        .deco-icon.leaf { top: 20%; left: 15%; font-size: 3rem; color: #A5D6A7; animation-delay: 0.5s; transform: rotate(-20deg);}
+
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+
+        @keyframes floatBaby {
+            0% { transform: translateY(0px) rotate(-1deg) scale(1); }
+            50% { transform: translateY(-12px) rotate(1deg) scale(1.02); }
+            100% { transform: translateY(0px) rotate(-1deg) scale(1); }
+        }
+
+        @media (max-width: 992px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 40px;
+            }
+            .hero-text-content {
+                padding-right: 0;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                order: 2;
+            }
+            .hero-graphic {
+                order: 1;
+            }
+            .hero-image-blob-bg {
+                width: 350px; height: 350px;
+            }
+            .hero-baby-canvas {
+                max-width: 350px;
+            }
+        }
+    </style>
+
+
+    <!-- Additional Design Improvements -->
+    <style>
+        /* ===== FIX 2: TESTIMONIAL STYLING FOR DESKTOP ===== */
+        @media (min-width: 769px) {
+
+            /* Increase Founders section image size for desktop */
+            .founder-img {
+                width: 100% !important;
+                max-width: 380px !important;
+                aspect-ratio: 1/1 !important;
+                border-radius: 40px !important;
+                object-fit: cover !important;
+                box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+            }
+
+            .founders-premium-section .founder-blob-bg {
+                position: absolute;
+                width: 120%;
+                height: 120%;
+                top: -10%;
+                left: -10%;
+                background: #FDF5ED;
+                border-radius: 38% 62% 63% 37% / 41% 44% 56% 59%;
+                z-index: 0;
+            }
+
+            .founders-premium-section .founder-blob-bg.secondary {
+                background: #F4F7F2;
+                border-radius: 62% 38% 37% 63% / 59% 56% 44% 41%;
+            }
+
+            .role-badge {
+                display: inline-block;
+                padding: 6px 16px;
+                background: #228B22;
+                color: white;
+                border-radius: 100px;
+                font-weight: 700;
+                text-transform: uppercase;
+                font-size: 0.7rem;
+                letter-spacing: 1px;
+            }
+
+            .founder-accent-circle {
+                position: absolute;
+                width: 60px;
+                height: 60px;
+                background: white;
+                border-radius: 50%;
+                box-shadow: 0 10px 30px rgba(34, 139, 34, 0.15);
+                z-index: 15;
+            }
+
+            /* Custom Layout Fix for Side-by-Side on Desktop */
+            .founder-row-1, .founder-row-2 {
+                display: flex !important;
+                flex-direction: column !important; /* Stack on mobile */
+                align-items: center !important;
+            }
+
+            @media (min-width: 769px) {
+                .founder-row-1 {
+                    flex-direction: row !important; /* Image Left, Content Right */
+                }
+                .founder-row-2 {
+                    flex-direction: row-reverse !important; /* Content Left, Image Right */
+                }
+                .founder-image-wrapper, .founder-content {
+                    width: 50% !important;
+                }
+            }
+
+            /* Improve testimonial text styling for better readability */
+            .testimonial-block .desc.heading4 {
+                font-family: 'Georgia', 'Times New Roman', serif !important;
+                font-size: 1.375rem !important;
+                /* 22px */
+                line-height: 1.75 !important;
+                letter-spacing: 0.01em !important;
+                font-weight: 500 !important;
+                color: #1a1a1a !important;
+            }
+
+            /* Style the client name */
+            .testimonial-block .name {
+                font-size: 1.125rem !important;
+                letter-spacing: 0.05em !important;
+            }
+        }
+
+        /* ===== WHY CHOOSE US REDESIGN V3 — Cute & Bubbly ===== */
+        .why-choose-us-cute {
+            background: var(--cute-cream);
+        }
+
+        .cute-container {
+            text-align: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .promise-cloud {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 60px 20px 60px 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+        }
+
+        .promise-cloud:hover {
+            transform: scale(1.05) rotate(1deg);
+            border-color: rgba(34, 139, 34, 0.2);
+            box-shadow: 0 25px 50px rgba(34, 139, 34, 0.08);
+            z-index: 10;
+        }
+
+        .promise-icon-bubble {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: var(--cute-green);
+            font-size: 2.2rem;
+            box-shadow: 0 8px 20px rgba(34, 139, 34, 0.1);
+            position: relative;
+            z-index: 2;
+        }
+
+        .promise-cloud::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: var(--cute-soft-green);
+            border-radius: 50%;
+            bottom: -15px;
+            right: 20px;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .bouncy-doodle {
+            position: absolute;
+            color: var(--cute-green);
+            opacity: 0.15;
+            animation: float 5s ease-in-out infinite;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .floating-heart { font-size: 3rem; top: 10%; right: 10%; animation-delay: 1s; }
+        .floating-leaf { font-size: 4rem; bottom: 15%; left: 5%; animation-delay: 2s; transform: rotate(-15deg); }
+        .floating-sparkle { font-size: 2.5rem; top: 20%; left: 15%; animation-delay: 0.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .cute-headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.25rem, 6vw, 4rem);
+            color: #1A1A1A;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .cute-tagline {
+            font-size: 1.25rem;
+            color: #555;
+            max-width: 600px;
+            margin: 0 auto 60px;
+            line-height: 1.6;
+        }
+
+        .cute-promise-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            color: var(--cute-green);
+        }
+
+        /* ===== FAQ REDESIGN V3 — Cute & Bubbly ===== */
+        .faq-cute-section {
+            background: #FFFDF9;
+        }
+
+        .faq-bubble-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .faq-tab-item {
+            background: white;
+            padding: 12px 28px;
+            border-radius: 100px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #666;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            border: 2px solid transparent;
+        }
+
+        .faq-tab-item:hover {
+            transform: translateY(-3px);
+            color: var(--cute-green);
+            background: var(--cute-soft-green);
+        }
+
+        .faq-tab-item.active {
+            background: var(--cute-green);
+            color: white;
+            box-shadow: 0 10px 20px rgba(34, 139, 34, 0.2);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        .faq-cloud-item {
+            background: white;
+            border-radius: 30px;
+            margin-bottom: 0;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.02);
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+            height: fit-content;
+        }
+
+        .faq-cloud-item:hover {
+            box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+
+        .faq-cloud-item.active {
+            border-color: rgba(34, 139, 34, 0.15);
+            background: linear-gradient(to bottom, #ffffff, #fdfdfd);
+        }
+
+        .faq-question-btn {
+            width: 100%;
+            padding: 25px 35px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            outline: none;
+        }
+
+        .faq-question-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1A1A1A;
+            transition: color 0.3s ease;
+        }
+
+        .faq-cloud-item.active .faq-question-text {
+            color: var(--cute-green);
+        }
+
+        .faq-icon-box {
+            width: 35px;
+            height: 35px;
+            background: var(--cute-soft-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cute-green);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .faq-cloud-item.active .faq-icon-box {
+            background: var(--cute-green);
+            color: white;
+            transform: rotate(180deg);
+        }
+
+        .faq-answer-wrapper {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-answer-content {
+            padding: 0 35px 30px 35px;
+            font-size: 1.05rem;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .cute-promise-desc {
+            font-size: 1rem;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        #top-nav {
+            background-color: #333333 !important;
+        }
+    </style>
+
+</head>
+
+<body>
+    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[38px] relative z-[100] shadow-sm" style="background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
+        <div class="container mx-auto h-full px-4 md:px-0">
+            <div class="top-nav-main flex justify-between items-center h-full">
+                <div class="left-content flex items-center gap-4 md:gap-6">
+                    <a href="tel:+919003123003" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                        <i class="ph ph-phone text-sm md:text-lg"></i>
+                        <span class="max-sm:hidden">+919003123003</span>
+                    </a>
+                    <div class="w-px h-3.5 md:h-4 rounded-full" style="background: rgba(0,0,0,0.1);"></div>
+                    <a href="mailto:theindiantribe.jri@gmail.com" onclick="if(window.innerWidth < 1024) { window.open('https://mail.google.com/mail/?view=cm&fs=1&to=theindiantribe.jri@gmail.com', '_blank'); return false; }" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                        <i class="ph ph-envelope-simple text-sm md:text-lg"></i>
+                        <span class="max-sm:hidden">theindiantribe.jri@gmail.com</span>
+                    </a>
+                </div>
+                
+                <div class="right-content flex items-center gap-3 md:gap-5">
+                    <span class="font-bold uppercase max-md:hidden drop-shadow-sm" style="color: #6b7280; font-size: 11px; letter-spacing: 0.15em;">Follow Us:</span>
+                    <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
+                        target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-facebook text-sm"></i>
+                    </a>
+                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        <i class="icon-instagram text-sm"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="header" class="relative w-full">
+        <div class="header-menu style-one absolute top-0 left-0 right-0 w-full md:h-[74px] h-[56px] bg-black">
+            <div class="container mx-auto h-full">
+                <div class="header-main flex justify-between h-full">
+                    <div class="menu-mobile-icon lg:hidden flex items-center">
+                        <i class="icon-category text-2xl" style="color: #fff;"></i>
+                    </div>
+                    <div class="left flex items-center gap-16">
+                        <a href="index.html"
+                            class="flex items-center max-lg:absolute max-lg:left-1/2 max-lg:-translate-x-1/2">
+                            <img src="assets/images/header/IndianTribeLogo.jpg" alt="Anvogue Logo"
+                                class="h-16 w-auto object-contain" /></a>
+                        <div class="menu-main h-full max-lg:hidden">
+                            <ul class="flex items-center gap-8 h-full">
+                                <li class="h-full relative">
+                                    <a href="index.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Home </a>
+
+                                </li>
+
+                                <li class="h-full relative group">
+
+                                    <a href="./shop.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Shop
+                                    </a>
+
+                                    <div class="mega-menu absolute top-[74px] left-1/2 -translate-x-1/2 
+                bg-white rounded-2xl shadow-md py-8 
+                opacity-0 invisible group-hover:opacity-100 group-hover:visible"
+                                        style="min-width: 600px; max-width: 1200px; width: max-content;">
+
+                                        <!-- FIXED: removed container -->
+                                        <div class="w-full px-10">
+
+                                            <!-- FIXED: removed basis & justify-between -->
+                                            <div class="nav-link flex gap-12">
+
+
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full group">
+
+                                    <a href="#!"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Kids
+                                    </a>
+
+                                    <!-- KIDS MEGA MENU -->
+                                    <div class="mega-menu kids-mega-menu absolute top-[74px] left-1/2 bg-white 
+            w-auto max-w-none py-10 opacity-0 invisible 
+            group-hover:opacity-100 group-hover:visible duration-300 shadow-md rounded-2xl">
+
+
+                                        <div class="flex justify-center gap-6 px-10 flex-nowrap">
+
+                                            <a href="shop.html?kids_age=0-6" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+                flex-none text-center flex flex-col items-center justify-center gap-1
+                cursor-pointer transition duration-200 hover:shadow-md" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Infants</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">0 to 6 months</p>
+                                                    <img src="assets/images/header/baby1.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+
+                                            <a href="shop.html?kids_age=6-9" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Crawlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">6 to 9 months</p>
+                                                    <img src="assets/images/header/baby2.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=9-36" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Toddlers</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">9 months to 3 years
+                                                    </p>
+                                                    <img src="assets/images/header/baby3.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                            <a href="shop.html?kids_age=36-144" class="block">
+                                                <div class="bg-[#FFF5E6] rounded-2xl p-5 border border-[#E6D8C6] shadow-sm
+            flex-none text-center flex flex-col items-center justify-center gap-1" style="width:200px !important;">
+                                                    <h3 class="font-semibold text-lg leading-tight">Kids</h3>
+                                                    <p class="text-gray-600 text-xs leading-tight">3 to 12 years</p>
+                                                    <img src="assets/images/header/baby4.png" class="h-12 mx-auto" />
+                                                </div>
+                                            </a>
+                                        </div>
+                                    </div>
+
+                                </li>
+
+                                <li class="h-full">
+                                    <a href="B2B.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        B2B </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="about.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center gap-1 active"
+                                        style="color: #fff;">
+                                        About us
+                                    </a>
+
+                                </li>
+                                <li class="h-full">
+                                    <a href="contact.html"
+                                        class="text-button-uppercase duration-300 h-full flex items-center justify-center"
+                                        style="color: #fff;">
+                                        Contact us </a>
+
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="right flex gap-12 z-[1]">
+                        <div class="list-action flex items-center gap-4">
+                            <div class="user-icon flex items-center justify-center cursor-pointer">
+                                <i class="ph-bold ph-user text-2xl" style="color: #fff;"></i>
+                                <div
+                                    class="login-popup absolute top-[74px] w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
+                                    <a href="login.html" class="button-main w-full text-center">Login</a>
+                                    <div class="text-secondary text-center mt-3 pb-4">
+                                        Don’t have an account?
+                                        <a href="register.html" class="text-black pl-1 hover:underline">Register </a>
+                                    </div>
+                                    <a href="my-account.html"
+                                        class="button-main bg-white text-black border border-black w-full text-center">Dashboard</a>
+                                    
+                                </div>
+                            </div>
+                            <div class="wishlist-icon relative cursor-pointer">
+                                <i class="ph-bold ph-heart text-2xl" style="color: #fff;"></i>
+                                <span class="quantity wishlist-quantity absolute -right-1.5 -top-1.5 
+        text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">4</span>
+                            </div>
+
+                            <div class="cart-icon relative cursor-pointer">
+                                <i class="ph-bold ph-handbag text-2xl" style="color: #fff;"></i>
+                                <span class="quantity cart-quantity absolute -right-1.5 -top-1.5 
+        text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">4</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="menu-mobile" class="">
+            <div class="menu-container bg-white h-full">
+                <div class="container h-full">
+                    <div class="menu-main h-full overflow-hidden">
+                        <div class="heading py-2 relative flex items-center justify-center">
+                            <div
+                                class="close-menu-mobile-btn absolute left-0 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface flex items-center justify-center">
+                                <i class="ph ph-x text-sm"></i>
+                            </div>
+                            <a href="index.html" class="logo text-3xl font-semibold text-center">Indian Tribe</a>
+                        </div>
+                        <div class="form-search relative mt-2">
+                            <i
+                                class="ph ph-magnifying-glass text-xl absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer"></i>
+                            <input type="text" placeholder="What are you looking for?"
+                                class="h-12 rounded-lg border border-line text-sm w-full pl-10 pr-4" />
+                        </div>
+                        <div class="list-nav mt-6">
+                            <ul>
+                                <li>
+                                    <a href="index.html"
+                                        class="text-xl font-semibold flex items-center justify-between">Home
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+                                <li>
+                                    <a href="#!"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Shop
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <div class="nav-link grid grid-cols-2 gap-5 gap-y-6 justify-between">
+                                                <!-- Dynamic categories will be loaded here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="#!"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Kids
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+                                    <div class="sub-nav-mobile">
+                                        <div class="back-btn flex items-center gap-3">
+                                            <i class="ph ph-caret-left text-xl"></i>
+                                            Back
+                                        </div>
+                                        <div class="list-nav-item w-full pt-2 pb-6">
+                                            <ul class="w-full">
+                                                <li>
+                                                    <a href="shop.html?kids_age=0-6"
+                                                        class="link text-secondary duration-300"> Infants </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=6-9"
+                                                        class="link text-secondary duration-300"> Crawlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=9-36"
+                                                        class="link text-secondary duration-300"> Toddlers </a>
+                                                </li>
+                                                <li>
+                                                    <a href="shop.html?kids_age=36-144"
+                                                        class="link text-secondary duration-300"> Kids </a>
+                                                </li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </li>
+                                <li>
+                                    <a href="./b2b.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">B2B
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+
+
+                                <li>
+                                    <a href="contact.html"
+                                        class="text-xl font-semibold flex items-center justify-between mt-5">Contact us
+                                        <span class="text-right">
+                                            <i class="ph ph-caret-right text-xl"></i>
+                                        </span>
+                                    </a>
+
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu bar -->
+        <div class="menu_bar fixed bg-white bottom-0 left-0 w-full h-[70px] sm:hidden z-[101]">
+            <div class="menu_bar-inner grid grid-cols-4 items-center h-full">
+                <a href="index.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <span class="ph-bold ph-house text-2xl block"></span>
+                    <span class="menu_bar-title caption2 font-semibold">Home</span>
+                </a>
+                <a href="shop-filter-canvas.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <span class="ph-bold ph-list text-2xl block"></span>
+                    <span class="menu_bar-title caption2 font-semibold">Category</span>
+                </a>
+                <a href="search-result.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <span class="ph-bold ph-magnifying-glass text-2xl block"></span>
+                    <span class="menu_bar-title caption2 font-semibold">Search</span>
+                </a>
+                <a href="cart.html" class="menu_bar-link flex flex-col items-center gap-1">
+                    <div class="cart-icon relative">
+                        <span class="ph-bold ph-handbag text-2xl block"></span>
+                        <span
+                            class="quantity cart-quantity absolute -right-1.5 -top-1.5 text-xs text-white bg-black w-4 h-4 flex items-center justify-center rounded-full">4</span>
+                    </div>
+                    <span class="menu_bar-title caption2 font-semibold">Cart</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- WRAPPER FOR NEW ABOUT DESIGN -->
+    <div class="about-page-wrapper mt-[56px] md:mt-[74px]">
+        
+        <!-- HERO SECTION -->
+        <section class="hero-premium-baby">
+            <div class="container hero-container">
+                
+                <!-- Text Content -->
+                <div class="hero-text-content">
+                    <div class="hero-badge reveal-on-scroll">
+                        <i class="ph-fill ph-heart"></i> The Indian Tribe
+                    </div>
+                    <h1 class="hero-title serif-heading reveal-on-scroll" style="animation-delay: 0.1s">
+                        Natural Wellness.<br>Mother’s Touch.<br><span>Indian Wisdom.</span>
+                    </h1>
+                    <p class="hero-desc reveal-on-scroll" style="animation-delay: 0.2s">
+                        Founded by a mother-in-law and daughter-in-law duo who believe in safe, natural wellness for the whole family. Inspired by Indian traditions and powered by organic, FSSAI-certified ingredients, handmade in small batches with love, care, and generations of wisdom.
+                    </p>
+                </div>
+
+                <!-- Graphic/Visual Content -->
+                <div class="hero-graphic reveal-on-scroll" style="animation-delay: 0.3s">
+                    <div class="hero-image-blob-bg"></div>
+                    <canvas id="heroBabyCanvas" class="hero-baby-canvas"></canvas>
+                    
+                    <!-- Doodles -->
+                    <i class="ph-fill ph-star deco-icon star"></i>
+                    <i class="ph-fill ph-heart deco-icon heart"></i>
+                    <i class="ph-fill ph-leaf deco-icon leaf"></i>
+                </div>
+            </div>
+        </section>
+    <section class="founders-premium-section py-20 bg-[#FCFAF7]">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <div class="maternal-badge justify-center mb-4" style="color: #228B22 !important;">
+                    <i class="ph-fill ph-heart"></i> Our Visionaries
+                </div>
+                <h2 class="serif-heading text-4xl md:text-5xl">Meet Our Founders</h2>
+                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">The wisdom of generations meets the innovation of today.</p>
+            </div>
+
+            <div class="founders-list space-y-24 max-w-5xl mx-auto">
+                
+                <!-- Founder 1: Jarina Salim (Left Image, Right Content) -->
+                <div class="founder-row founder-row-1 gap-12 md:gap-16 reveal-on-scroll">
+                    <div class="founder-image-wrapper md:w-1/2 relative flex justify-center">
+                        <div class="relative">
+                            <div class="founder-blob-bg"></div>
+                            <img src="assets/images/about/founder1.webp" alt="Jarina Salim" class="founder-img relative z-10" />
+                            <div class="founder-accent-circle top-0 right-0"></div>
+                        </div>
+                    </div>
+                    <div class="founder-content md:w-1/2">
+                        <div class="role-badge mb-4">Founder</div>
+                        <h3 class="serif-heading text-2xl mb-4">Jarina Salim</h3>
+                        <p class="text-gray-700 leading-relaxed text-base mb-4">
+                            Jarina Salim is the heart behind The Indian Tribe. A B.Sc. Zoology graduate with a PGDCA from ADM College, she has a deep understanding of nature, science, and traditional wellness.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed text-base">
+                            As a mother, she strongly believes that what we use on our skin and body should be pure, safe, and honest. Her vision is to create natural products that care for newborns, families, and every stage of life — inspired by age-old traditions and crafted with love.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Founder 2: Fathimuthu Zohara (Left Content, Right Image) -->
+                <div class="founder-row founder-row-2 gap-12 md:gap-16 reveal-on-scroll">
+                   
+                    <div class="founder-image-wrapper md:w-1/2 relative flex justify-center">
+                        <div class="relative">
+                            <div class="founder-blob-bg secondary"></div>
+                            <img src="assets/images/about/founder2.webp" alt="Fathimuthu Zohara" class="founder-img relative z-10" />
+                            <div class="founder-accent-circle bottom-0 left-0"></div>
+                        </div>
+                    </div>
+                     <div class="founder-content md:w-1/2">
+                        <div class="role-badge mb-4">Co-Founder</div>
+                        <h3 class="serif-heading text-2xl mb-4">Fathimuthu Zohara</h3>
+                        <p class="text-gray-700 leading-relaxed text-base mb-4">
+                            Fathimuthu Zohara is the creative force behind The Indian Tribe. A Journalism graduate and certified digital marketer from Madurai, she brings storytelling, strategy, and customer focus to the brand.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed text-base">
+                            Zohara manages marketing and customer experience, ensuring every message stays genuine and every product reaches customers with trust and warmth. Her goal is to build meaningful connections between the brand and families who value natural living.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <div class="testimonial-block">
+        <!-- Soft Celestial Decorations -->
+        <div class="testi-cloud cloud-1"></div>
+        <div class="testi-cloud cloud-2"></div>
+        
+        <div class="container relative z-10">
+            <div class="testi-header reveal-on-scroll">
+                <div class="maternal-badge justify-center" style="color: #228B22 !important;">
+                    <i class="ph-fill ph-heart" style="color: #228B22 !important;"></i> Families of the Tribe
+                </div>
+                <h2 class="heading2 mb-4" style="font-family: 'Manjari', sans-serif !important; color: #000000 !important; font-weight: 800 !important; background: none !important; -webkit-text-fill-color: #000000 !important;">Voices Of The Tribe</h2>
+                <p class="text-xl max-w-2xl mx-auto" style="color: #000000; opacity: 0.85;">Beautiful stories from parents who've embraced the pure, organic essence of care.</p>
+                
+                <div class="trust-summary-celestial">
+                    <div class="flex gap-1">
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i>
+                        <i class="ph-fill ph-star"></i>
+                    </div>
+                    <span class="font-bold text-lg" style="color: #000000;">4.9/5 Parents' Choice</span>
+                </div>
+            </div>
+
+            <div class="testi-celestial-container reveal-on-scroll" style="transition-delay: 0.2s;">
+                <!-- Fixed Cinematic Navigation -->
+                <div class="nav-leaf-centered nav-prev-leaf swiper-button-prev">
+                    <i class="ph-bold ph-arrow-left text-2xl"></i>
+                </div>
+                <div class="nav-leaf-centered nav-next-leaf swiper-button-next">
+                    <i class="ph-bold ph-arrow-right text-2xl"></i>
+                </div>
+
+                <div class="swiper swiper-testimonial-happy">
+                    <div class="swiper-wrapper">
+                        <!-- Testimonial 1 -->
+                        <div class="swiper-slide py-10">
+                            <div class="testi-card-celestial">
+                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                <div class="testi-stars-celestial">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="desc">I always look for natural products for my family. These products felt safe from the first use, especially for my baby. I’m really happy with the quality.</p>
+                                
+                                <!-- Bubble Author UI -->
+                                <div class="testi-author-bubble">
+                                    <div class="testi-avatar-inner">
+                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                                    </div>
+                                    <div class="testi-author-info">
+                                        <div class="name">Meenakshi R. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Testimonial 2 -->
+                        <div class="swiper-slide py-10">
+                            <div class="testi-card-celestial">
+                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                <div class="testi-stars-celestial">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="desc">"After my baby was born, I was very careful about what I used. These products reminded me of the care my paati followed at home."</p>
+                                
+                                <!-- Bubble Author UI -->
+                                <div class="testi-author-bubble">
+                                    <div class="testi-avatar-inner">
+                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                                    </div>
+                                    <div class="testi-author-info">
+                                        <div class="name">Revathy S. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                           <!-- Testimonial 3-->
+                        <div class="swiper-slide py-10">
+                            <div class="testi-card-celestial">
+                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                <div class="testi-stars-celestial">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="desc">"My skin is very sensitive, so I usually avoid trying new brands. But this one worked well and didn’t cause any irritation."</p>
+                                
+                                <!-- Bubble Author UI -->
+                                <div class="testi-author-bubble">
+                                    <div class="testi-avatar-inner">
+                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                                    </div>
+                                    <div class="testi-author-info">
+                                        <div class="name">Karthik M. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <!-- Testimonial 4-->
+                        <div class="swiper-slide py-10">
+                            <div class="testi-card-celestial">
+                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                <div class="testi-stars-celestial">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="desc">"I like that the brand follows traditional wellness methods. It feels honest and close to our Tamil way of life."</p>
+                                
+                                <!-- Bubble Author UI -->
+                                <div class="testi-author-bubble">
+                                    <div class="testi-avatar-inner">
+                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                                    </div>
+                                    <div class="testi-author-info">
+                                        <div class="name">Lakshmi V. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                            <!-- Testimonial 5-->
+                        <div class="swiper-slide py-10">
+                            <div class="testi-card-celestial">
+                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                <div class="testi-stars-celestial">
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                    <i class="ph-fill ph-star"></i>
+                                </div>
+                                <p class="desc">"My baby often gets rashes with new products. I was nervous at first, but these worked really well and suited her skin."</p>
+                                
+                                <!-- Bubble Author UI -->
+                                <div class="testi-author-bubble">
+                                    <div class="testi-avatar-inner">
+                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                                    </div>
+                                    <div class="testi-author-info">
+                                        <div class="name">Sangeetha P. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+           
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            new Swiper(".swiper-testimonial-happy", {
+                slidesPerView: 1,
+                spaceBetween: 30,
+                navigation: {
+                    nextEl: ".testimonial-block .swiper-button-next",
+                    prevEl: ".testimonial-block .swiper-button-prev",
+                },
+                loop: true,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                },
+                pagination: {
+                    el: ".testimonial-block .swiper-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    768: {
+                        slidesPerView: 1,
+                    }
+                }
+            });
+        });
+    </script>
+    <!-- WHY CHOOSE US SECTION — REDESIGNED V3 Cute & Bubbly -->
+    <section class="why-choose-us-cute relative overflow-hidden" style="background: #FFFDF9; padding-top: 100px; padding-bottom: 150px;">
+        <!-- Playful Doodles -->
+        <i class="ph-fill ph-heart bouncy-doodle floating-heart"></i>
+        <i class="ph-fill ph-leaf bouncy-doodle floating-leaf"></i>
+        <i class="ph-fill ph-sparkle bouncy-doodle floating-sparkle"></i>
+        
+        <div class="container cute-container relative z-10 px-6 mb-16">
+            <div class="reveal-on-scroll">
+                
+                <h2 class="cute-headline">Why Choose <span style="color: #228B22;">Us?</span></h2>
+                <p class="cute-tagline">We believe every baby deserves the purest care, inspired by ancient Indian wisdom and a mother's gentle touch.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Promise Card 1 -->
+                <div class="reveal-on-scroll" style="animation-delay: 0.1s">
+                    <div class="promise-cloud">
+                        <div class="promise-icon-bubble">
+                            <i class="ph-fill ph-heart"></i>
+                        </div>
+                        <h3 class="cute-promise-title">Maternal Love</h3>
+                        <p class="cute-promise-desc">Handcrafted with the same devotion a mother gives her child.</p>
+                    </div>
+                </div>
+
+                <!-- Promise Card 2 -->
+                <div class="reveal-on-scroll" style="animation-delay: 0.2s">
+                    <div class="promise-cloud" style="border-radius: 20px 60px 20px 60px;">
+                        <div class="promise-icon-bubble">
+                            <i class="ph-fill ph-shield-check"></i>
+                        </div>
+                        <h3 class="cute-promise-title">Safe & Pure</h3>
+                        <p class="cute-promise-desc">FSSAI certified and free from any harsh chemicals or toxins.</p>
+                    </div>
+                </div>
+
+                <!-- Promise Card 3 -->
+                <div class="reveal-on-scroll" style="animation-delay: 0.3s">
+                    <div class="promise-cloud">
+                        <div class="promise-icon-bubble">
+                            <i class="ph-fill ph-flask"></i>
+                        </div>
+                        <h3 class="cute-promise-title">Small Batches</h3>
+                        <p class="cute-promise-desc">Ensuring maximum potency and freshness in every single drop.</p>
+                    </div>
+                </div>
+
+                <!-- Promise Card 4 -->
+                <div class="reveal-on-scroll" style="animation-delay: 0.4s">
+                    <div class="promise-cloud" style="border-radius: 20px 60px 20px 60px;">
+                        <div class="promise-icon-bubble">
+                            <i class="ph-fill ph-flower-lotus"></i>
+                        </div>
+                        <h3 class="cute-promise-title">Indian Wisdom</h3>
+                        <p class="cute-promise-desc">Blending traditional remedies with modern safety standards.</p>
+                    </div>
+                </div>
+            </div>
+
+         
+        </div>
+    </section>
+
+    <!-- FAQ SECTION — REDESIGNED V3 Cute & Bubbly -->
+    <section class="faqs-block relative overflow-hidden" style="background: #FFFDF9; padding-bottom: 120px;">
+        <!-- Playful Doodles -->
+        <i class="ph-fill ph-star bouncy-doodle" style="top: 5%; right: 15%; font-size: 2rem;"></i>
+        <i class="ph-fill ph-moon bouncy-doodle" style="bottom: 10%; left: 8%; font-size: 3rem; animation-delay: 2s;"></i>
+        
+        <div class="container relative z-10 px-6 max-w-[1100px]">
+            <div class="text-center mb-16 reveal-on-scroll">
+                <h2 class="cute-headline">Purely Answered</h2>
+                <p class="cute-tagline">We know parenthood comes with many questions. We're here to help guide you with honest wisdom.</p>
+            </div>
+
+            <!-- Bubble Tabs -->
+            <div class="faq-bubble-tabs reveal-on-scroll" style="animation-delay: 0.1s">
+                <div class="faq-tab-item active" data-item="buy">Baby Safety</div>
+                <div class="faq-tab-item" data-item="payment">Ingredients</div>
+                <div class="faq-tab-item" data-item="delivery">Quality</div>
+                <div class="faq-tab-item" data-item="exchanges">Orders</div>
+            </div>
+
+            <!-- Dynamic Category Heading -->
+            <div class="text-center mb-10 reveal-on-scroll" style="animation-delay: 0.15s">
+                <h3 id="current-faq-category" style="font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--cute-green); font-weight: 700;">Baby Safety</h3>
+            </div>
+
+            <div class="faq-lists reveal-on-scroll" style="animation-delay: 0.2s">
+                <!-- Baby Safety Tab -->
+                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="buy" style="display: grid;">
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">Are your products gentle enough for newborn skin?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+ Yes. Our products are made with mild, natural ingredients that are safe and gentle for newborn skin.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">At what age can babies start using your products?
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+ Most of our products can be used from birth. Please check the product label for specific age guidance.                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text"> Have your products been tested for baby safety?
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+ Yes. Our formulations are carefully developed and tested to ensure they are safe for babies.                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text"> Can these products be used every day for babies?</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+Yes. Our products are designed for daily use and help keep baby skin soft and healthy.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ingredients Tab -->
+                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="payment" style="display:none;">
+                               <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">What kind of ingredients are used in your products?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+We use natural, plant-based ingredients that are safe for skin and hair.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">Are your products free from harsh or toxic substances?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+Yes. Our products are free from harmful chemicals and harsh toxins.                     
+   </div>
+                    </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text"> Do you avoid parabens, sulphates, and synthetic additives?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+  Yes. We do not use parabens, sulphates, silicones, or other harsh additives.                           </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text"> Are artificial colours or fragrances used?
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+ No. We avoid artificial colours and use only mild, skin-safe fragrances where required.
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+         <!-- Quality Tab -->
+                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="delivery" style="display:none;">
+                               <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">Where are your products made?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+All our products are made in India, following strict quality and hygiene standards.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">Do you follow hygiene and safety standards during production?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+Yes. Every product is made in a clean, controlled environment to ensure safety and quality.                    
+   </div>
+                    </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">Are your products handcrafted or factory-produced?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+ Our products are carefully crafted using a blend of traditional methods and modern processes.
+
+                           </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text"> Are your products cruelty-free?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+  Yes. We do not test our products on animals.
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+
+                       <!-- Orders Tab -->
+                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="exchanges" style="display:none;">
+                               <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">How do I place an order on your website?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+Simply select your product, add it to the cart, and complete the checkout process.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text">What are your shipping locations and delivery timelines?
+
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+ We ship across India. Orders are usually delivered within 3–7 working days.
+                    
+   </div>
+                    </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text"> Can I track my order after purchase?
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+ Yes. You will receive tracking details once your order is shipped.
+
+
+                           </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-cloud-item">
+                        <button class="faq-question-btn">
+                            <span class="faq-question-text"> What is your refund or replacement policy?
+
+
+</span>
+                            <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
+                        </button>
+                        <div class="faq-answer-wrapper">
+                            <div class="faq-answer-content">
+  If you receive a damaged or wrong product, please contact us within the specified time for assistance.
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+    </section>
+
+    <div id="footer" class="footer">
+        <div class="footer-botanical">
+            <!-- Top Accent Line -->
+            <div class="footer-top-accent"></div>
+
+            <!-- Decorative Leaves -->
+            <svg class="footer-leaf footer-leaf-1" viewBox="0 0 200 200" fill="currentColor" color="#6B8E7A">
+                <ellipse cx="100" cy="80" rx="60" ry="80" transform="rotate(30 100 80)" />
+                <line x1="100" y1="0" x2="100" y2="180" stroke="currentColor" stroke-width="2" opacity="0.3" />
+            </svg>
+            <svg class="footer-leaf footer-leaf-2" viewBox="0 0 160 160" fill="currentColor" color="#6B8E7A">
+                <ellipse cx="80" cy="60" rx="45" ry="60" transform="rotate(-20 80 60)" />
+                <line x1="80" y1="0" x2="80" y2="140" stroke="currentColor" stroke-width="2" opacity="0.3" />
+            </svg>
+
+            <div class="footer-inner">
+                <div class="footer-grid">
+                    <!-- Brand Column -->
+                    <div class="footer-brand">
+                        <a href="index.html" class="footer-logo">
+                            <img src="assets/images/header/IndianTribeLogo.jpg" alt="Indian Tribe Logo" />
+                        </a>
+                        <p class="footer-tagline">The Indian Tribe is a heartfelt brand founded by a mother-in-law and daughter-in-law duo who believe in safe, natural wellness for the whole family — from newborns to adults.</p>
+                    </div>
+
+                    <!-- Information Column -->
+                    <div>
+                        <div class="footer-col-title">Information</div>
+                        <a href="./about.html" class="footer-link"><i class="ph ph-caret-right"></i> About Us</a>
+                        <a href="./blog-default.html" class="footer-link"><i class="ph ph-caret-right"></i> Blog</a>
+                        <a href="./contact.html" class="footer-link"><i class="ph ph-caret-right"></i> Contact Us</a>
+                    </div>
+
+                    <!-- Quick Shop Column -->
+                    <div>
+                        <div class="footer-col-title">Quick Shop</div>
+                        <a href="shop.html?category=Porridge Mix" class="footer-link"><i class="ph ph-caret-right"></i> Porridge Mix</a>
+                        <a href="shop.html?category=Hair & Skin" class="footer-link"><i class="ph ph-caret-right"></i> Hair & Skin Care</a>
+                        <a href="shop.html?category=Health Care" class="footer-link"><i class="ph ph-caret-right"></i> Health Care</a>
+                    </div>
+
+                    <!-- Customer Services Column -->
+                    <div>
+                        <div class="footer-col-title">Support</div>
+                        <a href="privacy.html" class="footer-link"><i class="ph ph-caret-right"></i> Privacy Policy</a>
+                        <a href="refund.html" class="footer-link"><i class="ph ph-caret-right"></i> Return & Refund</a>
+                        <a href="terms.html" class="footer-link"><i class="ph ph-caret-right"></i> Terms & Conditions</a>
+                    </div>
+
+                    <!-- Contact Column -->
+                    <div class="footer-contact-col">
+                        <div class="footer-col-title">Get In Touch</div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-envelope-simple"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Email</div>
+                                <div class="footer-contact-value">theindiantribe.jri@gmail.com</div>
+                            </div>
+                        </div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-phone"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Phone</div>
+                                <div class="footer-contact-value">9003123003</div>
+                            </div>
+                        </div>
+
+                        <div class="footer-contact-item">
+                            <div class="footer-contact-icon">
+                                <i class="ph ph-map-pin"></i>
+                            </div>
+                            <div>
+                                <div class="footer-contact-label">Address</div>
+                                <div class="footer-contact-value">Bismi Complex, Tenkarai, Periyakulam, Theni District, Tamil nadu, India-625601.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div class="footer-bottom-inner">
+                    <div class="footer-copyright">
+                        © 2026 The Indian Tribe. All Rights Reserved. Made with <span>❤</span> by Brand Mindz
+                    </div>
+                    <div class="footer-social">
+                        <span class="footer-social-label">Follow</span>
+                        <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr" target="_blank" aria-label="Facebook" class="flex-shrink-0">
+                            <i class="icon-facebook"></i>
+                        </a>
+                        <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" aria-label="Instagram" class="flex-shrink-0">
+                            <i class="icon-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a class="scroll-to-top-btn" href="#top-nav"><i class="ph-bold ph-caret-up"></i></a>
+
+    <div class="modal-search-block">
+        <div class="modal-search-main md:p-10 p-6 rounded-[32px]">
+            <div class="form-search relative w-full">
+                <i class="ph ph-magnifying-glass absolute heading5 right-6 top-1/2 -translate-y-1/2 cursor-pointer"></i>
+                <input type="text" placeholder="Searching..."
+                    class="text-button-lg h-14 rounded-2xl border border-line w-full pl-6 pr-12" />
+            </div>
+            <div class="keyword mt-8">
+                <div class="heading5">Feature keywords Today</div>
+                <div class="list-keyword flex items-center flex-wrap gap-3 mt-4">
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Dress</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">T-shirt</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Underwear</button>
+                    <button
+                        class="item px-4 py-1.5 border border-line rounded-full cursor-pointer duration-300 hover:bg-black hover:text-white">Top</button>
+                </div>
+            </div>
+            <div class="list-recent mt-8">
+                <div class="heading6">Recently viewed products</div>
+                <div
+                    class="list-product pb-5 hide-product-sold grid xl:grid-cols-4 sm:grid-cols-3 grid-cols-2 md:gap-[30px] gap-4 mt-4">
+                    <div class="product-item grid-type" data-item="14">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Faux-leather trousers</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-black w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Black</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Green</div>
+                                    </div>
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="13">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Faux-leather trousers</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-black w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Black</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Green</div>
+                                    </div>
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="12">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Off-the-Shoulder Blouse</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                    <div class="color-item bg-yellow w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            yellow</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            green</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="product-item grid-type" data-item="11">
+                        <div class="product-main cursor-pointer block">
+                            <div class="product-thumb bg-white relative overflow-hidden rounded-2xl">
+                                <div
+                                    class="product-tag text-button-uppercase bg-green px-3 py-0.5 inline-block rounded-full absolute top-3 left-3 z-[1]">
+                                    New</div>
+                                <div class="list-action-right absolute top-3 right-3 max-lg:hidden">
+                                    <div
+                                        class="add-wishlist-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Add To Wishlist</div>
+                                        <i class="ph ph-heart text-lg"></i>
+                                    </div>
+                                    <div
+                                        class="compare-btn w-[32px] h-[32px] flex items-center justify-center rounded-full bg-white duration-300 relative mt-2">
+                                        <div class="tag-action bg-black text-white caption2 px-1.5 py-0.5 rounded-sm">
+                                            Compare Product</div>
+                                        <i class="ph ph-arrow-counter-clockwise text-lg compare-icon"></i>
+                                        <i class="ph ph-check-circle text-lg checked-icon"></i>
+                                    </div>
+                                </div>
+                                <div class="product-img w-full h-full aspect-[3/4]">
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                    <img class="w-full h-full object-cover duration-700"
+                                        src="./assets/images/product/1000x1000.png" alt="img" />
+                                </div>
+                                <div
+                                    class="list-action grid grid-cols-2 gap-3 px-5 absolute w-full bottom-5 max-lg:hidden">
+                                    <div
+                                        class="quick-view-btn w-full text-button-uppercase py-2 text-center rounded-full duration-300 bg-white hover:bg-black hover:text-white">
+                                        Quick View</div>
+                                    <div
+                                        class="add-cart-btn w-full text-button-uppercase py-2 text-center rounded-full duration-500 bg-white hover:bg-black hover:text-white">
+                                        Add To Cart</div>
+                                </div>
+                            </div>
+                            <div class="product-infor mt-4 lg:mb-7">
+                                <div class="product-sold sm:pb-4 pb-2">
+                                    <div class="progress bg-line h-1.5 w-full rounded-full overflow-hidden relative">
+                                        <div class="progress-sold bg-red absolute left-0 top-0 h-full"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between gap-3 gap-y-1 flex-wrap mt-2">
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Sold: </span>
+                                            <span class="max-sm:text-xs">12</span>
+                                        </div>
+                                        <div class="text-button-uppercase">
+                                            <span class="text-secondary2 max-sm:text-xs">Available: </span>
+                                            <span class="max-sm:text-xs">88</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="product-name text-title duration-300">Off-the-Shoulder Blouse</div>
+                                <div
+                                    class="list-color py-2 max-md:hidden flex items-center gap-3 flex-wrap duration-500">
+                                    <div class="color-item bg-red w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            Red</div>
+                                    </div>
+                                    <div class="color-item bg-yellow w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            yellow</div>
+                                    </div>
+                                    <div class="color-item bg-green w-8 h-8 rounded-full duration-300 relative">
+                                        <div
+                                            class="tag-action bg-black text-white caption2 capitalize px-1.5 py-0.5 rounded-sm">
+                                            green</div>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="product-price-block flex items-center gap-2 flex-wrap mt-1 duration-300 relative z-[1]">
+                                    <div class="product-price text-title">$40.00</div>
+                                    <div class="product-origin-price caption1 text-secondary2">
+                                        <del>$50.00</del>
+                                    </div>
+                                    <div
+                                        class="product-sale caption1 font-medium bg-green px-3 py-0.5 inline-block rounded-full">
+                                        -20%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-wishlist-block">
+        <div class="modal-wishlist-main py-6">
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Wishlist</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center duration-300 cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- Wishlist Table -->
+            <table class="w-full border-collapse">
+                <thead>
+                    <tr class="border-b border-line text-left">
+                        <th class="py-3 px-6 w-[90px]">Image</th>
+                        <th class="py-3 px-6">Product Name</th>
+                        <th class="py-3 px-6 text-right">Price</th>
+                        <th class="py-3 px-6 text-right">Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="wishlist-product-list">
+                    <!-- Dynamic rows go here -->
+                </tbody>
+            </table>
+
+
+            <div class="footer-modal p-6 border-t bg-white border-line absolute bottom-0 left-0 w-full text-center">
+                <a href="wishlist.html" class="button-main w-full text-center uppercase">View All Wish List</a>
+                <div
+                    class="text-button-uppercase continue mt-4 text-center has-line-before cursor-pointer inline-block">
+                    Or continue shopping
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal-cart-block">
+        <div class="modal-cart-main py-6">
+
+            <!-- HEADER -->
+            <div class="heading px-6 pb-3 flex items-center justify-between relative">
+                <div class="heading5 text-lg font-semibold">Shopping Cart</div>
+                <div
+                    class="close-btn absolute right-6 top-0 w-6 h-6 rounded-full bg-surface flex items-center justify-center cursor-pointer hover:bg-black hover:text-white">
+                    <i class="ph ph-x text-sm"></i>
+                </div>
+            </div>
+
+            <!-- CART TABLE (Scrollable Flex) -->
+            <div class="cart-scroll-container px-6">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="border-b border-line text-left">
+                            <th class="py-3 w-[80px]">Image</th>
+                            <th class="py-3 px-2">Product</th>
+                            <th class="py-3 text-center">Qty</th>
+                            <th class="py-3 text-right">Price</th>
+                            <th class="py-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="mini-cart-product-list">
+                        <!-- dynamic rows -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="footer-modal p-6 border-t bg-white border-line w-full">
+                <div class="flex justify-between items-center mb-5">
+                    <span class="text-title font-semibold text-black" style="font-size: 16px;">Subtotal</span>
+                    <span id="mini-cart-subtotal" class="font-bold text-black" style="font-size: 18px;">₹0.00</span>
+                </div>
+
+                <a href="cart.html" class="w-full text-center uppercase text-white font-bold block transition-transform duration-300 hover:-translate-y-1" style="background-color: #228B22; letter-spacing: 0.5px; border-radius: 8px; padding: 14px 0;">
+                    VIEW CART
+                </a>
+
+                <div class="continue mt-4 text-center cursor-pointer w-full" onclick="document.querySelector('.modal-cart-block').classList.remove('open')">
+                    <span class="uppercase font-bold text-black border-none hover:text-[#228B22] transition-colors duration-300 pointer-events-auto" style="font-size: 13px; letter-spacing: 0.5px;">OR CONTINUE SHOPPING</span>
+                </div>
+            </div>
+
+        </div>
+    </div>
+        <script src="js/state-manager.js"></script>
+    <script src="js/ui-sync.js"></script>
+    <script src="js/add-to-cart-shared.js"></script>
+    <script src="js/wishlist-qv.js"></script>
+    <script src="./assets/js/jquery-3.7.0.js"></script>
+    <script src="./assets/js/jquery-browser.js"></script>
+    <script src="./assets/js/swiper-bundle.min.js"></script>
+    <script src="./assets/js/phosphor-icons.js"></script>
+    <script src="./assets/js/scrollreveal.js"></script>
+    <script src="./assets/js/testimonials.js"></script>
+    <script src="js/mega-menu.js"></script>
+    <script src="./assets/js/main.js"></script>
+    <script src="./js/productlist.js"></script>
+
+    <script>
+
+        // FAQ TAB SWITCHING & ACCORDION REDESIGNED
+        document.addEventListener("DOMContentLoaded", () => {
+            // Expand first item in default category ("Baby Safety" / "buy")
+            const defaultTab = document.querySelector('.tab-question[data-item="buy"]');
+            if (defaultTab) {
+                const firstItem = defaultTab.querySelector(".faq-cloud-item");
+                const firstAnswer = firstItem ? firstItem.querySelector(".faq-answer-wrapper") : null;
+                if (firstItem && firstAnswer) {
+                    firstItem.classList.add("active");
+                    firstAnswer.style.maxHeight = firstAnswer.scrollHeight + "px";
+                }
+            }
+
+            // Tab Switching for CUTE FAQ
+            const tabs = document.querySelectorAll(".faq-tab-item");
+            const tabBlocks = document.querySelectorAll(".tab-question");
+
+            tabs.forEach(tab => {
+                tab.addEventListener("click", () => {
+                    const target = tab.getAttribute("data-item");
+
+                    // Update Tab Styles
+                    tabs.forEach(t => t.classList.remove("active"));
+                    tab.classList.add("active");
+
+                    // Update Dynamic Heading
+                    const headingEl = document.getElementById("current-faq-category");
+                    if (headingEl) {
+                        headingEl.innerText = tab.innerText;
+                        // Add a small animation effect
+                        headingEl.style.opacity = 0;
+                        setTimeout(() => {
+                            headingEl.style.opacity = 1;
+                        }, 50);
+                    }
+
+                    // Show Correct Tab Block
+                    tabBlocks.forEach(block => {
+                        const blockItem = block.getAttribute("data-item");
+                        if (blockItem === target) {
+                            block.style.display = "grid";
+                        } else {
+                            block.style.display = "none";
+                        }
+                    });
+                });
+            });
+
+            // Accordion for CUTE FAQ
+            document.querySelectorAll(".faq-cloud-item").forEach(item => {
+                const btn = item.querySelector(".faq-question-btn");
+                const wrapper = item.querySelector(".faq-answer-wrapper");
+
+                btn.addEventListener("click", () => {
+                    const isActive = item.classList.contains("active");
+
+                    // Close all others in the active tab
+                    const currentTab = item.closest(".tab-question");
+                    currentTab.querySelectorAll(".faq-cloud-item").forEach(otherItem => {
+                        otherItem.classList.remove("active");
+                        otherItem.querySelector(".faq-answer-wrapper").style.maxHeight = null;
+                    });
+
+                    // Toggle current
+                    if (!isActive) {
+                        item.classList.add("active");
+                        wrapper.style.maxHeight = wrapper.scrollHeight + "px";
+                    } else {
+                        item.classList.remove("active");
+                        wrapper.style.maxHeight = null;
+                    }
+                });
+            });
+        });
+    </script>
+
+
+    <!-- Baby Canvas & Custom Page Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Hero Baby Canvas (White bg removal)
+            const heroCanvas = document.getElementById('heroBabyCanvas');
+            if (heroCanvas) {
+                const ctx = heroCanvas.getContext('2d');
+                const img = new Image();
+                img.src = 'assets/images/home/realistic_baby.png';
+                
+                img.onload = () => {
+                    heroCanvas.width = img.naturalWidth;
+                    heroCanvas.height = img.naturalHeight;
+                    ctx.drawImage(img, 0, 0);
+                    
+                    try {
+                        const imageData = ctx.getImageData(0, 0, heroCanvas.width, heroCanvas.height);
+                        const data = imageData.data;
+                        const threshold = 240;
+                        const softEdge = 215;
+                        
+                        let pixelsChanged = false;
+                        for (let i = 0; i < data.length; i += 4) {
+                            const brightness = Math.min(data[i], data[i+1], data[i+2]);
+                            if (brightness >= threshold) {
+                                data[i+3] = 0; // Transparent
+                                pixelsChanged = true;
+                            } else if (brightness >= softEdge) {
+                                const alpha = Math.round((threshold - brightness) / (threshold - softEdge) * 255);
+                                data[i+3] = Math.min(data[i+3], alpha);
+                                pixelsChanged = true;
+                            }
+                        }
+                        
+                        if (pixelsChanged) {
+                            ctx.putImageData(imageData, 0, 0);
+                            heroCanvas.style.filter = 'drop-shadow(0 20px 30px rgba(27, 48, 34, 0.12))';
+                        } else {
+                            // No pixels changed or threshold not met? Use multiply.
+                            heroCanvas.style.mixBlendMode = 'multiply';
+                        }
+                    } catch (err) {
+                        console.warn("Canvas background removal failed (CORS/Security). Falling back to CSS multiply.");
+                        heroCanvas.style.mixBlendMode = 'multiply';
+                        // On off-white backgrounds, multiply is better than nothing, 
+                        // but it might still show a faint edge if the background isn't pure white.
+                    }
+                };
+
+                img.onerror = function() {
+                    console.warn("Realistic baby image failed to load, trying fallback.");
+                    img.src = 'assets/images/home/animated_baby3.jpg';
+                    // Disconnect error handler for fallback to prevent loop
+                    img.onerror = null;
+                };
+            }
+
+            // Intersection Observer for scroll animations
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>

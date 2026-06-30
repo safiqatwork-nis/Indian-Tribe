@@ -1,0 +1,344 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@import './icomoon/style.css';
+
+/* Robust fix for Modal Cart visibility */
+.modal-cart-block.open {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+}
+
+/* Slider and Banner visibility fixes */
+.slider-block .sub-img img {
+    z-index: 1 !important;
+    position: relative !important;
+}
+
+.swiper-slide-active .slider-item,
+.swiper-slide-duplicate-active .slider-item {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.banner-block.style-toys-kids .content img {
+    z-index: 0 !important;
+}
+
+/* Footer Fixes for Touch Targets & Stacking */
+@media (max-width: 768px) {
+    .footer-link {
+        display: flex !important;
+        min-height: unset !important;
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+    }
+    .footer-contact-item {
+        display: flex !important;
+        min-height: unset !important;
+        margin-bottom: 12px !important;
+    }
+    #top-nav .right-content .rounded-full {
+        min-height: unset !important;
+    }
+}
+
+/* =============================================
+   PREMIUM BOTANICAL FOOTER — DARK THEME
+   ============================================= */
+.footer-botanical {
+    background: #000000;
+    position: relative;
+    overflow: hidden;
+}
+
+.footer-botanical::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(circle at 2px 2px, rgba(107, 142, 122, 0.07) 1px, transparent 0);
+    background-size: 32px 32px;
+    pointer-events: none;
+}
+
+.footer-botanical .footer-top-accent {
+    height: 4px;
+    background: linear-gradient(90deg, #A8C5B4, #6B8E7A, #D4B996, #6B8E7A, #A8C5B4);
+}
+
+.footer-botanical .footer-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 60px 24px 40px;
+}
+
+/* Logo & Brand */
+.footer-botanical .footer-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.footer-botanical .footer-logo {
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    border: 2px solid rgba(107, 142, 122, 0.25);
+    transition: transform 0.3s ease;
+}
+
+.footer-botanical .footer-logo:hover {
+    transform: scale(1.05);
+}
+
+.footer-botanical .footer-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.footer-botanical .footer-tagline {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.55);
+    max-width: 280px;
+}
+
+/* Column Grid */
+.footer-botanical .footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr 1.3fr;
+    gap: 40px;
+}
+
+@media (max-width: 1024px) {
+    .footer-botanical .footer-grid {
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 36px;
+    }
+
+    .footer-botanical .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 640px) {
+    .footer-botanical .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+    }
+
+    .footer-botanical .footer-contact-col {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Column Headings — Consistent */
+.footer-botanical .footer-col-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #FFFFFF;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.footer-botanical .footer-col-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 28px;
+    height: 2.5px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, #6B8E7A, #A8C5B4);
+}
+
+/* Links — Consistent */
+.footer-botanical .footer-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.55);
+    text-decoration: none !important;
+    padding: 6px 0;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.footer-botanical .footer-link::before {
+    content: '';
+    width: 0;
+    height: 1.5px;
+    background: #A8C5B4;
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    transition: width 0.3s ease;
+}
+
+.footer-botanical .footer-link:hover {
+    color: #A8C5B4;
+    transform: translateX(4px);
+}
+
+.footer-botanical .footer-link:hover::before {
+    width: 100%;
+}
+
+.footer-botanical .footer-link i {
+    font-size: 0.7rem;
+    color: rgba(107, 142, 122, 0.6);
+    transition: color 0.3s ease;
+}
+
+.footer-botanical .footer-link:hover i {
+    color: #A8C5B4;
+}
+
+/* Contact Details */
+.footer-botanical .footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.footer-botanical .footer-contact-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: rgba(107, 142, 122, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: #A8C5B4;
+    transition: all 0.3s ease;
+}
+
+.footer-botanical .footer-contact-item:hover .footer-contact-icon {
+    background: #6B8E7A;
+    color: white;
+    transform: scale(1.08);
+}
+
+.footer-botanical .footer-contact-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.35);
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+
+.footer-botanical .footer-contact-value {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-weight: 500;
+    word-break: break-word;
+}
+
+/* Decorative Leaf */
+.footer-botanical .footer-leaf {
+    position: absolute;
+    opacity: 0.06;
+    pointer-events: none;
+}
+
+.footer-botanical .footer-leaf-1 {
+    top: 20px;
+    right: -30px;
+    width: 200px;
+    height: 200px;
+    transform: rotate(15deg);
+}
+
+.footer-botanical .footer-leaf-2 {
+    bottom: 60px;
+    left: -40px;
+    width: 160px;
+    height: 160px;
+    transform: rotate(-25deg);
+}
+
+/* Bottom Bar */
+.footer-bottom-bar {
+    background: rgba(255, 255, 255, 0.04);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 0;
+}
+
+.footer-bottom-bar .footer-bottom-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+    .footer-bottom-bar .footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+.footer-bottom-bar .footer-copyright {
+    font-size: 0.82rem;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.footer-bottom-bar .footer-copyright span {
+    color: #E8A0BF;
+}
+
+.footer-bottom-bar .footer-social {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-bottom-bar .footer-social-label {
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.35);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-right: 4px;
+}
+
+.footer-bottom-bar .footer-social a {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.9rem;
+}
+
+.footer-bottom-bar .footer-social a:hover {
+    background: #6B8E7A;
+    border-color: #6B8E7A;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(107, 142, 122, 0.3);
+}

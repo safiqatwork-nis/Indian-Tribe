@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verify Your Email - Indian Tribe</title>
+    <link rel="shortcut icon" href="assets/images/header/IndianTribeLogo.jpg" type="image/x-icon" />
+    
+    <!-- Premium Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="./assets/css/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="./assets/css/style.css" />
+    <link rel="stylesheet" href="./dist/output-tailwind.css" />
+    
+    <style>
+        :root {
+            --forest-green: #228B22;
+            --forest-green-dark: #1A6B1A;
+            --vibrant-gold: #F59E0B;
+            --warm-cream: #FDF8F3;
+            --text-dark: #1F2937;
+            --text-muted: #4B5563;
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--warm-cream);
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* Subtle Background Decoration */
+        .decoration-blob {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(34, 139, 34, 0.03) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .blob-1 { top: -10%; left: -10%; }
+        .blob-2 { bottom: -10%; right: -10%; }
+
+        .verification-container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .premium-card {
+            background: var(--glass-bg);
+            border: 3px solid var(--forest-green);
+            border-radius: 48px;
+            padding: 60px 45px;
+            box-shadow: 0 40px 80px -20px rgba(34, 139, 34, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Inner Glow */
+        .premium-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 45px;
+            box-shadow: inset 0 0 20px rgba(34, 139, 34, 0.05);
+            pointer-events: none;
+        }
+
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+            line-height: 1.1;
+            letter-spacing: -0.01em;
+        }
+
+        .sub-headline {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+
+        .sub-headline span#displayEmail {
+            color: var(--forest-green);
+            font-weight: 700;
+        }
+
+        .otp-group {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        .otp-input {
+            width: 100%;
+            text-align: center;
+            font-size: 2.8rem;
+            letter-spacing: 0.4em;
+            font-weight: 800;
+            color: var(--text-dark);
+            background: rgba(34, 139, 34, 0.03);
+            border: 2px solid rgba(34, 139, 34, 0.1);
+            border-radius: 24px;
+            padding: 20px 10px;
+            transition: all 0.3s ease;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        .otp-input:focus {
+            background: #fff;
+            border-color: var(--forest-green);
+            box-shadow: 0 0 0 5px rgba(34, 139, 34, 0.08);
+            outline: none;
+        }
+
+        .button-premium {
+            background: linear-gradient(135deg, var(--forest-green), var(--forest-green-dark));
+            color: white;
+            border-radius: 20px;
+            padding: 20px 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 15px 30px rgba(34, 139, 34, 0.2);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .button-premium:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(34, 139, 34, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .button-premium:active {
+            transform: translateY(0);
+        }
+
+        .resend-section {
+            margin-top: 35px;
+            padding-top: 30px;
+            border-top: 1px dashed rgba(34, 139, 34, 0.2);
+        }
+
+        .resend-btn {
+            font-weight: 700;
+            color: var(--forest-green);
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.2s ease;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .resend-btn:hover {
+            color: var(--forest-green-dark);
+        }
+
+        .status-msg {
+            min-height: 24px;
+            margin-top: 1.5rem;
+            font-weight: 700;
+            color: var(--forest-green-dark);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-top: 30px;
+            transition: all 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--forest-green);
+            transform: translateX(-2px);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .premium-card { padding: 40px 25px; border-radius: 36px; }
+            .headline { font-size: 2rem; }
+            .otp-input { font-size: 2.2rem; padding: 18px 5px; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background Logic -->
+    <div class="decoration-blob blob-1"></div>
+    <div class="decoration-blob blob-2"></div>
+
+    <div class="verification-container">
+        <div class="premium-card">
+            <h1 class="headline">Verify Account</h1>
+            <p class="sub-headline">
+                Enter the secret 6-digit code sent to<br>
+                <span id="displayEmail">your email</span>
+            </p>
+
+            <form id="verificationForm">
+                <div class="otp-group">
+                    <input type="text" id="otpCode" maxlength="6" placeholder="000000" class="otp-input" required pattern="\d{6}">
+                </div>
+                
+                <button type="submit" id="verifyBtn" class="button-premium">
+                    Unlock Account
+                </button>
+            </form>
+
+            <div id="statusMessage" class="status-msg text-sm"></div>
+
+            <div class="resend-section">
+                <p class="text-xs text-gray-500 mb-2">Still waiting for the code?</p>
+                <button id="resendBtn" class="resend-btn">
+                    Resend New Code
+                </button>
+                <div id="resendTimer" class="mt-2 text-xs font-bold text-forest-green hidden"></div>
+            </div>
+
+            <a href="register.html" class="back-link">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                Change Email
+            </a>
+        </div>
+    </div>
+
+    <script src="js/verification.js"></script>
+</body>
+
+</html>

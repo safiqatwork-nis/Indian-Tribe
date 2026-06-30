@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifying Payment - Indian Tribe</title>
+    <link rel="shortcut icon" href="assets/images/header/IndianTribeLogo.jpg" type="image/x-icon" />
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f8faf9;
+            font-family: 'Segoe UI', sans-serif;
+        }
+        .verify-card {
+            text-align: center;
+            padding: 48px 32px;
+            max-width: 400px;
+            width: 90%;
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid #e8f0ec;
+            border-top-color: #228B22;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 24px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        h2 { color: #2D3A32; font-size: 1.4rem; margin-bottom: 8px; }
+        p { color: #6b7c72; font-size: 0.95rem; }
+    </style>
+</head>
+<body>
+    <div class="verify-card">
+        <div class="spinner"></div>
+        <h2>Verifying your payment...</h2>
+        <p>Please wait while we confirm your transaction with PhonePe.</p>
+    </div>
+
+    <script>
+        (function() {
+            var API_URL = "https://indiantribe.brandmindz.com/routes/auth/shop/check_payment_status.php";
+            var SHOP_URL = "shop.html";
+
+            // Parse query params
+            var urlParams = new URLSearchParams(window.location.search);
+            var orderId = urlParams.get('order_id') || '';
+            var merchantOrderId = urlParams.get('merchant_order_id') || '';
+
+            // Build redirect base
+            function buildRedirect(status) {
+                var params = new URLSearchParams();
+                params.set('payment_status', status);
+                if (orderId) params.set('order_id', orderId);
+                if (merchantOrderId) params.set('merchant_order_id', merchantOrderId);
+                return SHOP_URL + '?' + params.toString();
+            }
+
+            // If no order params, redirect to shop with failed
+            if (!orderId && !merchantOrderId) {
+                window.location.href = buildRedirect('failed');
+                return;
+            }
+
+            // Call backend to verify payment status
+            var verifyUrl = API_URL + '?order_id=' + encodeURIComponent(orderId) + '&merchant_order_id=' + encodeURIComponent(merchantOrderId);
+
+            fetch(verifyUrl)
+                .then(function(response) { return response.json(); })
+                .then(function(data) {
+                    var status = (data.payment_status || '').toUpperCase();
+
+                    if (status === 'COMPLETED') {
+                        window.location.href = buildRedirect('success');
+                    } else if (status === 'PENDING') {
+                        window.location.href = buildRedirect('pending');
+                    } else {
+                        // FAILED or any other status
+                        window.location.href = buildRedirect('failed');
+                    }
+                })
+                .catch(function(error) {
+                    console.error("Payment verification error:", error);
+                    // On API error, redirect as failed
+                    window.location.href = buildRedirect('failed');
+                });
+        })();
+    </script>
+</body>
+</html>
