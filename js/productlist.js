@@ -2,6 +2,9 @@ const SHOP_API_BASE = "https://indiantribe.brandmindz.com/routes/auth/shop";
 
 // Global variables to store data
 let allProducts = [];
+// Pagination state
+let currentPage = 1;
+const ITEMS_PER_PAGE = 8;
 let allCategories = [];
 let selectedCategoryId = null;
 let selectedKidsAge = null;
@@ -80,8 +83,17 @@ function renderProducts() {
     });
   }
 
-  // Render each product
-  if (productsToShow.length === 0) {
+  // Pagination calculations
+  const totalItems = productsToShow.length;
+  const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE) || 1;
+  // Ensure currentPage is within bounds
+  if (currentPage > totalPages) currentPage = totalPages;
+  if (currentPage < 1) currentPage = 1;
+  const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedProducts = productsToShow.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+  // Render each product (paginated)
+  if (paginatedProducts.length === 0) {
     container.innerHTML = `
       <div class="col-span-full py-20 text-center">
         <i class="ph ph-magnifying-glass text-6xl text-gray-300 mb-4"></i>
@@ -90,7 +102,7 @@ function renderProducts() {
       </div>
     `;
   } else {
-    productsToShow.forEach((product) => {
+    paginatedProducts.forEach((product) => {
       const cardHtml = renderProductCard(product);
       container.insertAdjacentHTML("beforeend", cardHtml);
 
@@ -102,8 +114,52 @@ function renderProducts() {
     });
   }
 
+  // Render pagination controls
+  renderPagination(totalPages);
+
   // Render active filters display
   renderActiveFilters();
+
+
+}
+
+function renderPagination(totalPages) {
+  const paginationContainer = document.querySelector('.list-pagination');
+  if (!paginationContainer) return;
+  paginationContainer.innerHTML = '';
+  // Prev button
+  const prevBtn = document.createElement('button');
+  prevBtn.textContent = 'Prev';
+  if (currentPage <= 1) prevBtn.classList.add('disabled');
+  prevBtn.onclick = () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderProducts();
+    }
+  };
+  paginationContainer.appendChild(prevBtn);
+  // Page numbers
+  for (let i = 1; i <= totalPages; i++) {
+    const btn = document.createElement('button');
+    btn.textContent = i;
+    if (i === currentPage) btn.classList.add('active');
+    btn.onclick = () => {
+      currentPage = i;
+      renderProducts();
+    };
+    paginationContainer.appendChild(btn);
+  }
+  // Next button
+  const nextBtn = document.createElement('button');
+  nextBtn.textContent = 'Next';
+  if (currentPage >= totalPages) nextBtn.classList.add('disabled');
+  nextBtn.onclick = () => {
+    if (currentPage < totalPages) {
+      currentPage++;
+      renderProducts();
+    }
+  };
+  paginationContainer.appendChild(nextBtn);
 }
 
 /**

@@ -231,7 +231,7 @@ async function placeOrder() {
     const region = document.getElementById("region")?.value || "default";
     const city = document.getElementById("city")?.value?.trim() || "";
     const apartment = document.getElementById("apartment")?.value?.trim() || "";
-    const country = document.getElementById("country")?.value || "default";
+    const country = document.getElementById("country")?.value?.trim() || "";
     const postal = document.getElementById("postal")?.value?.trim() || "";
     const note = document.getElementById("note")?.value?.trim() || "";
 
@@ -250,6 +250,10 @@ async function placeOrder() {
     }
     if (!city) {
         alert("Town/City is required.");
+        return;
+    }
+    if (!country) {
+        alert("State is required.");
         return;
     }
     if (!postal) {
@@ -283,7 +287,7 @@ async function placeOrder() {
             region: region === "default" ? "" : region,
             city: city,
             apartment: apartment,
-            country: country === "default" ? "" : country,
+            country: country,
             postal: postal,
             note: note
         };

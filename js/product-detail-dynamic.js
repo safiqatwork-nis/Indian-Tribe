@@ -34,7 +34,7 @@ async function loadProductDetails() {
 
     try {
         // We always fetch get_products.php to have the full list for best sellers
-        const response = await fetch(`${PRODUCT_API_BASE}/get_products.php`);
+        const response = await fetch(`${PRODUCT_API_BASE}/get_products.php?limit=100`);
         const data = await response.json();
 
         if (!data.success || !Array.isArray(data.products)) {
@@ -54,6 +54,20 @@ async function loadProductDetails() {
 
         // Find the specific product
         let product = allProducts.find(p => String(p.id) === String(productId));
+
+        if (!product) {
+            console.log("Product not found in batch list, fetching specific product ID:", productId);
+            const singleResponse = await fetch(`${PRODUCT_API_BASE}/get_product.php?product_id=${productId}`);
+            const singleData = await singleResponse.json();
+            if (singleData.success && singleData.product) {
+                product = singleData.product;
+                // Normalize property name differences between get_product.php and get_products.php if any
+                if (product.images_full && !product.images) {
+                    product.images = product.images_full;
+                }
+                window.dynamicProductCache[String(product.id)] = product;
+            }
+        }
 
         if (!product) {
             console.error("Product not found for ID:", productId);
@@ -268,7 +282,6 @@ function populateProductDetail(product) {
             const hData = [
                 { key: 'Brand', val: product.brand || 'Indian Tribe' },
                 { key: 'Category', val: product.category_name || product.category || 'N/A' },
-                { key: 'SKU', val: product.sku || 'N/A' },
                 { key: 'Status', val: product.stock_status || 'In Stock' }
             ];
             hData.forEach(h => {

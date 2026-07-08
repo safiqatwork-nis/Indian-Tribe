@@ -110,7 +110,7 @@
             width: 36px !important;
             height: 36px !important;
             background: white !important;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
             border-radius: 50% !important;
             display: flex !important;
             align-items: center !important;
@@ -140,6 +140,7 @@
             min-height: 0 !important;
             padding: 20px !important;
         }
+
         #wishlist-product-list {
             flex: 1 !important;
             overflow-y: auto !important;
@@ -185,6 +186,7 @@
             padding: 12px 0;
             border-bottom: 1px solid #f5f5f5;
         }
+
         .modal-wishlist-main table th {
             padding: 12px 24px !important;
         }
@@ -193,6 +195,7 @@
         .modal-wishlist-main table td {
             padding: 15px 0;
         }
+
         .modal-wishlist-main table td {
             padding: 15px 24px !important;
         }
@@ -347,7 +350,7 @@
             backdrop-filter: blur(20px);
             border-radius: 60px 60px 16px 60px;
             padding: 40px 40px 70px;
-            box-shadow: 
+            box-shadow:
                 0 30px 80px -20px rgba(107, 142, 122, 0.12),
                 inset 0 0 0 1px rgba(255, 255, 255, 0.5);
             position: relative;
@@ -368,7 +371,7 @@
             display: flex;
             align-items: center;
             gap: 15px;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
             z-index: 5;
             min-width: 280px;
         }
@@ -419,28 +422,41 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            border: 2px dashed rgba(255,255,255,0.4);
+            border: 2px dashed rgba(255, 255, 255, 0.4);
             border-radius: 50%;
             animation: rotateScale 10s linear infinite;
         }
 
         @keyframes rotateScale {
-            to { transform: rotate(360deg); }
+            to {
+                transform: rotate(360deg);
+            }
         }
 
         /* Soft Cloud Decorations */
         .testi-cloud {
             position: absolute;
             z-index: 0;
-            background: radial-gradient(circle, rgba(255,255,255,0.8) 0%, rgba(255,255,255,0) 70%);
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0) 70%);
             border-radius: 50%;
             filter: blur(40px);
             pointer-events: none;
             opacity: 0.6;
         }
 
-        .cloud-1 { top: -10%; left: -10%; width: 400px; height: 300px; }
-        .cloud-2 { bottom: -10%; right: -10%; width: 450px; height: 350px; }
+        .cloud-1 {
+            top: -10%;
+            left: -10%;
+            width: 400px;
+            height: 300px;
+        }
+
+        .cloud-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 450px;
+            height: 350px;
+        }
 
         .testi-quote-icon-celestial {
             color: #D4B996;
@@ -484,7 +500,9 @@
             color: #000000 !important;
         }
 
-        .trust-summary-celestial i { color: #D4B996; }
+        .trust-summary-celestial i {
+            color: #D4B996;
+        }
 
         /* Navigation Arrows - Floating */
         .nav-leaf-centered {
@@ -500,16 +518,21 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
             z-index: 10;
             transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-            border: 1px solid rgba(0,0,0,0.05);
+            border: 1px solid rgba(0, 0, 0, 0.05);
             -webkit-appearance: none !important;
             appearance: none !important;
         }
 
-        .nav-prev-leaf { left: -80px; }
-        .nav-next-leaf { right: -80px; }
+        .nav-prev-leaf {
+            left: -80px;
+        }
+
+        .nav-next-leaf {
+            right: -80px;
+        }
 
         .nav-leaf-centered:hover {
             background: #228B22 !important;
@@ -522,9 +545,17 @@
         }
 
         @media (max-width: 1200px) {
-            .nav-prev-leaf { left: 10px; }
-            .nav-next-leaf { right: 10px; }
-            .nav-leaf-centered { background: rgba(255,255,255,0.9); }
+            .nav-prev-leaf {
+                left: 10px;
+            }
+
+            .nav-next-leaf {
+                right: 10px;
+            }
+
+            .nav-leaf-centered {
+                background: rgba(255, 255, 255, 0.9);
+            }
         }
 
         @media (max-width: 768px) {
@@ -532,23 +563,28 @@
                 padding: 30px 20px 60px;
                 border-radius: 40px 40px 16px 40px;
             }
+
             .testi-card-celestial .desc {
                 font-size: 1.1rem !important;
                 line-height: 1.6 !important;
             }
+
             .testi-author-bubble {
                 min-width: 260px;
                 padding: 10px 20px 10px 10px;
                 bottom: -35px;
             }
+
             .testi-avatar-inner {
                 width: 60px;
                 height: 60px;
             }
+
             .nav-leaf-centered {
                 width: 44px;
                 height: 44px;
-                display: none !important; /* Hide arrows on touch devices to avoid clutter */
+                display: none !important;
+                /* Hide arrows on touch devices to avoid clutter */
             }
         }
 
@@ -556,40 +592,50 @@
             .testimonial-block {
                 padding: 40px 0 50px !important;
             }
+
             .testi-header h2 {
                 font-size: 1.8rem !important;
             }
+
             .testi-header p {
                 font-size: 1rem !important;
             }
+
             .testi-card-celestial {
                 padding: 25px 15px 55px;
                 border-radius: 30px 30px 12px 30px;
             }
+
             .testi-card-celestial .desc {
                 font-size: 0.95rem !important;
             }
+
             .testi-author-bubble {
                 min-width: 220px;
                 gap: 10px;
                 bottom: -30px;
             }
+
             .testi-avatar-inner {
                 width: 50px;
                 height: 50px;
             }
+
             .testi-author-info .name {
                 font-size: 0.9rem;
             }
+
             .verified-seal {
                 width: 24px;
                 height: 24px;
                 font-size: 0.7rem;
             }
+
             .trust-summary-celestial {
                 padding: 8px 15px;
                 font-size: 0.85rem;
             }
+
             .trust-summary-celestial span {
                 font-size: 0.9rem !important;
             }
@@ -608,6 +654,7 @@
 
         /* Mobile Responsive Overrides */
         @media (max-width: 768px) {
+
             /* ===== FOOTER SECTION ===== */
             /* Stack all footer columns vertically */
             .footer-main .content-footer {
@@ -680,11 +727,13 @@
             .founders-list {
                 gap: 0 !important;
             }
+
             .founder-row {
-                margin-bottom: 5rem !important; 
+                margin-bottom: 5rem !important;
                 padding-bottom: 3rem !important;
                 border-bottom: 1px dashed rgba(34, 139, 34, 0.1);
             }
+
             .founder-row:last-child {
                 margin-bottom: 0 !important;
                 border-bottom: none !important;
@@ -780,7 +829,7 @@
             padding: 120px 0 100px;
             overflow: hidden;
             border-radius: 0 0 60px 60px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.03);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.03);
             margin-bottom: 60px;
         }
 
@@ -793,28 +842,49 @@
             filter: blur(40px);
             opacity: 0.6;
         }
+
         .hero-premium-baby::before {
-            top: -10%; left: -5%;
-            width: 400px; height: 400px;
+            top: -10%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
             background: var(--baby-pink);
             border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
             animation: morphBlob 15s ease-in-out infinite alternate;
         }
+
         .hero-premium-baby::after {
-            bottom: -10%; right: 5%;
-            width: 500px; height: 500px;
+            bottom: -10%;
+            right: 5%;
+            width: 500px;
+            height: 500px;
             background: var(--sage-green);
             border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
             animation: morphBlob2 18s ease-in-out infinite alternate;
         }
 
         @keyframes morphBlob {
-            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: rotate(0deg); }
-            100% { border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%; transform: rotate(45deg); }
+            0% {
+                border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+                transform: rotate(0deg);
+            }
+
+            100% {
+                border-radius: 70% 30% 30% 70% / 70% 70% 30% 30%;
+                transform: rotate(45deg);
+            }
         }
+
         @keyframes morphBlob2 {
-            0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg); }
-            100% { border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%; transform: rotate(-30deg); }
+            0% {
+                border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+                transform: rotate(0deg);
+            }
+
+            100% {
+                border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
+                transform: rotate(-30deg);
+            }
         }
 
         /* Hero Container */
@@ -844,10 +914,13 @@
             text-transform: uppercase;
             letter-spacing: 2px;
             margin-bottom: 24px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         }
 
-        .hero-badge i { color: #E8A0BF; font-size: 1.1rem; }
+        .hero-badge i {
+            color: #E8A0BF;
+            font-size: 1.1rem;
+        }
 
         .hero-title {
             font-size: clamp(2.5rem, 4vw, 3.8rem);
@@ -884,7 +957,7 @@
             background: linear-gradient(135deg, var(--muted-peach) 0%, white 100%);
             border-radius: 40% 60% 70% 30% / 40% 50% 60% 50%;
             z-index: -1;
-            box-shadow: inset 0 0 50px rgba(255,255,255,0.8), 0 20px 50px rgba(0,0,0,0.06);
+            box-shadow: inset 0 0 50px rgba(255, 255, 255, 0.8), 0 20px 50px rgba(0, 0, 0, 0.06);
             animation: float 6s ease-in-out infinite;
         }
 
@@ -903,20 +976,57 @@
             color: #E8A0BF;
             animation: float 4s ease-in-out infinite;
         }
-        .deco-icon.star { top: 10%; right: 20%; font-size: 2rem; color: #FFE0B2; animation-delay: 1s;}
-        .deco-icon.heart { bottom: 20%; left: 0%; font-size: 2.5rem; animation-delay: 2s;}
-        .deco-icon.leaf { top: 20%; left: 15%; font-size: 3rem; color: #A5D6A7; animation-delay: 0.5s; transform: rotate(-20deg);}
+
+        .deco-icon.star {
+            top: 10%;
+            right: 20%;
+            font-size: 2rem;
+            color: #FFE0B2;
+            animation-delay: 1s;
+        }
+
+        .deco-icon.heart {
+            bottom: 20%;
+            left: 0%;
+            font-size: 2.5rem;
+            animation-delay: 2s;
+        }
+
+        .deco-icon.leaf {
+            top: 20%;
+            left: 15%;
+            font-size: 3rem;
+            color: #A5D6A7;
+            animation-delay: 0.5s;
+            transform: rotate(-20deg);
+        }
 
         @keyframes float {
-            0% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-15px) rotate(3deg); }
-            100% { transform: translateY(0px) rotate(0deg); }
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(3deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
         }
 
         @keyframes floatBaby {
-            0% { transform: translateY(0px) rotate(-1deg) scale(1); }
-            50% { transform: translateY(-12px) rotate(1deg) scale(1.02); }
-            100% { transform: translateY(0px) rotate(-1deg) scale(1); }
+            0% {
+                transform: translateY(0px) rotate(-1deg) scale(1);
+            }
+
+            50% {
+                transform: translateY(-12px) rotate(1deg) scale(1.02);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(-1deg) scale(1);
+            }
         }
 
         @media (max-width: 992px) {
@@ -925,6 +1035,7 @@
                 text-align: center;
                 gap: 40px;
             }
+
             .hero-text-content {
                 padding-right: 0;
                 display: flex;
@@ -932,12 +1043,16 @@
                 align-items: center;
                 order: 2;
             }
+
             .hero-graphic {
                 order: 1;
             }
+
             .hero-image-blob-bg {
-                width: 350px; height: 350px;
+                width: 350px;
+                height: 350px;
             }
+
             .hero-baby-canvas {
                 max-width: 350px;
             }
@@ -957,7 +1072,7 @@
                 aspect-ratio: 1/1 !important;
                 border-radius: 40px !important;
                 object-fit: cover !important;
-                box-shadow: 0 20px 40px rgba(0,0,0,0.1) !important;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
             }
 
             .founders-premium-section .founder-blob-bg {
@@ -999,20 +1114,27 @@
             }
 
             /* Custom Layout Fix for Side-by-Side on Desktop */
-            .founder-row-1, .founder-row-2 {
+            .founder-row-1,
+            .founder-row-2 {
                 display: flex !important;
-                flex-direction: column !important; /* Stack on mobile */
+                flex-direction: column !important;
+                /* Stack on mobile */
                 align-items: center !important;
             }
 
             @media (min-width: 769px) {
                 .founder-row-1 {
-                    flex-direction: row !important; /* Image Left, Content Right */
+                    flex-direction: row !important;
+                    /* Image Left, Content Right */
                 }
+
                 .founder-row-2 {
-                    flex-direction: row-reverse !important; /* Content Left, Image Right */
+                    flex-direction: row-reverse !important;
+                    /* Content Left, Image Right */
                 }
-                .founder-image-wrapper, .founder-content {
+
+                .founder-image-wrapper,
+                .founder-content {
                     width: 50% !important;
                 }
             }
@@ -1050,7 +1172,7 @@
             background: white;
             padding: 40px 30px;
             border-radius: 60px 20px 60px 20px;
-            box-shadow: 0 15px 40px rgba(0,0,0,0.03);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.03);
             border: 2px solid transparent;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             height: 100%;
@@ -1106,13 +1228,38 @@
             pointer-events: none;
         }
 
-        .floating-heart { font-size: 3rem; top: 10%; right: 10%; animation-delay: 1s; }
-        .floating-leaf { font-size: 4rem; bottom: 15%; left: 5%; animation-delay: 2s; transform: rotate(-15deg); }
-        .floating-sparkle { font-size: 2.5rem; top: 20%; left: 15%; animation-delay: 0.5s; }
+        .floating-heart {
+            font-size: 3rem;
+            top: 10%;
+            right: 10%;
+            animation-delay: 1s;
+        }
+
+        .floating-leaf {
+            font-size: 4rem;
+            bottom: 15%;
+            left: 5%;
+            animation-delay: 2s;
+            transform: rotate(-15deg);
+        }
+
+        .floating-sparkle {
+            font-size: 2.5rem;
+            top: 20%;
+            left: 15%;
+            animation-delay: 0.5s;
+        }
 
         @keyframes float {
-            0%, 100% { transform: translateY(0) rotate(0); }
-            50% { transform: translateY(-20px) rotate(5deg); }
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
         }
 
         .cute-headline {
@@ -1161,7 +1308,7 @@
             color: #666;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
             border: 2px solid transparent;
         }
 
@@ -1182,15 +1329,15 @@
             background: white;
             border-radius: 30px;
             margin-bottom: 0;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.02);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.02);
             overflow: hidden;
-            border: 1px solid rgba(0,0,0,0.03);
+            border: 1px solid rgba(0, 0, 0, 0.03);
             transition: all 0.3s ease;
             height: fit-content;
         }
 
         .faq-cloud-item:hover {
-            box-shadow: 0 12px 35px rgba(0,0,0,0.04);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
             transform: translateY(-2px);
         }
 
@@ -1269,28 +1416,45 @@
 </head>
 
 <body>
-    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[38px] relative z-[100] shadow-sm" style="background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
+    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[38px] relative z-[100] shadow-sm"
+        style="background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
         <div class="container mx-auto h-full px-4 md:px-0">
             <div class="top-nav-main flex justify-between items-center h-full">
                 <div class="left-content flex items-center gap-4 md:gap-6">
-                    <a href="tel:+919003123003" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                    <a href="tel:+919003123003"
+                        class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1"
+                        style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;"
+                        onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
                         <i class="ph ph-phone text-sm md:text-lg"></i>
                         <span class="max-sm:hidden">+919003123003</span>
                     </a>
                     <div class="w-px h-3.5 md:h-4 rounded-full" style="background: rgba(0,0,0,0.1);"></div>
-                    <a href="mailto:theindiantribe.jri@gmail.com" onclick="if(window.innerWidth < 1024) { window.open('https://mail.google.com/mail/?view=cm&fs=1&to=theindiantribe.jri@gmail.com', '_blank'); return false; }" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                    <a href="mailto:theindiantribe.jri@gmail.com"
+                        onclick="if(window.innerWidth < 1024) { window.open('https://mail.google.com/mail/?view=cm&fs=1&to=theindiantribe.jri@gmail.com', '_blank'); return false; }"
+                        class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1"
+                        style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;"
+                        onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
                         <i class="ph ph-envelope-simple text-sm md:text-lg"></i>
                         <span class="max-sm:hidden">theindiantribe.jri@gmail.com</span>
                     </a>
                 </div>
-                
+
                 <div class="right-content flex items-center gap-3 md:gap-5">
-                    <span class="font-bold uppercase max-md:hidden drop-shadow-sm" style="color: #6b7280; font-size: 11px; letter-spacing: 0.15em;">Follow Us:</span>
+                    <span class="font-bold uppercase max-md:hidden drop-shadow-sm"
+                        style="color: #6b7280; font-size: 11px; letter-spacing: 0.15em;">Follow Us:</span>
                     <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
-                        target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        target="_blank"
+                        class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent"
+                        style="color: #4b5563; border-color: rgba(0,0,0,0.1);"
+                        onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
                         <i class="icon-facebook text-sm"></i>
                     </a>
-                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank"
+                        class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent"
+                        style="color: #4b5563; border-color: rgba(0,0,0,0.1);"
+                        onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
                         <i class="icon-instagram text-sm"></i>
                     </a>
                 </div>
@@ -1431,10 +1595,10 @@
                     </div>
                     <div class="right flex gap-12 z-[1]">
                         <div class="list-action flex items-center gap-4">
-                            <div class="user-icon flex items-center justify-center cursor-pointer">
+                            <div class="user-icon relative flex items-center justify-center cursor-pointer">
                                 <i class="ph-bold ph-user text-2xl" style="color: #fff;"></i>
                                 <div
-                                    class="login-popup absolute top-[74px] w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
+                                    class="login-popup absolute top-[74px] right-0 w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
                                     <a href="login.html" class="button-main w-full text-center">Login</a>
                                     <div class="text-secondary text-center mt-3 pb-4">
                                         Don’t have an account?
@@ -1442,7 +1606,7 @@
                                     </div>
                                     <a href="my-account.html"
                                         class="button-main bg-white text-black border border-black w-full text-center">Dashboard</a>
-                                    
+
                                 </div>
                             </div>
                             <div class="wishlist-icon relative cursor-pointer">
@@ -1546,7 +1710,7 @@
                                     </div>
                                 </li>
                                 <li>
-                                    <a href="./b2b.html"
+                                    <a href="B2B.html"
                                         class="text-xl font-semibold flex items-center justify-between mt-5">B2B
                                         <span class="text-right">
                                             <i class="ph ph-caret-right text-xl"></i>
@@ -1601,11 +1765,11 @@
 
     <!-- WRAPPER FOR NEW ABOUT DESIGN -->
     <div class="about-page-wrapper mt-[56px] md:mt-[74px]">
-        
+
         <!-- HERO SECTION -->
         <section class="hero-premium-baby">
             <div class="container hero-container">
-                
+
                 <!-- Text Content -->
                 <div class="hero-text-content">
                     <div class="hero-badge reveal-on-scroll">
@@ -1615,7 +1779,9 @@
                         Natural Wellness.<br>Mother’s Touch.<br><span>Indian Wisdom.</span>
                     </h1>
                     <p class="hero-desc reveal-on-scroll" style="animation-delay: 0.2s">
-                        Founded by a mother-in-law and daughter-in-law duo who believe in safe, natural wellness for the whole family. Inspired by Indian traditions and powered by organic, FSSAI-certified ingredients, handmade in small batches with love, care, and generations of wisdom.
+                        Founded by a mother-in-law and daughter-in-law duo who believe in safe, natural wellness for the
+                        whole family. Inspired by Indian traditions and powered by organic, FSSAI-certified ingredients,
+                        handmade in small batches with love, care, and generations of wisdom.
                     </p>
                 </div>
 
@@ -1623,7 +1789,7 @@
                 <div class="hero-graphic reveal-on-scroll" style="animation-delay: 0.3s">
                     <div class="hero-image-blob-bg"></div>
                     <canvas id="heroBabyCanvas" class="hero-baby-canvas"></canvas>
-                    
+
                     <!-- Doodles -->
                     <i class="ph-fill ph-star deco-icon star"></i>
                     <i class="ph-fill ph-heart deco-icon heart"></i>
@@ -1631,217 +1797,254 @@
                 </div>
             </div>
         </section>
-    <section class="founders-premium-section py-20 bg-[#FCFAF7]">
-        <div class="container mx-auto px-4">
-            <div class="text-center mb-16 reveal-on-scroll">
-                <div class="maternal-badge justify-center mb-4" style="color: #228B22 !important;">
-                    <i class="ph-fill ph-heart"></i> Our Visionaries
+        <section class="founders-premium-section py-20 bg-[#FCFAF7]">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 reveal-on-scroll">
+                    <div class="maternal-badge justify-center mb-4" style="color: #228B22 !important;">
+                        <i class="ph-fill ph-heart"></i> Our Visionaries
+                    </div>
+                    <h2 class="serif-heading text-4xl md:text-5xl">Meet Our Founders</h2>
+                    <p class="text-gray-600 mt-4 max-w-2xl mx-auto">The wisdom of generations meets the innovation of
+                        today.</p>
                 </div>
-                <h2 class="serif-heading text-4xl md:text-5xl">Meet Our Founders</h2>
-                <p class="text-gray-600 mt-4 max-w-2xl mx-auto">The wisdom of generations meets the innovation of today.</p>
-            </div>
 
-            <div class="founders-list space-y-24 max-w-5xl mx-auto">
-                
-                <!-- Founder 1: Jarina Salim (Left Image, Right Content) -->
-                <div class="founder-row founder-row-1 gap-12 md:gap-16 reveal-on-scroll">
-                    <div class="founder-image-wrapper md:w-1/2 relative flex justify-center">
-                        <div class="relative">
-                            <div class="founder-blob-bg"></div>
-                            <img src="assets/images/about/founder1.webp" alt="Jarina Salim" class="founder-img relative z-10" />
-                            <div class="founder-accent-circle top-0 right-0"></div>
+                <div class="founders-list space-y-24 max-w-5xl mx-auto">
+
+                    <!-- Founder 1: Jarina Salim (Left Image, Right Content) -->
+                    <div class="founder-row founder-row-1 gap-12 md:gap-16 reveal-on-scroll">
+                        <div class="founder-image-wrapper md:w-1/2 relative flex justify-center">
+                            <div class="relative">
+                                <div class="founder-blob-bg"></div>
+                                <img src="assets/images/about/founder1.webp" alt="Jarina Salim"
+                                    class="founder-img relative z-10" />
+                                <div class="founder-accent-circle top-0 right-0"></div>
+                            </div>
+                        </div>
+                        <div class="founder-content md:w-1/2">
+                            <div class="role-badge mb-4">Founder</div>
+                            <h3 class="serif-heading text-2xl mb-4">Jarina Salim</h3>
+                            <p class="text-gray-700 leading-relaxed text-base mb-4">
+                                Jarina Salim is the heart behind The Indian Tribe. A B.Sc. Zoology graduate with a PGDCA
+                                from ADM College, she has a deep understanding of nature, science, and traditional
+                                wellness.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed text-base">
+                                As a mother, she strongly believes that what we use on our skin and body should be pure,
+                                safe, and honest. Her vision is to create natural products that care for newborns,
+                                families, and every stage of life — inspired by age-old traditions and crafted with
+                                love.
+                            </p>
                         </div>
                     </div>
-                    <div class="founder-content md:w-1/2">
-                        <div class="role-badge mb-4">Founder</div>
-                        <h3 class="serif-heading text-2xl mb-4">Jarina Salim</h3>
-                        <p class="text-gray-700 leading-relaxed text-base mb-4">
-                            Jarina Salim is the heart behind The Indian Tribe. A B.Sc. Zoology graduate with a PGDCA from ADM College, she has a deep understanding of nature, science, and traditional wellness.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed text-base">
-                            As a mother, she strongly believes that what we use on our skin and body should be pure, safe, and honest. Her vision is to create natural products that care for newborns, families, and every stage of life — inspired by age-old traditions and crafted with love.
-                        </p>
-                    </div>
-                </div>
 
-                <!-- Founder 2: Fathimuthu Zohara (Left Content, Right Image) -->
-                <div class="founder-row founder-row-2 gap-12 md:gap-16 reveal-on-scroll">
-                   
-                    <div class="founder-image-wrapper md:w-1/2 relative flex justify-center">
-                        <div class="relative">
-                            <div class="founder-blob-bg secondary"></div>
-                            <img src="assets/images/about/founder2.webp" alt="Fathimuthu Zohara" class="founder-img relative z-10" />
-                            <div class="founder-accent-circle bottom-0 left-0"></div>
+                    <!-- Founder 2: Fathimuthu Zohara (Left Content, Right Image) -->
+                    <div class="founder-row founder-row-2 gap-12 md:gap-16 reveal-on-scroll">
+
+                        <div class="founder-image-wrapper md:w-1/2 relative flex justify-center">
+                            <div class="relative">
+                                <div class="founder-blob-bg secondary"></div>
+                                <img src="assets/images/about/founder2.webp" alt="Fathimuthu Zohara"
+                                    class="founder-img relative z-10" />
+                                <div class="founder-accent-circle bottom-0 left-0"></div>
+                            </div>
+                        </div>
+                        <div class="founder-content md:w-1/2">
+                            <div class="role-badge mb-4">Co-Founder</div>
+                            <h3 class="serif-heading text-2xl mb-4">Fathimuthu Zohara</h3>
+                            <p class="text-gray-700 leading-relaxed text-base mb-4">
+                                Fathimuthu Zohara is the creative force behind The Indian Tribe. A Journalism graduate
+                                and certified digital marketer from Madurai, she brings storytelling, strategy, and
+                                customer focus to the brand.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed text-base">
+                                Zohara manages marketing and customer experience, ensuring every message stays genuine
+                                and every product reaches customers with trust and warmth. Her goal is to build
+                                meaningful connections between the brand and families who value natural living.
+                            </p>
                         </div>
                     </div>
-                     <div class="founder-content md:w-1/2">
-                        <div class="role-badge mb-4">Co-Founder</div>
-                        <h3 class="serif-heading text-2xl mb-4">Fathimuthu Zohara</h3>
-                        <p class="text-gray-700 leading-relaxed text-base mb-4">
-                            Fathimuthu Zohara is the creative force behind The Indian Tribe. A Journalism graduate and certified digital marketer from Madurai, she brings storytelling, strategy, and customer focus to the brand.
-                        </p>
-                        <p class="text-gray-700 leading-relaxed text-base">
-                            Zohara manages marketing and customer experience, ensuring every message stays genuine and every product reaches customers with trust and warmth. Her goal is to build meaningful connections between the brand and families who value natural living.
-                        </p>
+
+                </div>
+            </div>
+        </section>
+        <div class="testimonial-block">
+            <!-- Soft Celestial Decorations -->
+            <div class="testi-cloud cloud-1"></div>
+            <div class="testi-cloud cloud-2"></div>
+
+            <div class="container relative z-10">
+                <div class="testi-header reveal-on-scroll">
+                    <div class="maternal-badge justify-center" style="color: #228B22 !important;">
+                        <i class="ph-fill ph-heart" style="color: #228B22 !important;"></i> Families of the Tribe
+                    </div>
+                    <h2 class="heading2 mb-4"
+                        style="font-family: 'Manjari', sans-serif !important; color: #000000 !important; font-weight: 800 !important; background: none !important; -webkit-text-fill-color: #000000 !important;">
+                        Voices Of The Tribe</h2>
+                    <p class="text-xl max-w-2xl mx-auto" style="color: #000000; opacity: 0.85;">Beautiful stories from
+                        parents who've embraced the pure, organic essence of care.</p>
+
+                    <div class="trust-summary-celestial">
+                        <div class="flex gap-1">
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                            <i class="ph-fill ph-star"></i>
+                        </div>
+                        <span class="font-bold text-lg" style="color: #000000;">4.9/5 Parents' Choice</span>
                     </div>
                 </div>
 
-            </div>
-        </div>
-    </section>
-    <div class="testimonial-block">
-        <!-- Soft Celestial Decorations -->
-        <div class="testi-cloud cloud-1"></div>
-        <div class="testi-cloud cloud-2"></div>
-        
-        <div class="container relative z-10">
-            <div class="testi-header reveal-on-scroll">
-                <div class="maternal-badge justify-center" style="color: #228B22 !important;">
-                    <i class="ph-fill ph-heart" style="color: #228B22 !important;"></i> Families of the Tribe
-                </div>
-                <h2 class="heading2 mb-4" style="font-family: 'Manjari', sans-serif !important; color: #000000 !important; font-weight: 800 !important; background: none !important; -webkit-text-fill-color: #000000 !important;">Voices Of The Tribe</h2>
-                <p class="text-xl max-w-2xl mx-auto" style="color: #000000; opacity: 0.85;">Beautiful stories from parents who've embraced the pure, organic essence of care.</p>
-                
-                <div class="trust-summary-celestial">
-                    <div class="flex gap-1">
-                        <i class="ph-fill ph-star"></i>
-                        <i class="ph-fill ph-star"></i>
-                        <i class="ph-fill ph-star"></i>
-                        <i class="ph-fill ph-star"></i>
-                        <i class="ph-fill ph-star"></i>
+                <div class="testi-celestial-container reveal-on-scroll" style="transition-delay: 0.2s;">
+                    <!-- Fixed Cinematic Navigation -->
+                    <div class="nav-leaf-centered nav-prev-leaf swiper-button-prev">
+                        <i class="ph-bold ph-arrow-left text-2xl"></i>
                     </div>
-                    <span class="font-bold text-lg" style="color: #000000;">4.9/5 Parents' Choice</span>
-                </div>
-            </div>
+                    <div class="nav-leaf-centered nav-next-leaf swiper-button-next">
+                        <i class="ph-bold ph-arrow-right text-2xl"></i>
+                    </div>
 
-            <div class="testi-celestial-container reveal-on-scroll" style="transition-delay: 0.2s;">
-                <!-- Fixed Cinematic Navigation -->
-                <div class="nav-leaf-centered nav-prev-leaf swiper-button-prev">
-                    <i class="ph-bold ph-arrow-left text-2xl"></i>
-                </div>
-                <div class="nav-leaf-centered nav-next-leaf swiper-button-next">
-                    <i class="ph-bold ph-arrow-right text-2xl"></i>
-                </div>
-
-                <div class="swiper swiper-testimonial-happy">
-                    <div class="swiper-wrapper">
-                        <!-- Testimonial 1 -->
-                        <div class="swiper-slide py-10">
-                            <div class="testi-card-celestial">
-                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
-                                <div class="testi-stars-celestial">
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                </div>
-                                <p class="desc">I always look for natural products for my family. These products felt safe from the first use, especially for my baby. I’m really happy with the quality.</p>
-                                
-                                <!-- Bubble Author UI -->
-                                <div class="testi-author-bubble">
-                                    <div class="testi-avatar-inner">
-                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                    <div class="swiper swiper-testimonial-happy">
+                        <div class="swiper-wrapper">
+                            <!-- Testimonial 1 -->
+                            <div class="swiper-slide py-10">
+                                <div class="testi-card-celestial">
+                                    <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                    <div class="testi-stars-celestial">
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
                                     </div>
-                                    <div class="testi-author-info">
-                                        <div class="name">Meenakshi R. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    <p class="desc">I always look for natural products for my family. These products
+                                        felt safe from the first use, especially for my baby. I’m really happy with the
+                                        quality.</p>
+
+                                    <!-- Bubble Author UI -->
+                                    <div class="testi-author-bubble">
+                                        <div class="testi-avatar-inner">
+                                            <i class="ph-fill ph-user-circle"
+                                                style="font-size: 2.5rem; color: #228B22;"></i>
+                                        </div>
+                                        <div class="testi-author-info">
+                                            <div class="name">Meenakshi R. <div class="verified-seal"><i
+                                                        class="ph-fill ph-check"></i></div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <!-- Testimonial 2 -->
-                        <div class="swiper-slide py-10">
-                            <div class="testi-card-celestial">
-                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
-                                <div class="testi-stars-celestial">
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                </div>
-                                <p class="desc">"After my baby was born, I was very careful about what I used. These products reminded me of the care my paati followed at home."</p>
-                                
-                                <!-- Bubble Author UI -->
-                                <div class="testi-author-bubble">
-                                    <div class="testi-avatar-inner">
-                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                            <!-- Testimonial 2 -->
+                            <div class="swiper-slide py-10">
+                                <div class="testi-card-celestial">
+                                    <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                    <div class="testi-stars-celestial">
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
                                     </div>
-                                    <div class="testi-author-info">
-                                        <div class="name">Revathy S. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                           <!-- Testimonial 3-->
-                        <div class="swiper-slide py-10">
-                            <div class="testi-card-celestial">
-                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
-                                <div class="testi-stars-celestial">
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                </div>
-                                <p class="desc">"My skin is very sensitive, so I usually avoid trying new brands. But this one worked well and didn’t cause any irritation."</p>
-                                
-                                <!-- Bubble Author UI -->
-                                <div class="testi-author-bubble">
-                                    <div class="testi-avatar-inner">
-                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
-                                    </div>
-                                    <div class="testi-author-info">
-                                        <div class="name">Karthik M. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    <p class="desc">"After my baby was born, I was very careful about what I used. These
+                                        products reminded me of the care my paati followed at home."</p>
+
+                                    <!-- Bubble Author UI -->
+                                    <div class="testi-author-bubble">
+                                        <div class="testi-avatar-inner">
+                                            <i class="ph-fill ph-user-circle"
+                                                style="font-size: 2.5rem; color: #228B22;"></i>
+                                        </div>
+                                        <div class="testi-author-info">
+                                            <div class="name">Revathy S. <div class="verified-seal"><i
+                                                        class="ph-fill ph-check"></i></div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                            <!-- Testimonial 3-->
+                            <div class="swiper-slide py-10">
+                                <div class="testi-card-celestial">
+                                    <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                    <div class="testi-stars-celestial">
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                    </div>
+                                    <p class="desc">"My skin is very sensitive, so I usually avoid trying new brands.
+                                        But this one worked well and didn’t cause any irritation."</p>
+
+                                    <!-- Bubble Author UI -->
+                                    <div class="testi-author-bubble">
+                                        <div class="testi-avatar-inner">
+                                            <i class="ph-fill ph-user-circle"
+                                                style="font-size: 2.5rem; color: #228B22;"></i>
+                                        </div>
+                                        <div class="testi-author-info">
+                                            <div class="name">Karthik M. <div class="verified-seal"><i
+                                                        class="ph-fill ph-check"></i></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                             <!-- Testimonial 4-->
-                        <div class="swiper-slide py-10">
-                            <div class="testi-card-celestial">
-                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
-                                <div class="testi-stars-celestial">
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                </div>
-                                <p class="desc">"I like that the brand follows traditional wellness methods. It feels honest and close to our Tamil way of life."</p>
-                                
-                                <!-- Bubble Author UI -->
-                                <div class="testi-author-bubble">
-                                    <div class="testi-avatar-inner">
-                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                            <div class="swiper-slide py-10">
+                                <div class="testi-card-celestial">
+                                    <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                    <div class="testi-stars-celestial">
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
                                     </div>
-                                    <div class="testi-author-info">
-                                        <div class="name">Lakshmi V. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    <p class="desc">"I like that the brand follows traditional wellness methods. It
+                                        feels honest and close to our Tamil way of life."</p>
+
+                                    <!-- Bubble Author UI -->
+                                    <div class="testi-author-bubble">
+                                        <div class="testi-avatar-inner">
+                                            <i class="ph-fill ph-user-circle"
+                                                style="font-size: 2.5rem; color: #228B22;"></i>
+                                        </div>
+                                        <div class="testi-author-info">
+                                            <div class="name">Lakshmi V. <div class="verified-seal"><i
+                                                        class="ph-fill ph-check"></i></div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
                             <!-- Testimonial 5-->
-                        <div class="swiper-slide py-10">
-                            <div class="testi-card-celestial">
-                                <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
-                                <div class="testi-stars-celestial">
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                    <i class="ph-fill ph-star"></i>
-                                </div>
-                                <p class="desc">"My baby often gets rashes with new products. I was nervous at first, but these worked really well and suited her skin."</p>
-                                
-                                <!-- Bubble Author UI -->
-                                <div class="testi-author-bubble">
-                                    <div class="testi-avatar-inner">
-                                        <i class="ph-fill ph-user-circle" style="font-size: 2.5rem; color: #228B22;"></i>
+                            <div class="swiper-slide py-10">
+                                <div class="testi-card-celestial">
+                                    <i class="ph-fill ph-quotes testi-quote-icon-celestial"></i>
+                                    <div class="testi-stars-celestial">
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
+                                        <i class="ph-fill ph-star"></i>
                                     </div>
-                                    <div class="testi-author-info">
-                                        <div class="name">Sangeetha P. <div class="verified-seal"><i class="ph-fill ph-check"></i></div></div>
+                                    <p class="desc">"My baby often gets rashes with new products. I was nervous at
+                                        first, but these worked really well and suited her skin."</p>
+
+                                    <!-- Bubble Author UI -->
+                                    <div class="testi-author-bubble">
+                                        <div class="testi-avatar-inner">
+                                            <i class="ph-fill ph-user-circle"
+                                                style="font-size: 2.5rem; color: #228B22;"></i>
+                                        </div>
+                                        <div class="testi-author-info">
+                                            <div class="name">Sangeetha P. <div class="verified-seal"><i
+                                                        class="ph-fill ph-check"></i></div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
@@ -1850,10 +2053,9 @@
                 </div>
             </div>
         </div>
-    </div>
 
-           
-        </div>
+
+    </div>
     </div>
 
     <script>
@@ -1883,17 +2085,19 @@
         });
     </script>
     <!-- WHY CHOOSE US SECTION — REDESIGNED V3 Cute & Bubbly -->
-    <section class="why-choose-us-cute relative overflow-hidden" style="background: #FFFDF9; padding-top: 100px; padding-bottom: 150px;">
+    <section class="why-choose-us-cute relative overflow-hidden"
+        style="background: #FFFDF9; padding-top: 100px; padding-bottom: 150px;">
         <!-- Playful Doodles -->
         <i class="ph-fill ph-heart bouncy-doodle floating-heart"></i>
         <i class="ph-fill ph-leaf bouncy-doodle floating-leaf"></i>
         <i class="ph-fill ph-sparkle bouncy-doodle floating-sparkle"></i>
-        
+
         <div class="container cute-container relative z-10 px-6 mb-16">
             <div class="reveal-on-scroll">
-                
+
                 <h2 class="cute-headline">Why Choose <span style="color: #228B22;">Us?</span></h2>
-                <p class="cute-tagline">We believe every baby deserves the purest care, inspired by ancient Indian wisdom and a mother's gentle touch.</p>
+                <p class="cute-tagline">We believe every baby deserves the purest care, inspired by ancient Indian
+                    wisdom and a mother's gentle touch.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
@@ -1942,7 +2146,7 @@
                 </div>
             </div>
 
-         
+
         </div>
     </section>
 
@@ -1950,12 +2154,14 @@
     <section class="faqs-block relative overflow-hidden" style="background: #FFFDF9; padding-bottom: 120px;">
         <!-- Playful Doodles -->
         <i class="ph-fill ph-star bouncy-doodle" style="top: 5%; right: 15%; font-size: 2rem;"></i>
-        <i class="ph-fill ph-moon bouncy-doodle" style="bottom: 10%; left: 8%; font-size: 3rem; animation-delay: 2s;"></i>
-        
+        <i class="ph-fill ph-moon bouncy-doodle"
+            style="bottom: 10%; left: 8%; font-size: 3rem; animation-delay: 2s;"></i>
+
         <div class="container relative z-10 px-6 max-w-[1100px]">
             <div class="text-center mb-16 reveal-on-scroll">
                 <h2 class="cute-headline">Purely Answered</h2>
-                <p class="cute-tagline">We know parenthood comes with many questions. We're here to help guide you with honest wisdom.</p>
+                <p class="cute-tagline">We know parenthood comes with many questions. We're here to help guide you with
+                    honest wisdom.</p>
             </div>
 
             <!-- Bubble Tabs -->
@@ -1968,7 +2174,9 @@
 
             <!-- Dynamic Category Heading -->
             <div class="text-center mb-10 reveal-on-scroll" style="animation-delay: 0.15s">
-                <h3 id="current-faq-category" style="font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--cute-green); font-weight: 700;">Baby Safety</h3>
+                <h3 id="current-faq-category"
+                    style="font-family: 'Playfair Display', serif; font-size: 1.75rem; color: var(--cute-green); font-weight: 700;">
+                    Baby Safety</h3>
             </div>
 
             <div class="faq-lists reveal-on-scroll" style="animation-delay: 0.2s">
@@ -1978,12 +2186,13 @@
                         <button class="faq-question-btn">
                             <span class="faq-question-text">Are your products gentle enough for newborn skin?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
- Yes. Our products are made with mild, natural ingredients that are safe and gentle for newborn skin.
+                                Yes. Our products are made with mild, natural ingredients that are safe and gentle for
+                                newborn skin.
                             </div>
                         </div>
                     </div>
@@ -1991,24 +2200,26 @@
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text">At what age can babies start using your products?
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
- Most of our products can be used from birth. Please check the product label for specific age guidance.                            </div>
+                                Most of our products can be used from birth. Please check the product label for specific
+                                age guidance. </div>
                         </div>
                     </div>
 
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text"> Have your products been tested for baby safety?
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
- Yes. Our formulations are carefully developed and tested to ensure they are safe for babies.                            </div>
+                                Yes. Our formulations are carefully developed and tested to ensure they are safe for
+                                babies. </div>
                         </div>
                     </div>
 
@@ -2019,111 +2230,116 @@
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-Yes. Our products are designed for daily use and help keep baby skin soft and healthy.
+                                Yes. Our products are designed for daily use and help keep baby skin soft and healthy.
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Ingredients Tab -->
-                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="payment" style="display:none;">
-                               <div class="faq-cloud-item">
+                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="payment"
+                    style="display:none;">
+                    <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text">What kind of ingredients are used in your products?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-We use natural, plant-based ingredients that are safe for skin and hair.
+                                We use natural, plant-based ingredients that are safe for skin and hair.
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text">Are your products free from harsh or toxic substances?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-Yes. Our products are free from harmful chemicals and harsh toxins.                     
-   </div>
-                    </div>
+                                Yes. Our products are free from harmful chemicals and harsh toxins.
+                            </div>
+                        </div>
                     </div>
 
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text"> Do you avoid parabens, sulphates, and synthetic additives?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-  Yes. We do not use parabens, sulphates, silicones, or other harsh additives.                           </div>
+                                Yes. We do not use parabens, sulphates, silicones, or other harsh additives. </div>
                         </div>
                     </div>
 
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text"> Are artificial colours or fragrances used?
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
- No. We avoid artificial colours and use only mild, skin-safe fragrances where required.
+                                No. We avoid artificial colours and use only mild, skin-safe fragrances where required.
                             </div>
                         </div>
                     </div>
-                    </div>
+                </div>
 
-         <!-- Quality Tab -->
-                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="delivery" style="display:none;">
-                               <div class="faq-cloud-item">
+                <!-- Quality Tab -->
+                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="delivery"
+                    style="display:none;">
+                    <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text">Where are your products made?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-All our products are made in India, following strict quality and hygiene standards.
+                                All our products are made in India, following strict quality and hygiene standards.
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
-                            <span class="faq-question-text">Do you follow hygiene and safety standards during production?
+                            <span class="faq-question-text">Do you follow hygiene and safety standards during
+                                production?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-Yes. Every product is made in a clean, controlled environment to ensure safety and quality.                    
-   </div>
-                    </div>
+                                Yes. Every product is made in a clean, controlled environment to ensure safety and
+                                quality.
+                            </div>
+                        </div>
                     </div>
 
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text">Are your products handcrafted or factory-produced?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
- Our products are carefully crafted using a blend of traditional methods and modern processes.
+                                Our products are carefully crafted using a blend of traditional methods and modern
+                                processes.
 
-                           </div>
+                            </div>
                         </div>
                     </div>
 
@@ -2131,62 +2347,63 @@ Yes. Every product is made in a clean, controlled environment to ensure safety a
                         <button class="faq-question-btn">
                             <span class="faq-question-text"> Are your products cruelty-free?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-  Yes. We do not test our products on animals.
+                                Yes. We do not test our products on animals.
                             </div>
                         </div>
                     </div>
-                    </div>
+                </div>
 
-                       <!-- Orders Tab -->
-                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="exchanges" style="display:none;">
-                               <div class="faq-cloud-item">
+                <!-- Orders Tab -->
+                <div class="tab-question grid grid-cols-1 md:grid-cols-2 gap-4" data-item="exchanges"
+                    style="display:none;">
+                    <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text">How do I place an order on your website?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-Simply select your product, add it to the cart, and complete the checkout process.
+                                Simply select your product, add it to the cart, and complete the checkout process.
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text">What are your shipping locations and delivery timelines?
 
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
- We ship across India. Orders are usually delivered within 3–7 working days.
-                    
-   </div>
-                    </div>
+                                We ship across India. Orders are usually delivered within 3–7 working days.
+
+                            </div>
+                        </div>
                     </div>
 
                     <div class="faq-cloud-item">
                         <button class="faq-question-btn">
                             <span class="faq-question-text"> Can I track my order after purchase?
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
- Yes. You will receive tracking details once your order is shipped.
+                                Yes. You will receive tracking details once your order is shipped.
 
 
-                           </div>
+                            </div>
                         </div>
                     </div>
 
@@ -2195,16 +2412,17 @@ Simply select your product, add it to the cart, and complete the checkout proces
                             <span class="faq-question-text"> What is your refund or replacement policy?
 
 
-</span>
+                            </span>
                             <div class="faq-icon-box"><i class="ph-fill ph-caret-down"></i></div>
                         </button>
                         <div class="faq-answer-wrapper">
                             <div class="faq-answer-content">
-  If you receive a damaged or wrong product, please contact us within the specified time for assistance.
+                                If you receive a damaged or wrong product, please contact us within the specified time
+                                for assistance.
                             </div>
                         </div>
                     </div>
-                    </div>
+                </div>
     </section>
 
     <div id="footer" class="footer">
@@ -2229,7 +2447,9 @@ Simply select your product, add it to the cart, and complete the checkout proces
                         <a href="index.html" class="footer-logo">
                             <img src="assets/images/header/IndianTribeLogo.jpg" alt="Indian Tribe Logo" />
                         </a>
-                        <p class="footer-tagline">The Indian Tribe is a heartfelt brand founded by a mother-in-law and daughter-in-law duo who believe in safe, natural wellness for the whole family — from newborns to adults.</p>
+                        <p class="footer-tagline">The Indian Tribe is a heartfelt brand founded by a mother-in-law and
+                            daughter-in-law duo who believe in safe, natural wellness for the whole family — from
+                            newborns to adults.</p>
                     </div>
 
                     <!-- Information Column -->
@@ -2243,9 +2463,12 @@ Simply select your product, add it to the cart, and complete the checkout proces
                     <!-- Quick Shop Column -->
                     <div>
                         <div class="footer-col-title">Quick Shop</div>
-                        <a href="shop.html?category=Porridge Mix" class="footer-link"><i class="ph ph-caret-right"></i> Porridge Mix</a>
-                        <a href="shop.html?category=Hair & Skin" class="footer-link"><i class="ph ph-caret-right"></i> Hair & Skin Care</a>
-                        <a href="shop.html?category=Health Care" class="footer-link"><i class="ph ph-caret-right"></i> Health Care</a>
+                        <a href="shop.html?category=Porridge Mix" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Porridge Mix</a>
+                        <a href="shop.html?category=Hair & Skin" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Hair & Skin Care</a>
+                        <a href="shop.html?category=Health Care" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Health Care</a>
                     </div>
 
                     <!-- Customer Services Column -->
@@ -2253,7 +2476,8 @@ Simply select your product, add it to the cart, and complete the checkout proces
                         <div class="footer-col-title">Support</div>
                         <a href="privacy.html" class="footer-link"><i class="ph ph-caret-right"></i> Privacy Policy</a>
                         <a href="refund.html" class="footer-link"><i class="ph ph-caret-right"></i> Return & Refund</a>
-                        <a href="terms.html" class="footer-link"><i class="ph ph-caret-right"></i> Terms & Conditions</a>
+                        <a href="terms.html" class="footer-link"><i class="ph ph-caret-right"></i> Terms &
+                            Conditions</a>
                     </div>
 
                     <!-- Contact Column -->
@@ -2286,7 +2510,8 @@ Simply select your product, add it to the cart, and complete the checkout proces
                             </div>
                             <div>
                                 <div class="footer-contact-label">Address</div>
-                                <div class="footer-contact-value">Bismi Complex, Tenkarai, Periyakulam, Theni District, Tamil nadu, India-625601.</div>
+                                <div class="footer-contact-value">Bismi Complex, Tenkarai, Periyakulam, Theni District,
+                                    Tamil nadu, India-625601.</div>
                             </div>
                         </div>
                     </div>
@@ -2301,10 +2526,12 @@ Simply select your product, add it to the cart, and complete the checkout proces
                     </div>
                     <div class="footer-social">
                         <span class="footer-social-label">Follow</span>
-                        <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr" target="_blank" aria-label="Facebook" class="flex-shrink-0">
+                        <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
+                            target="_blank" aria-label="Facebook" class="flex-shrink-0">
                             <i class="icon-facebook"></i>
                         </a>
-                        <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" aria-label="Instagram" class="flex-shrink-0">
+                        <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#"
+                            target="_blank" aria-label="Instagram" class="flex-shrink-0">
                             <i class="icon-instagram"></i>
                         </a>
                     </div>
@@ -2769,18 +2996,23 @@ Simply select your product, add it to the cart, and complete the checkout proces
                     <span id="mini-cart-subtotal" class="font-bold text-black" style="font-size: 18px;">₹0.00</span>
                 </div>
 
-                <a href="cart.html" class="w-full text-center uppercase text-white font-bold block transition-transform duration-300 hover:-translate-y-1" style="background-color: #228B22; letter-spacing: 0.5px; border-radius: 8px; padding: 14px 0;">
+                <a href="cart.html"
+                    class="w-full text-center uppercase text-white font-bold block transition-transform duration-300 hover:-translate-y-1"
+                    style="background-color: #228B22; letter-spacing: 0.5px; border-radius: 8px; padding: 14px 0;">
                     VIEW CART
                 </a>
 
-                <div class="continue mt-4 text-center cursor-pointer w-full" onclick="document.querySelector('.modal-cart-block').classList.remove('open')">
-                    <span class="uppercase font-bold text-black border-none hover:text-[#228B22] transition-colors duration-300 pointer-events-auto" style="font-size: 13px; letter-spacing: 0.5px;">OR CONTINUE SHOPPING</span>
+                <div class="continue mt-4 text-center cursor-pointer w-full"
+                    onclick="document.querySelector('.modal-cart-block').classList.remove('open')">
+                    <span
+                        class="uppercase font-bold text-black border-none hover:text-[#228B22] transition-colors duration-300 pointer-events-auto"
+                        style="font-size: 13px; letter-spacing: 0.5px;">OR CONTINUE SHOPPING</span>
                 </div>
             </div>
 
         </div>
     </div>
-        <script src="js/state-manager.js"></script>
+    <script src="js/state-manager.js"></script>
     <script src="js/ui-sync.js"></script>
     <script src="js/add-to-cart-shared.js"></script>
     <script src="js/wishlist-qv.js"></script>
@@ -2791,6 +3023,7 @@ Simply select your product, add it to the cart, and complete the checkout proces
     <script src="./assets/js/scrollreveal.js"></script>
     <script src="./assets/js/testimonials.js"></script>
     <script src="js/mega-menu.js"></script>
+    <script src="./js/auth-ui.js"></script>
     <script src="./assets/js/main.js"></script>
     <script src="./js/productlist.js"></script>
 
@@ -2882,31 +3115,31 @@ Simply select your product, add it to the cart, and complete the checkout proces
                 const ctx = heroCanvas.getContext('2d');
                 const img = new Image();
                 img.src = 'assets/images/home/realistic_baby.png';
-                
+
                 img.onload = () => {
                     heroCanvas.width = img.naturalWidth;
                     heroCanvas.height = img.naturalHeight;
                     ctx.drawImage(img, 0, 0);
-                    
+
                     try {
                         const imageData = ctx.getImageData(0, 0, heroCanvas.width, heroCanvas.height);
                         const data = imageData.data;
                         const threshold = 240;
                         const softEdge = 215;
-                        
+
                         let pixelsChanged = false;
                         for (let i = 0; i < data.length; i += 4) {
-                            const brightness = Math.min(data[i], data[i+1], data[i+2]);
+                            const brightness = Math.min(data[i], data[i + 1], data[i + 2]);
                             if (brightness >= threshold) {
-                                data[i+3] = 0; // Transparent
+                                data[i + 3] = 0; // Transparent
                                 pixelsChanged = true;
                             } else if (brightness >= softEdge) {
                                 const alpha = Math.round((threshold - brightness) / (threshold - softEdge) * 255);
-                                data[i+3] = Math.min(data[i+3], alpha);
+                                data[i + 3] = Math.min(data[i + 3], alpha);
                                 pixelsChanged = true;
                             }
                         }
-                        
+
                         if (pixelsChanged) {
                             ctx.putImageData(imageData, 0, 0);
                             heroCanvas.style.filter = 'drop-shadow(0 20px 30px rgba(27, 48, 34, 0.12))';
@@ -2922,7 +3155,7 @@ Simply select your product, add it to the cart, and complete the checkout proces
                     }
                 };
 
-                img.onerror = function() {
+                img.onerror = function () {
                     console.warn("Realistic baby image failed to load, trying fallback.");
                     img.src = 'assets/images/home/animated_baby3.jpg';
                     // Disconnect error handler for fallback to prevent loop
@@ -2949,4 +3182,5 @@ Simply select your product, add it to the cart, and complete the checkout proces
         });
     </script>
 </body>
+
 </html>

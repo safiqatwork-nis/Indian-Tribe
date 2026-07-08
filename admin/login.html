@@ -14,8 +14,18 @@
   <script>
     // Check if admin is already logged in
     document.addEventListener('DOMContentLoaded', function() {
-      if (window.sessionManager) {
-        window.sessionManager.init();
+  if (window.sessionManager) {
+    window.sessionManager.init();
+    // Prevent infinite redirect loops: only redirect if not already on login page
+    if (window.location.pathname.endsWith('login.html')) {
+      if (window.sessionManager.isSessionValid()) {
+        const currUser = window.sessionManager.getCurrentUser();
+        if (currUser && currUser.role === 'admin') {
+          console.log('✅ Already logged in as admin, staying on login page.');
+          return; // stay on login page, do not redirect
+        }
+      }
+    }
         
         // If already logged in, redirect to dashboard
         if (window.sessionManager.isSessionValid()) {

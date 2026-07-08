@@ -263,6 +263,12 @@ function handleNavigation(link) {
       console.log("📝 Loading blogs...");
       loadBlogs();
       break;
+    case "b2b-enquiries":
+      console.log("🏢 Loading B2B enquiries...");
+      if (typeof loadB2BEnquiries === "function") {
+        loadB2BEnquiries();
+      }
+      break;
     default:
       console.log("❓ Unknown section:", targetId);
   }
@@ -1415,6 +1421,10 @@ async function updateOrderDetails() {
 
     if (data.success) {
       showToast("✅ Order updated successfully!", "success");
+      // If the new status is Delivered, decrement stock for ordered items
+      if (newStatus && newStatus.toLowerCase() === "delivered") {
+        await decrementStockForOrder(orderIdText);
+      }
       loadOrders();
       const modal = bootstrap.Modal.getInstance(document.getElementById("orderModal"));
       if (modal) modal.hide();

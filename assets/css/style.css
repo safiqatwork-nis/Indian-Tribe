@@ -14,7 +14,7 @@
 .slider-block .sub-img img {
     z-index: 1 !important;
     position: relative !important;
-}
+}x
 
 .swiper-slide-active .slider-item,
 .swiper-slide-duplicate-active .slider-item {
@@ -341,4 +341,136 @@
     color: white;
     transform: translateY(-3px);
     box-shadow: 0 6px 20px rgba(107, 142, 122, 0.3);
+}
+
+/* =============================================
+   PREMIUM CUSTOMER DASHBOARD UPGRADE
+   ============================================= */
+.overview-item {
+    border: none !important;
+    border-radius: 20px !important;
+    padding: 24px 28px !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative;
+    overflow: hidden;
+    color: white !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05) !important;
+}
+
+.overview-item::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    pointer-events: none;
+    transition: all 0.6s ease;
+}
+
+.overview-item:hover::before {
+    transform: scale(1.4);
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.overview-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Gradient Themes for Overview Cards */
+/* Awaiting Pickup (Yellow/Orange) */
+.overview-item:nth-child(1) {
+    background: linear-gradient(135deg, #ECB018 0%, #D48C00 100%) !important;
+}
+/* Cancelled Orders (Red/Coral) */
+.overview-item:nth-child(2) {
+    background: linear-gradient(135deg, #FF6B6B 0%, #DB4444 100%) !important;
+}
+/* Total Orders (Teal/Emerald/Success) */
+.overview-item:nth-child(3) {
+    background: linear-gradient(135deg, #3DAB25 0%, #1E8208 100%) !important;
+}
+
+.overview-item .counter span {
+    color: rgba(255, 255, 255, 0.85) !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.overview-item .counter h5 {
+    color: white !important;
+    font-weight: 800 !important;
+    font-size: 2.25rem !important;
+    margin-top: 6px !important;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.overview-item .ph {
+    font-size: 3rem !important;
+    color: rgba(255, 255, 255, 0.9) !important;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 12px;
+    border-radius: 50%;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Sidebar Custom Styling */
+.user-infor {
+    background: linear-gradient(180deg, #FBFBFB 0%, #F5F5F5 100%) !important;
+    border: 1px solid rgba(0, 0, 0, 0.03) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02) !important;
+}
+
+.category-item {
+    transition: all 0.3s ease !important;
+    border: 1px solid transparent !important;
+}
+
+.category-item:hover {
+    background-color: white !important;
+    transform: translateX(4px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    border-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+.category-item.active {
+    background-color: white !important;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05) !important;
+    border-left: 4px solid #6B8E7A !important;
+    border-color: rgba(0, 0, 0, 0.02) !important;
+}
+
+/* Recent Orders Table */
+.recent_order {
+    background: white !important;
+    border: none !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04) !important;
+    padding: 30px !important;
+    border-radius: 20px !important;
+}
+
+.recent_order tbody tr {
+    transition: all 0.2s ease;
+}
+
+.recent_order tbody tr:hover {
+    background-color: rgba(107, 142, 122, 0.03);
+}
+
+.recent_order th, .recent_order td {
+    padding: 16px 12px !important;
+}
+
+/* Elegant badges */
+.recent_order tbody tr td span, .order_list .order_item span {
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05) !important;
+    padding: 6px 16px !important;
+    font-size: 0.75rem !important;
+    letter-spacing: 0.5px;
+    border-radius: 30px !important;
 }

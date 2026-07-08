@@ -169,6 +169,10 @@
         <i class="fas fa-envelope"></i>
         <span>Enquiries</span>
       </a>
+      <a href="#" class="nav-link" data-target="b2b-enquiries">
+        <i class="fas fa-building"></i>
+        <span>B2B Enquiries</span>
+      </a>
       <a href="#" class="nav-link" data-target="users">
         <i class="fas fa-users"></i>
         <span>Users</span>
@@ -936,6 +940,87 @@
       </div>
     </section>
 
+    <!-- B2B Enquiries Section -->
+    <section id="b2b-enquiries" class="section d-none">
+      <div class="section-header">
+        <h1 class="section-title">
+          <i class="fas fa-industry me-3 text-primary"></i>
+          B2B Enquiries
+        </h1>
+      </div>
+
+      <div class="admin-card">
+        <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <div class="d-flex align-items-center gap-2">
+            <h5 class="mb-0">
+              <i class="fas fa-list text-primary me-2"></i>
+              B2B Enquiry List
+            </h5>
+            <span class="badge bg-primary" id="b2bEnquiryCount">0 enquiries</span>
+          </div>
+
+          <!-- Filters / Search -->
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="input-group input-group-sm">
+              <span class="input-group-text"><i class="fas fa-search"></i></span>
+              <input type="text" id="b2bEnquirySearch" class="form-control"
+                placeholder="Search company, name, email or product" />
+            </div>
+
+            <select id="b2bEnquiryDateFilter" class="form-select form-select-sm" style="max-width: 180px;">
+              <option value="all">All Time</option>
+              <option value="today">Today</option>
+              <option value="7days">Last 7 Days</option>
+              <option value="month">This Month</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card-body p-0">
+          <!-- Loading -->
+          <div id="b2bEnquiryLoading" class="text-center p-4">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2 mb-0">Loading B2B enquiries...</p>
+          </div>
+
+          <!-- Table -->
+          <div class="table-responsive d-none" id="b2bEnquiryTableWrapper">
+            <table class="table table-striped table-hover mb-0 align-middle">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 50px;">#</th>
+                  <th>Company Name</th>
+                  <th>Contact Name</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Date &amp; Time</th>
+                  <th style="width: 90px;" class="text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="b2bEnquiryTableBody">
+                <!-- Rows injected by JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="d-flex justify-content-between align-items-center px-3 py-2 border-top d-none"
+            id="b2bEnquiryPaginationWrapper">
+            <small id="b2bEnquiryPageInfo" class="text-muted"></small>
+            <div class="btn-group btn-group-sm">
+              <button class="btn btn-outline-secondary" id="b2bEnquiryPrevBtn">
+                <i class="fas fa-chevron-left"></i>
+              </button>
+              <button class="btn btn-outline-secondary" id="b2bEnquiryNextBtn">
+                <i class="fas fa-chevron-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
 
 
 
@@ -1020,6 +1105,58 @@
             style="white-space: pre-wrap; border-radius: 8px; background:#f7f7f7; padding:10px 12px;"></div>
         </div>
 
+      </div>
+    </div>
+  </div>
+
+  <!-- B2B Enquiry Details Modal -->
+  <div class="modal fade" id="b2bMessageModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">
+            <i class="fas fa-building me-2 text-primary"></i>
+            B2B Enquiry Details
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row mb-3">
+            <div class="col-md-6 mb-2">
+              <strong>Company Name:</strong> <span id="b2bModalCompanyName"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Contact Name:</strong> <span id="b2bModalContactName"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Email:</strong> <span id="b2bModalEmail"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Phone:</strong> <span id="b2bModalPhone"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Product Name (ID):</strong> <span id="b2bModalProductName"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Quantity:</strong> <span id="b2bModalQuantity"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>GST No:</strong> <span id="b2bModalGst"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Delivery Location:</strong> <span id="b2bModalLocation"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Preferred Contact:</strong> <span id="b2bModalPreferredContact"></span>
+            </div>
+            <div class="col-md-6 mb-2">
+              <strong>Date &amp; Time:</strong> <span id="b2bModalDate"></span>
+            </div>
+          </div>
+          <hr>
+          <p class="mb-1"><strong>Requirements / Notes:</strong></p>
+          <div id="b2bModalRequirements" style="white-space: pre-wrap; border-radius: 8px; background:#f7f7f7; padding:10px 12px;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1188,6 +1325,7 @@
   <script src="./js/product/delete.js"></script>
   <script src="./js/admin-blog.js"></script>
   <script src="./js/admin-enquiriy.js"></script>
+  <script src="./js/admin-b2b.js"></script>
   <script src="./js/admin-users.js"></script>
   <script src="./js/tasteSegment.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

@@ -84,19 +84,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="right flex items-center gap-3 flex-wrap">
                     <p>Share:</p>
                     <div class="list flex items-center gap-3 flex-wrap">
-                        <a href="https://www.facebook.com/" target="_blank" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
+                        <a href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}" target="_blank" rel="noopener noreferrer" title="Share on Facebook" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
                             <div class="icon-facebook duration-100"></div>
                         </a>
-                        <a href="https://www.instagram.com/" target="_blank" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
-                            <div class="icon-instagram duration-100"></div>
+                        <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(blog.title + ' — ' + window.location.href)}" target="_blank" rel="noopener noreferrer" title="Share on WhatsApp" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
+                            <i class="ph ph-whatsapp-logo duration-100" style="font-size:1.15rem"></i>
                         </a>
-                        <a href="https://www.twitter.com/" target="_blank" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
-                            <div class="icon-twitter duration-100"></div>
-                        </a>
-                         <a href="https://www.youtube.com/" target="_blank" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
-                            <div class="icon-youtube duration-100"></div>
-                        </a>
-                        <a href="https://www.pinterest.com/" target="_blank" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
+                        <a href="https://pinterest.com/pin/create/button/?url=${encodeURIComponent(window.location.href)}&media=${encodeURIComponent(image)}&description=${encodeURIComponent(blog.title)}" target="_blank" rel="noopener noreferrer" title="Share on Pinterest" class="bg-surface w-10 h-10 flex items-center justify-center rounded-full duration-300 hover:bg-black hover:text-white">
                             <div class="icon-pinterest duration-100"></div>
                         </a>
                     </div>

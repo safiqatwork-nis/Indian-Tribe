@@ -78,7 +78,7 @@
             width: 36px !important;
             height: 36px !important;
             background: white !important;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
             border-radius: 50% !important;
             display: flex !important;
             align-items: center !important;
@@ -110,6 +110,7 @@
             padding: 12px 0;
             border-bottom: 1px solid #f5f5f5;
         }
+
         .modal-wishlist-main table th {
             padding: 12px 24px !important;
         }
@@ -120,6 +121,7 @@
             min-height: 0 !important;
             padding: 20px !important;
         }
+
         #wishlist-product-list {
             flex: 1 !important;
             overflow-y: auto !important;
@@ -429,28 +431,45 @@
 
 <body>
 
-    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[38px] relative z-[100] shadow-sm" style="background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
+    <div id="top-nav" class="top-nav style-one md:h-[44px] h-[38px] relative z-[100] shadow-sm"
+        style="background: linear-gradient(135deg, #e5e7eb 0%, #ffffff 100%); border-bottom: 1px solid rgba(0,0,0,0.05);">
         <div class="container mx-auto h-full px-4 md:px-0">
             <div class="top-nav-main flex justify-between items-center h-full">
                 <div class="left-content flex items-center gap-4 md:gap-6">
-                    <a href="tel:+919003123003" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                    <a href="tel:+919003123003"
+                        class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1"
+                        style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;"
+                        onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
                         <i class="ph ph-phone text-sm md:text-lg"></i>
                         <span class="max-sm:hidden">+919003123003</span>
                     </a>
                     <div class="w-px h-3.5 md:h-4 rounded-full" style="background: rgba(0,0,0,0.1);"></div>
-                    <a href="mailto:theindiantribe.jri@gmail.com" onclick="if(window.innerWidth < 1024) { window.open('https://mail.google.com/mail/?view=cm&fs=1&to=theindiantribe.jri@gmail.com', '_blank'); return false; }" class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1" style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;" onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
+                    <a href="mailto:theindiantribe.jri@gmail.com"
+                        onclick="if(window.innerWidth < 1024) { window.open('https://mail.google.com/mail/?view=cm&fs=1&to=theindiantribe.jri@gmail.com', '_blank'); return false; }"
+                        class="flex items-center gap-2 transition-all text-xs md:text-sm font-medium tracking-wide hover:-translate-y-0.5 p-1 -m-1"
+                        style="color: #4b5563; transition: color 0.3s ease; position: relative; z-index: 101;"
+                        onmouseover="this.style.color='#228B22'" onmouseout="this.style.color='#4b5563'">
                         <i class="ph ph-envelope-simple text-sm md:text-lg"></i>
                         <span class="max-sm:hidden">theindiantribe.jri@gmail.com</span>
                     </a>
                 </div>
-                
+
                 <div class="right-content flex items-center gap-3 md:gap-5">
-                    <span class="font-bold uppercase max-md:hidden drop-shadow-sm" style="color: #6b7280; font-size: 11px; letter-spacing: 0.15em;">Follow Us:</span>
+                    <span class="font-bold uppercase max-md:hidden drop-shadow-sm"
+                        style="color: #6b7280; font-size: 11px; letter-spacing: 0.15em;">Follow Us:</span>
                     <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
-                        target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                        target="_blank"
+                        class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent"
+                        style="color: #4b5563; border-color: rgba(0,0,0,0.1);"
+                        onmouseover="this.style.background='#1877F2'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
                         <i class="icon-facebook text-sm"></i>
                     </a>
-                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent" style="color: #4b5563; border-color: rgba(0,0,0,0.1);" onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';" onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
+                    <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank"
+                        class="w-6 h-6 md:w-7 md:h-7 flex-shrink-0 flex items-center justify-center rounded-full hover:scale-110 hover:shadow-lg transition-all duration-300 border hover:border-transparent"
+                        style="color: #4b5563; border-color: rgba(0,0,0,0.1);"
+                        onmouseover="this.style.background='linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)'; this.style.color='#ffffff';"
+                        onmouseout="this.style.background='transparent'; this.style.color='#4b5563';">
                         <i class="icon-instagram text-sm"></i>
                     </a>
                 </div>
@@ -538,16 +557,10 @@
                     </div>
                     <div class="right flex gap-12 z-[1]">
                         <div class="list-action flex items-center gap-4">
-                            <div class="user-icon relative flex items-center justify-center cursor-pointer group">
+                            <div class="user-icon relative flex items-center justify-center cursor-pointer">
                                 <i class="ph-bold ph-user text-2xl" style="color: #fff;"></i>
                                 <div
-                                    class="login-popup absolute top-[74px] right-0 w-[320px] p-7 rounded-xl bg-white box-shadow-sm opacity-0 invisible group-hover:opacity-100 group-hover:visible duration-300 z-50">
-                                    <a href="login.html" class="button-main w-full text-center block">Login</a>
-                                    <div class="text-secondary text-center mt-3 pb-4">Don’t have an account? <a
-                                            href="register.html" class="text-black pl-1 hover:underline">Register</a>
-                                    </div>
-                                    <a href="my-account.html"
-                                        class="button-main bg-white text-black border border-black w-full text-center block">Dashboard</a>
+                                    class="login-popup absolute top-[74px] right-0 w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
                                 </div>
                             </div>
                             <div class="wishlist-icon-header relative cursor-pointer">
@@ -892,7 +905,9 @@
                         <a href="index.html" class="footer-logo">
                             <img src="assets/images/header/IndianTribeLogo.jpg" alt="Indian Tribe Logo" />
                         </a>
-                        <p class="footer-tagline">The Indian Tribe is a heartfelt brand founded by a mother-in-law and daughter-in-law duo who believe in safe, natural wellness for the whole family — from newborns to adults.</p>
+                        <p class="footer-tagline">The Indian Tribe is a heartfelt brand founded by a mother-in-law and
+                            daughter-in-law duo who believe in safe, natural wellness for the whole family — from
+                            newborns to adults.</p>
                     </div>
 
                     <!-- Information Column -->
@@ -906,9 +921,12 @@
                     <!-- Quick Shop Column -->
                     <div>
                         <div class="footer-col-title">Quick Shop</div>
-                        <a href="shop.html?category=Porridge Mix" class="footer-link"><i class="ph ph-caret-right"></i> Porridge Mix</a>
-                        <a href="shop.html?category=Hair & Skin" class="footer-link"><i class="ph ph-caret-right"></i> Hair & Skin Care</a>
-                        <a href="shop.html?category=Health Care" class="footer-link"><i class="ph ph-caret-right"></i> Health Care</a>
+                        <a href="shop.html?category=Porridge Mix" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Porridge Mix</a>
+                        <a href="shop.html?category=Hair & Skin" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Hair & Skin Care</a>
+                        <a href="shop.html?category=Health Care" class="footer-link"><i class="ph ph-caret-right"></i>
+                            Health Care</a>
                     </div>
 
                     <!-- Customer Services Column -->
@@ -916,7 +934,8 @@
                         <div class="footer-col-title">Support</div>
                         <a href="privacy.html" class="footer-link"><i class="ph ph-caret-right"></i> Privacy Policy</a>
                         <a href="refund.html" class="footer-link"><i class="ph ph-caret-right"></i> Return & Refund</a>
-                        <a href="terms.html" class="footer-link"><i class="ph ph-caret-right"></i> Terms & Conditions</a>
+                        <a href="terms.html" class="footer-link"><i class="ph ph-caret-right"></i> Terms &
+                            Conditions</a>
                     </div>
 
                     <!-- Contact Column -->
@@ -949,7 +968,8 @@
                             </div>
                             <div>
                                 <div class="footer-contact-label">Address</div>
-                                    <div class="footer-contact-value">Bismi Complex, Tenkarai, Periyakulam, Theni District, Tamil nadu, India-625601.</div>
+                                <div class="footer-contact-value">Bismi Complex, Tenkarai, Periyakulam, Theni District,
+                                    Tamil nadu, India-625601.</div>
                             </div>
                         </div>
                     </div>
@@ -964,10 +984,12 @@
                     </div>
                     <div class="footer-social">
                         <span class="footer-social-label">Follow</span>
-                        <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr" target="_blank" aria-label="Facebook" class="flex-shrink-0">
+                        <a href="https://www.facebook.com/people/the-Indian-tribe/61577985093686/?mibextid=wwXIfr&rdid=nP813IfcYhpmnGih&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1AshYtZjun%2F%3Fmibextid%3DwwXIfr"
+                            target="_blank" aria-label="Facebook" class="flex-shrink-0">
                             <i class="icon-facebook"></i>
                         </a>
-                        <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#" target="_blank" aria-label="Instagram" class="flex-shrink-0">
+                        <a href="https://www.instagram.com/the_cook_wife/?igsh=MWZwMmthdTFnOWF4cQ%3D%3D#"
+                            target="_blank" aria-label="Instagram" class="flex-shrink-0">
                             <i class="icon-instagram"></i>
                         </a>
                     </div>
@@ -976,69 +998,68 @@
         </div>
     </div>
 
-            <script src="./assets/js/phosphor-icons.js"></script>
-            <script src="./assets/js/swiper-bundle.min.js"></script>
-            <script src="./assets/js/jquery.min.js"></script>
-            <!-- Review Submission Modal -->
-            <div id="reviewModal" class="review-modal">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <span class="modal-title">Write a Review</span>
-                        <span class="close-review-modal">&times;</span>
-                    </div>
-                    <div class="modal-body">
-                        <div class="star-rating-input" id="starInput">
-                            <i class="ph ph-star" data-value="1"></i>
-                            <i class="ph ph-star" data-value="2"></i>
-                            <i class="ph ph-star" data-value="3"></i>
-                            <i class="ph ph-star" data-value="4"></i>
-                            <i class="ph ph-star" data-value="5"></i>
-                        </div>
-                        <textarea id="reviewText" placeholder="How was your experience with this product?"></textarea>
+    <script src="./assets/js/phosphor-icons.js"></script>
+    <script src="./assets/js/swiper-bundle.min.js"></script>
+    <script src="./assets/js/jquery.min.js"></script>
+    <!-- Review Submission Modal -->
+    <div id="reviewModal" class="review-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-title">Write a Review</span>
+                <span class="close-review-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="star-rating-input" id="starInput">
+                    <i class="ph ph-star" data-value="1"></i>
+                    <i class="ph ph-star" data-value="2"></i>
+                    <i class="ph ph-star" data-value="3"></i>
+                    <i class="ph ph-star" data-value="4"></i>
+                    <i class="ph ph-star" data-value="5"></i>
+                </div>
+                <textarea id="reviewText" placeholder="How was your experience with this product?"></textarea>
 
-                        <div class="photo-upload-section">
-                            <label for="reviewPhoto" class="photo-upload-label">
-                                <i class="ph ph-camera"></i> Drag/Click to Upload Photo
-                            </label>
-                            <input type="file" id="reviewPhoto" accept="image/*" style="display:none">
-                            <div id="photoPreviewContainer" style="margin-top: 10px; display: none;">
-                                <img id="photoPreview" src="" alt="Preview"
-                                    style="max-width: 100px; border-radius: 8px;">
-                                <span id="removePhoto"
-                                    style="color: red; cursor: pointer; margin-left:10px; font-weight: 700;">&times;</span>
-                            </div>
-                        </div>
-
-                        <button id="submitReviewBtn" class="btn btn-buy" style="width:100%; margin-top: 20px;">Submit
-                            Review</button>
+                <div class="photo-upload-section">
+                    <label for="reviewPhoto" class="photo-upload-label">
+                        <i class="ph ph-camera"></i> Drag/Click to Upload Photo
+                    </label>
+                    <input type="file" id="reviewPhoto" accept="image/*" style="display:none">
+                    <div id="photoPreviewContainer" style="margin-top: 10px; display: none;">
+                        <img id="photoPreview" src="" alt="Preview" style="max-width: 100px; border-radius: 8px;">
+                        <span id="removePhoto"
+                            style="color: red; cursor: pointer; margin-left:10px; font-weight: 700;">&times;</span>
                     </div>
                 </div>
+
+                <button id="submitReviewBtn" class="btn btn-buy" style="width:100%; margin-top: 20px;">Submit
+                    Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Review Photo Viewer Modal -->
+    <div id="reviewPhotoViewerModal" class="review-photo-viewer">
+        <div class="viewer-content">
+            <div class="viewer-header">
+                <span id="viewerCounter" class="viewer-counter">1 / 1</span>
+                <span class="close-viewer">&times;</span>
             </div>
 
-            <!-- Review Photo Viewer Modal -->
-            <div id="reviewPhotoViewerModal" class="review-photo-viewer">
-                <div class="viewer-content">
-                    <div class="viewer-header">
-                        <span id="viewerCounter" class="viewer-counter">1 / 1</span>
-                        <span class="close-viewer">&times;</span>
-                    </div>
-
-                    <!-- Navigation Arrows -->
-                    <div class="viewer-nav viewer-prev" id="viewerPrev">
-                        <i class="ph ph-caret-left"></i>
-                    </div>
-                    <div class="viewer-nav viewer-next" id="viewerNext">
-                        <i class="ph ph-caret-right"></i>
-                    </div>
-
-                    <div class="viewer-img-box">
-                        <img id="viewerImage" src="" alt="Review Photo">
-                    </div>
-                    <div class="viewer-text-box">
-                        <p id="viewerText" class="viewer-review-text"></p>
-                    </div>
-                </div>
+            <!-- Navigation Arrows -->
+            <div class="viewer-nav viewer-prev" id="viewerPrev">
+                <i class="ph ph-caret-left"></i>
             </div>
+            <div class="viewer-nav viewer-next" id="viewerNext">
+                <i class="ph ph-caret-right"></i>
+            </div>
+
+            <div class="viewer-img-box">
+                <img id="viewerImage" src="" alt="Review Photo">
+            </div>
+            <div class="viewer-text-box">
+                <p id="viewerText" class="viewer-review-text"></p>
+            </div>
+        </div>
+    </div>
 
 
 
@@ -1121,53 +1142,58 @@
                     <span id="mini-cart-subtotal" class="font-bold text-black" style="font-size: 18px;">₹0.00</span>
                 </div>
 
-                <a href="cart.html" class="w-full text-center uppercase text-white font-bold block transition-transform duration-300 hover:-translate-y-1" style="background-color: #228B22; letter-spacing: 0.5px; border-radius: 8px; padding: 14px 0;">
+                <a href="cart.html"
+                    class="w-full text-center uppercase text-white font-bold block transition-transform duration-300 hover:-translate-y-1"
+                    style="background-color: #228B22; letter-spacing: 0.5px; border-radius: 8px; padding: 14px 0;">
                     VIEW CART
                 </a>
 
-                <div class="continue mt-4 text-center cursor-pointer w-full" onclick="document.querySelector('.modal-cart-block').classList.remove('open')">
-                    <span class="uppercase font-bold text-black border-none hover:text-[#228B22] transition-colors duration-300 pointer-events-auto" style="font-size: 13px; letter-spacing: 0.5px;">OR CONTINUE SHOPPING</span>
+                <div class="continue mt-4 text-center cursor-pointer w-full"
+                    onclick="document.querySelector('.modal-cart-block').classList.remove('open')">
+                    <span
+                        class="uppercase font-bold text-black border-none hover:text-[#228B22] transition-colors duration-300 pointer-events-auto"
+                        style="font-size: 13px; letter-spacing: 0.5px;">OR CONTINUE SHOPPING</span>
                 </div>
             </div>
 
         </div>
     </div>
-        <!-- Core Infrastructure -->
-            <script src="./js/state-manager.js"></script>
-            <script src="./js/ui-sync.js"></script>
-            <script src="./js/auth-ui.js"></script>
+    <!-- Core Infrastructure -->
+    <script src="./js/state-manager.js"></script>
+    <script src="./js/ui-sync.js"></script>
+    <script src="./js/auth-ui.js"></script>
 
-            <!-- Shared Logic -->
-            <script src="./js/add-to-cart-shared.js"></script>
-            <script src="./js/wishlist-qv.js"></script>
+    <!-- Shared Logic -->
+    <script src="./js/add-to-cart-shared.js"></script>
+    <script src="./js/wishlist-qv.js"></script>
 
-            <!-- Other Utilities -->
-            <script src="./assets/js/main.js"></script>
-            <script src="./js/notifications.js"></script>
-            <script src="./js/mega-menu.js"></script>
-            <script src="./assets/js/jquery-3.7.0.js"></script>
+    <!-- Other Utilities -->
+    <script src="./assets/js/main.js"></script>
+    <script src="./js/notifications.js"></script>
+    <script src="./js/mega-menu.js"></script>
+    <script src="./assets/js/jquery-3.7.0.js"></script>
 
-            <script>
-                // Quantity selection active state
-                document.addEventListener('click', (e) => {
-                    if (e.target.classList.contains('quantity-box')) {
-                        document.querySelectorAll('.quantity-box').forEach(box => box.classList.remove('selected'));
-                        e.target.classList.add('selected');
-                        const text = e.target.textContent;
-                        const header = document.querySelector('#selectedQuantityText');
-                        if (header) header.textContent = text;
-                    }
-                });
+    <script>
+        // Quantity selection active state
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('quantity-box')) {
+                document.querySelectorAll('.quantity-box').forEach(box => box.classList.remove('selected'));
+                e.target.classList.add('selected');
+                const text = e.target.textContent;
+                const header = document.querySelector('#selectedQuantityText');
+                if (header) header.textContent = text;
+            }
+        });
 
-                // Custom mobile menu toggle
-                document.querySelector('.menu-mobile-icon')?.addEventListener('click', () => {
-                    document.getElementById('menu-mobile').classList.remove('translate-x-full');
-                });
-                document.querySelector('.close-menu-mobile-btn')?.addEventListener('click', () => {
-                    document.getElementById('menu-mobile').classList.add('translate-x-full');
-                });
-            </script>
-            <script src="./js/product-detail-dynamic.js"></script>
+        // Custom mobile menu toggle
+        document.querySelector('.menu-mobile-icon')?.addEventListener('click', () => {
+            document.getElementById('menu-mobile').classList.remove('translate-x-full');
+        });
+        document.querySelector('.close-menu-mobile-btn')?.addEventListener('click', () => {
+            document.getElementById('menu-mobile').classList.add('translate-x-full');
+        });
+    </script>
+    <script src="./js/product-detail-dynamic.js"></script>
 </body>
 
 </html>

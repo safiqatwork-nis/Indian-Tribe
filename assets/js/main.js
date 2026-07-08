@@ -284,14 +284,6 @@ if (listSearchResults) {
   }
 }
 
-// Modal login
-const loginIcon = document.querySelector(".user-icon i");
-const loginPopup = document.querySelector(".login-popup");
-
-loginIcon?.addEventListener("click", () => {
-  loginPopup.classList.toggle("open");
-});
-
 // initialize the variable(cart, wishlist, compare) in local storage
 let cartStore = localStorage.getItem("cartStore");
 if (cartStore === null) {
@@ -386,7 +378,7 @@ if (continueWishlistIcon) {
 
 if (modalWishlistMain) {
   modalWishlistMain.addEventListener("click", (e) => {
-     e.stopPropagation();
+    e.stopPropagation();
   });
 }
 
@@ -395,10 +387,10 @@ const handleItemModalWishlist = () => {
   wishlistStore = localStorage.getItem("wishlistStore");
 
   if (wishlistStore && wishlistIcons.length > 0) {
-     wishlistIcons.forEach(icon => {
-        const span = icon.querySelector("span");
-        if (span) span.innerHTML = JSON.parse(wishlistStore).length;
-     });
+    wishlistIcons.forEach(icon => {
+      const span = icon.querySelector("span");
+      if (span) span.innerHTML = JSON.parse(wishlistStore).length;
+    });
   }
 
   // Set wishlist item
@@ -3670,119 +3662,3 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/**
- * Handle Auth UI (Login/Register/Dashboard) visibility based on user_id
- */
-document.addEventListener("DOMContentLoaded", () => {
-  const userId = localStorage.getItem("user_id");
-  console.log("Auth UI Check: User ID =", userId);
-
-  // Select ALL elements in the login popup (present in index.html, shop.html, etc.)
-  const loginPopups = document.querySelectorAll(".login-popup");
-  console.log("Auth UI Check: Popups found =", loginPopups.length);
-
-  if (loginPopups.length > 0) {
-    loginPopups.forEach((loginPopup, index) => {
-      const loginLink = loginPopup.querySelector("a[href*='login.html']");
-      const registerBlock = loginPopup.querySelector(".text-secondary"); // "Don't have an account? Register"
-      const dashboardLink = loginPopup.querySelector("a[href*='my-account.html']");
-
-      // Add logout button logic
-      let logoutBtn = loginPopup.querySelector(".logout-btn");
-
-      if (userId) {
-        // User is logged in
-        if (loginLink) loginLink.style.display = "none";
-        if (registerBlock) registerBlock.style.display = "none";
-        if (dashboardLink) dashboardLink.style.display = "block";
-
-        // Append Logout button if not exists
-        if (!logoutBtn) {
-          logoutBtn = document.createElement("a");
-          logoutBtn.href = "#";
-          logoutBtn.className = "button-main w-full text-center mt-3 logout-btn bg-black text-white";
-          logoutBtn.textContent = "Logout";
-
-          // Insert before the divider or at the end
-          const divider = loginPopup.querySelector(".bottom");
-          if (divider) {
-            loginPopup.insertBefore(logoutBtn, divider);
-          } else {
-            loginPopup.appendChild(logoutBtn);
-          }
-
-          // Logout Handler
-          logoutBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            localStorage.removeItem("user_id");
-            localStorage.removeItem("user_name");
-            localStorage.removeItem("user_email");
-            localStorage.removeItem("user_role");
-            localStorage.removeItem("user");
-            localStorage.removeItem("admin");
-            localStorage.removeItem("shop_id");
-            localStorage.removeItem("cart_total");
-
-            alert("Logged out successfully.");
-            window.location.href = "index.html";
-          });
-        }
-
-      } else {
-        // User is NOT logged in
-        if (loginLink) loginLink.style.display = "block";
-        if (registerBlock) registerBlock.style.display = "block";
-        if (dashboardLink) dashboardLink.style.display = "none";
-        if (logoutBtn) logoutBtn.remove();
-      }
-    });
-
-    // Global fallback to hide any hardcoded dashboard or logout buttons if not logged in
-    if (!userId) {
-        document.querySelectorAll("#dashboardBtn").forEach(btn => btn.style.display = "none");
-        document.querySelectorAll("#logoutBtn").forEach(btn => btn.style.display = "none");
-    } else {
-        document.querySelectorAll("#dashboardBtn").forEach(btn => {
-            btn.style.display = "block";
-            btn.classList.remove("hidden");
-        });
-        document.querySelectorAll("#logoutBtn").forEach(btn => {
-            btn.style.display = "block";
-            btn.classList.remove("hidden");
-        });
-    }
-
-    // Global User Name Display
-    const userIconContainers = document.querySelectorAll(".user-icon");
-    userIconContainers.forEach(container => {
-        const existingNameSpan = container.querySelector('.user-name-display');
-        if (existingNameSpan) existingNameSpan.remove();
-
-        if (userId) {
-            const userName = localStorage.getItem("user_name") || "User";
-            const nameSpan = document.createElement('span');
-            nameSpan.className = 'user-name-display max-md:hidden ml-2 font-semibold text-white';
-            nameSpan.textContent = userName;
-
-            const iconElement = container.querySelector('i.ph-user');
-            if (iconElement) {
-                 iconElement.insertAdjacentElement('afterend', nameSpan);
-            } else {
-                 container.prepend(nameSpan);
-            }
-        }
-    });
-  }
-
-  // Global Redirection for My Account links (Header, Footer, etc.)
-  document.addEventListener("click", (e) => {
-
-    const link = e.target.closest('a[href*="my-account.html"]');
-    if (link) {
-      if (!localStorage.getItem("user_id")) {
-        e.preventDefault();
-        window.location.href = "login.html";
-      }
-    }
-  });
-});

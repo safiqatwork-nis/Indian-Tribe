@@ -177,14 +177,56 @@ async function handleUpdateQuantity(productId, delta, btnEl) {
     const userId = localStorage.getItem("user_id");
     if (!userId) return;
 
-    // Disable button during request to prevent double-clicks
-    if (btnEl) btnEl.style.pointerEvents = "none";
+    // Find the cart row containing this button
+    const row = btnEl ? btnEl.closest("[data-cart-row-id]") : null;
+    if (!row) {
+        // Fallback to old behavior if row not found
+        return handleUpdateQuantityFallback(productId, delta, btnEl);
+    }
 
+    // ── Optimistic UI: update instantly ──
+    const qtyEl = row.querySelector(".quantity");
+    const minusBtn = row.querySelector("[data-action='qty-minus']");
+    const plusBtn = row.querySelector("[data-action='qty-plus']");
+    const oldQty = parseInt(qtyEl.textContent) || 1;
+    const newQty = oldQty + delta;
+
+    // Don't allow going below 1
+    if (newQty < 1) return;
+
+    // Disable both buttons immediately to prevent rapid double-clicks
+    if (minusBtn) minusBtn.style.pointerEvents = "none";
+    if (plusBtn) plusBtn.style.pointerEvents = "none";
+
+    // Update quantity display instantly
+    qtyEl.textContent = newQty;
+
+    // Update data attributes on both buttons so next click has correct currentQty
+    if (minusBtn) minusBtn.dataset.currentQty = newQty;
+    if (plusBtn) plusBtn.dataset.currentQty = newQty;
+
+    // Update line total instantly
+    // Row inner structure: flex > [0]=product, [1]=price, [2]=qty, [3]=total, [4]=delete
+    const flexRow = row.querySelector(".flex.items-center");
+    const columns = flexRow ? flexRow.children : [];
+    const priceCol = columns[1]; // w-1/12 price column
+    const totalCol = columns[3]; // w-1/6 line total column
+    const priceText = priceCol?.querySelector(".text-title");
+    const lineTotalEl = totalCol?.querySelector(".text-title");
+    if (priceText && lineTotalEl) {
+        const unitPrice = parseFloat(priceText.textContent.replace(/[₹,]/g, "")) || 0;
+        lineTotalEl.textContent = "₹" + (unitPrice * newQty);
+    }
+
+    // Recalculate and update subtotal/total instantly
+    recalcCartTotals();
+
+    // ── Background API call ──
     try {
         const response = await fetch(`${API_BASE_URL}/add_to_cart.php`, {
             method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams({
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
                 product_id: productId,
                 quantity: delta,
                 user_id: userId
@@ -193,9 +235,88 @@ async function handleUpdateQuantity(productId, delta, btnEl) {
 
         const data = await response.json();
         if (data.success || data.status === "success") {
-            // Refresh the full cart page UI immediately
+            // Sync header badge & mini-cart silently
+            if (window.IndianTribeState) {
+                window.IndianTribeState.updateCart();
+            }
+            saveCartTotal();
+        } else {
+            // API failed — revert UI
+            qtyEl.textContent = oldQty;
+            if (minusBtn) minusBtn.dataset.currentQty = oldQty;
+            if (plusBtn) plusBtn.dataset.currentQty = oldQty;
+            if (priceText && lineTotalEl) {
+                const unitPrice = parseFloat(priceText.textContent.replace(/[₹,]/g, "")) || 0;
+                lineTotalEl.textContent = "₹" + (unitPrice * oldQty);
+            }
+            recalcCartTotals();
+            alert(data.message || "Failed to update quantity");
+        }
+    } catch (error) {
+        console.error("Update Qty Error:", error);
+        // Network error — revert UI
+        qtyEl.textContent = oldQty;
+        if (minusBtn) minusBtn.dataset.currentQty = oldQty;
+        if (plusBtn) plusBtn.dataset.currentQty = oldQty;
+        if (priceText && lineTotalEl) {
+            const unitPrice = parseFloat(priceText.textContent.replace(/[₹,]/g, "")) || 0;
+            lineTotalEl.textContent = "₹" + (unitPrice * oldQty);
+        }
+        recalcCartTotals();
+        alert("Network error. Could not update quantity.");
+    } finally {
+        // Re-enable buttons
+        if (minusBtn) minusBtn.style.pointerEvents = "";
+        if (plusBtn) plusBtn.style.pointerEvents = "";
+    }
+}
+
+/**
+ * Recalculate cart subtotal and total from all visible rows (no API call).
+ */
+function recalcCartTotals() {
+    const container = document.getElementById("cart-items-container");
+    if (!container) return;
+
+    let subtotal = 0;
+    container.querySelectorAll("[data-cart-row-id]").forEach(row => {
+        // Row inner structure: flex > [0]=product, [1]=price, [2]=qty, [3]=total, [4]=delete
+        const flexRow = row.querySelector(".flex.items-center");
+        const totalCol = flexRow ? flexRow.children[3] : null;
+        const lineTotalEl = totalCol?.querySelector(".text-title");
+        if (lineTotalEl) {
+            subtotal += parseFloat(lineTotalEl.textContent.replace(/[₹,]/g, "")) || 0;
+        }
+    });
+
+    const subtotalEl = document.getElementById("cart-subtotal");
+    const totalEl = document.getElementById("cart-total");
+    if (subtotalEl) subtotalEl.textContent = subtotal.toFixed(2);
+    if (totalEl) totalEl.textContent = subtotal.toFixed(2);
+}
+
+/**
+ * Fallback for when the row can't be found (uses full re-fetch).
+ */
+async function handleUpdateQuantityFallback(productId, delta, btnEl) {
+    const userId = localStorage.getItem("user_id");
+    if (!userId) return;
+    if (btnEl) btnEl.style.pointerEvents = "none";
+
+    try {
+        const response = await fetch(`${API_BASE_URL}/add_to_cart.php`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                product_id: productId,
+                quantity: delta,
+                user_id: userId
+            })
+        });
+
+        const data = await response.json();
+        if (data.success || data.status === "success") {
             await fetchCartItems();
-            // Also sync the header badge & mini-cart via state manager
             if (window.IndianTribeState) {
                 window.IndianTribeState.updateCart();
             }
@@ -232,8 +353,8 @@ async function handleRemoveFromCart(cartId, btnEl) {
     try {
         const response = await fetch(`${API_BASE_URL}/delete_cart.php`, {
             method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: new URLSearchParams({
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
                 id: cartId,
                 user_id: userId
             })

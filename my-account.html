@@ -463,10 +463,10 @@
                     </div>
                     <div class="right flex gap-12 z-[1]">
                         <div class="list-action flex items-center gap-4">
-                            <div class="user-icon flex items-center justify-center cursor-pointer">
+                            <div class="user-icon relative flex items-center justify-center cursor-pointer">
                                 <i class="ph-bold ph-user text-2xl" style="color: #fff;"></i>
                                 <div
-                                    class="login-popup absolute top-[74px] w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
+                                    class="login-popup absolute top-[74px] right-0 w-[320px] p-7 rounded-xl bg-white box-shadow-sm">
                                     <a href="login.html" class="button-main w-full text-center">Login</a>
                                     <div class="text-secondary text-center mt-3 pb-4">
                                         Don’t have an account?
@@ -579,7 +579,7 @@
                                     </div>
                                 </li>
                                 <li>
-                                    <a href="./b2b.html"
+                                    <a href="B2B.html"
                                         class="text-xl font-semibold flex items-center justify-between mt-5">B2B
                                         <span class="text-right">
                                             <i class="ph ph-caret-right text-xl"></i>
@@ -640,8 +640,11 @@
                         <div class="heading flex flex-col items-center justify-center">
                             <div class="avatar relative w-[140px] h-[140px] overflow-hidden group">
                                 <!-- Profile Image -->
-                                <img id="profileAvatar" src="./assets/images/avatar/1.png" alt="avatar" class="md:w-[140px] w-[120px] md:h-[140px] h-[120px] rounded-full object-cover block relative z-0 bg-white" onclick="document.getElementById('uploadImage').click()" style="cursor:pointer;" />
-                                <div class="overlay absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 text-white text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer" onclick="document.getElementById('uploadImage').click()">Choose Image</div>
+                                <img id="profileAvatar" src="./assets/images/avatar/1.png" alt="avatar"
+                                    class="md:w-[140px] w-[120px] md:h-[140px] h-[120px] rounded-full object-cover block relative z-0 bg-white"
+                                    onclick="document.getElementById('uploadImage').click()" style="cursor:pointer;" />
+                                <div class="overlay absolute inset-0 flex items-center justify-center bg-black bg-opacity-50 text-white text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+                                    onclick="document.getElementById('uploadImage').click()">Choose Image</div>
 
                                 <!-- Hidden File Input -->
                                 <input type="file" id="uploadImage" name="uploadImage" accept="image/*"
@@ -657,6 +660,12 @@
 
                         <div class="menu-tab list-category w-full max-w-none lg:mt-10 mt-6">
 
+                            <a href="#!"
+                                class="category-item flex items-center gap-3 w-full px-5 py-4 rounded-lg cursor-pointer duration-300 bg-white shadow-sm mt-1.5 active"
+                                data-item="dashboard">
+                                <span class="ph ph-layout text-xl"></span>
+                                <strong class="heading6">Dashboard</strong>
+                            </a>
                             <a href="#!"
                                 class="category-item flex items-center gap-3 w-full px-5 py-4 rounded-lg cursor-pointer duration-300 hover:bg-white mt-1.5"
                                 data-item="orders">
@@ -1973,11 +1982,11 @@
     <script src="./assets/js/scrollreveal.js"></script>
     <script src="./assets/js/swiper-bundle.min.js"></script>
     <script src="js/mega-menu.js"></script>
+    <script src="js/auth-ui.js"></script>
     <script src="./assets/js/main.js"></script>
     <script src="./assets/js/my-account.js"></script>
     <script src="js/state-manager.js"></script>
     <script src="js/ui-sync.js"></script>
-    <script src="js/auth-ui.js"></script>
     <script src="js/add-to-cart-shared.js"></script>
     <script src="js/wishlist-qv.js"></script>
 </body>
